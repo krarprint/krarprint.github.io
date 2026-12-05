@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" class="dark" data-theme="aurora">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>القائمة الرئيسية — خدمات الطباعة</title>
 
     <!-- خط Cairo بجميع الأوزان (400 - 900) -->
@@ -12,7 +12,6 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -28,110 +27,90 @@
 
     <style>
         /* ===================================================================== */
-        /* 1. متغيرات الثيمات الليلية الخمسة (CSS Variables)                     */
+        /* 1. متغيرات الثيمات الليلية الخمسة (بدون أي فلاتر blur ثقيلة)           */
         /* ===================================================================== */
         :root, [data-theme="aurora"] {
-            --bg-gradient: radial-gradient(circle at 20% 15%, #111c38 0%, #070b14 48%, #090e1d 100%);
-            --wave-1: #0d1526;
-            --wave-2: #131c36;
-            --wave-3: #1b1e46;
-            --orb-1: rgba(99, 102, 241, 0.45);
-            --orb-2: rgba(56, 189, 248, 0.25);
-            --orb-3: rgba(139, 92, 246, 0.42);
-            --orb-4: rgba(167, 139, 250, 0.35);
-            --border-grad: linear-gradient(125deg, rgba(129,140,248,0.5), rgba(56,189,248,0.3), rgba(168,85,247,0.48), rgba(129,140,248,0.5));
+            --bg-base: #070b14;
+            --bg-gradient: radial-gradient(circle at 18% 12%, #131f42 0%, #070b14 52%, #0a1022 100%);
+            --edge-glow: inset 0 0 65px rgba(99, 102, 241, 0.22), inset 0 0 24px rgba(56, 189, 248, 0.16);
+            --border-color: rgba(129, 140, 248, 0.24);
             --accent-grad: linear-gradient(135deg, #4f46e5, #7c3aed, #0284c7);
             --ai-grad: linear-gradient(135deg, #0284c7, #2563eb, #4f46e5);
-            --aura-grad: linear-gradient(120deg, #38bdf8, #6366f1, #a855f7, #38bdf8);
             --accent-primary: #818cf8;
             --accent-secondary: #38bdf8;
-            --accent-glow: rgba(99, 102, 241, 0.45);
+            --accent-glow: rgba(99, 102, 241, 0.35);
             --panel-bg: rgba(11, 18, 34, 0.96);
-            --card-bg: rgba(13, 21, 38, 0.82);
+            --card-bg: rgba(14, 22, 42, 0.88);
+            --subcard-bg: rgba(255, 255, 255, 0.045);
+            --subcard-hover: rgba(255, 255, 255, 0.085);
         }
 
         [data-theme="emerald"] {
-            --bg-gradient: radial-gradient(circle at 20% 15%, #09261d 0%, #040d0a 50%, #061712 100%);
-            --wave-1: #071913;
-            --wave-2: #0b261d;
-            --wave-3: #0f362a;
-            --orb-1: rgba(16, 185, 129, 0.42);
-            --orb-2: rgba(45, 212, 191, 0.25);
-            --orb-3: rgba(5, 150, 105, 0.40);
-            --orb-4: rgba(52, 211, 153, 0.32);
-            --border-grad: linear-gradient(125deg, rgba(52,211,153,0.5), rgba(45,212,191,0.3), rgba(16,185,129,0.48), rgba(52,211,153,0.5));
+            --bg-base: #040d0a;
+            --bg-gradient: radial-gradient(circle at 18% 12%, #0b2e23 0%, #040d0a 52%, #061a14 100%);
+            --edge-glow: inset 0 0 65px rgba(16, 185, 129, 0.22), inset 0 0 24px rgba(45, 212, 191, 0.15);
+            --border-color: rgba(52, 211, 153, 0.24);
             --accent-grad: linear-gradient(135deg, #059669, #0d9488, #10b981);
             --ai-grad: linear-gradient(135deg, #0d9488, #0284c7, #059669);
-            --aura-grad: linear-gradient(120deg, #2dd4bf, #10b981, #059669, #2dd4bf);
             --accent-primary: #34d399;
             --accent-secondary: #2dd4bf;
-            --accent-glow: rgba(16, 185, 129, 0.45);
+            --accent-glow: rgba(16, 185, 129, 0.35);
             --panel-bg: rgba(6, 20, 15, 0.96);
-            --card-bg: rgba(8, 26, 20, 0.82);
+            --card-bg: rgba(8, 28, 21, 0.88);
+            --subcard-bg: rgba(255, 255, 255, 0.045);
+            --subcard-hover: rgba(255, 255, 255, 0.085);
         }
 
         [data-theme="ruby"] {
-            --bg-gradient: radial-gradient(circle at 20% 15%, #2b0f21 0%, #0d050a 50%, #1a0914 100%);
-            --wave-1: #1a0813;
-            --wave-2: #290d1e;
-            --wave-3: #3b132b;
-            --orb-1: rgba(244, 63, 94, 0.40);
-            --orb-2: rgba(251, 191, 36, 0.22);
-            --orb-3: rgba(217, 70, 239, 0.35);
-            --orb-4: rgba(251, 113, 133, 0.34);
-            --border-grad: linear-gradient(125deg, rgba(251,113,133,0.5), rgba(251,191,36,0.3), rgba(217,70,239,0.45), rgba(251,113,133,0.5));
+            --bg-base: #0d050a;
+            --bg-gradient: radial-gradient(circle at 18% 12%, #331127 0%, #0d050a 52%, #1d0a16 100%);
+            --edge-glow: inset 0 0 65px rgba(244, 63, 94, 0.22), inset 0 0 24px rgba(251, 191, 36, 0.14);
+            --border-color: rgba(251, 113, 133, 0.24);
             --accent-grad: linear-gradient(135deg, #e11d48, #be185d, #d97706);
             --ai-grad: linear-gradient(135deg, #be185d, #7c3aed, #e11d48);
-            --aura-grad: linear-gradient(120deg, #fb7185, #e11d48, #f59e0b, #fb7185);
             --accent-primary: #fb7185;
             --accent-secondary: #fbbf24;
-            --accent-glow: rgba(244, 63, 94, 0.45);
+            --accent-glow: rgba(244, 63, 94, 0.35);
             --panel-bg: rgba(22, 8, 17, 0.96);
-            --card-bg: rgba(28, 10, 21, 0.82);
+            --card-bg: rgba(30, 11, 23, 0.88);
+            --subcard-bg: rgba(255, 255, 255, 0.045);
+            --subcard-hover: rgba(255, 255, 255, 0.085);
         }
 
         [data-theme="gold"] {
-            --bg-gradient: radial-gradient(circle at 20% 15%, #241b0b 0%, #090806 50%, #141008 100%);
-            --wave-1: #141008;
-            --wave-2: #21190c;
-            --wave-3: #302411;
-            --orb-1: rgba(245, 158, 11, 0.38);
-            --orb-2: rgba(251, 191, 36, 0.24);
-            --orb-3: rgba(217, 119, 6, 0.36);
-            --orb-4: rgba(252, 211, 77, 0.28);
-            --border-grad: linear-gradient(125deg, rgba(251,191,36,0.52), rgba(245,158,11,0.3), rgba(253,224,71,0.42), rgba(251,191,36,0.52));
+            --bg-base: #090806;
+            --bg-gradient: radial-gradient(circle at 18% 12%, #291f0d 0%, #090806 52%, #171209 100%);
+            --edge-glow: inset 0 0 65px rgba(245, 158, 11, 0.20), inset 0 0 24px rgba(253, 224, 71, 0.14);
+            --border-color: rgba(251, 191, 36, 0.25);
             --accent-grad: linear-gradient(135deg, #d97706, #b45309, #eab308);
             --ai-grad: linear-gradient(135deg, #b45309, #d97706, #0284c7);
-            --aura-grad: linear-gradient(120deg, #fde047, #f59e0b, #d97706, #fde047);
             --accent-primary: #fbbf24;
             --accent-secondary: #fde047;
-            --accent-glow: rgba(245, 158, 11, 0.42);
+            --accent-glow: rgba(245, 158, 11, 0.32);
             --panel-bg: rgba(18, 15, 9, 0.96);
-            --card-bg: rgba(24, 19, 11, 0.84);
+            --card-bg: rgba(26, 21, 12, 0.88);
+            --subcard-bg: rgba(255, 255, 255, 0.045);
+            --subcard-hover: rgba(255, 255, 255, 0.085);
         }
 
         [data-theme="ocean"] {
-            --bg-gradient: radial-gradient(circle at 20% 15%, #082338 0%, #040b14 50%, #061826 100%);
-            --wave-1: #061724;
-            --wave-2: #0a2438;
-            --wave-3: #0f334f;
-            --orb-1: rgba(6, 182, 212, 0.44);
-            --orb-2: rgba(59, 130, 246, 0.28);
-            --orb-3: rgba(14, 165, 233, 0.40);
-            --orb-4: rgba(103, 232, 249, 0.32);
-            --border-grad: linear-gradient(125deg, rgba(34,211,238,0.52), rgba(59,130,246,0.32), rgba(14,165,233,0.48), rgba(34,211,238,0.52));
+            --bg-base: #040b14;
+            --bg-gradient: radial-gradient(circle at 18% 12%, #0a2942 0%, #040b14 52%, #071b2b 100%);
+            --edge-glow: inset 0 0 65px rgba(6, 182, 212, 0.22), inset 0 0 24px rgba(59, 130, 246, 0.16);
+            --border-color: rgba(34, 211, 238, 0.24);
             --accent-grad: linear-gradient(135deg, #0891b2, #0284c7, #2563eb);
             --ai-grad: linear-gradient(135deg, #2563eb, #0891b2, #4f46e5);
-            --aura-grad: linear-gradient(120deg, #67e8f9, #06b6d4, #3b82f6, #67e8f9);
             --accent-primary: #22d3ee;
             --accent-secondary: #60a5fa;
-            --accent-glow: rgba(6, 182, 212, 0.45);
+            --accent-glow: rgba(6, 182, 212, 0.35);
             --panel-bg: rgba(6, 18, 29, 0.96);
-            --card-bg: rgba(8, 24, 38, 0.82);
+            --card-bg: rgba(9, 26, 42, 0.88);
+            --subcard-bg: rgba(255, 255, 255, 0.045);
+            --subcard-hover: rgba(255, 255, 255, 0.085);
         }
 
         /* ===================================================================== */
-        /* 2. الخط الشامل والأساسيات + تسريع العتاد (GPU Acceleration 120fps)     */
+        /* 2. الأساسيات والخط الشامل + التسريع العتادي 120fps                    */
         /* ===================================================================== */
         *, *::before, *::after, html, body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, span, p, a, div {
             font-family: 'Cairo', sans-serif !important;
@@ -143,20 +122,35 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #070b14;
+            background-color: var(--bg-base);
+            background-image: var(--bg-gradient);
             -webkit-tap-highlight-color: transparent;
-            text-rendering: optimizeSpeed;
+            touch-action: manipulation;
         }
 
-        .gpu-layer {
-            transform: translate3d(0, 0, 0);
-            backface-visibility: hidden;
-            perspective: 1000px;
-            will-change: transform, opacity;
+        /* إطار ضوئي خفيف حول حواف الشاشة (Zero-Lag GPU Composite) */
+        .screen-edge-frame {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 25;
+            box-shadow: var(--edge-glow);
+            transition: box-shadow 0.4s ease;
         }
 
-        body, aside, header {
-            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        .themed-panel {
+            background-color: var(--panel-bg);
+            border-color: var(--border-color);
+        }
+
+        .themed-card {
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+        }
+
+        .themed-accent-bg {
+            background: var(--accent-grad);
+            box-shadow: 0 6px 18px -4px var(--accent-glow);
         }
 
         ::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -164,72 +158,943 @@
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
 
         /* ===================================================================== */
-        /* 3. الخلفية الليلية المتموجة وتوهج الحواف (120Hz GPU)                  */
+        /* 3. القائمة الجانبية (تحريك عبر translate3d فقط لـ 120fps حقيقية)       */
         /* ===================================================================== */
-        .animated-bg {
-            background: var(--bg-gradient);
-            background-size: 160% 160%;
-            animation: midnightDrift 24s ease-in-out infinite alternate;
+        .sidebar-gpu {
+            transform: translate3d(100%, 0, 0);
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        .sidebar-gpu.is-open {
+            transform: translate3d(0, 0, 0);
         }
 
-        @keyframes midnightDrift {
-            0% { background-position: 0% 20%; }
-            100% { background-position: 100% 80%; }
+        .desktop-sidebar-gpu {
+            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: width;
         }
 
-        .themed-panel { background-color: var(--panel-bg); }
-        .themed-card { background-color: var(--card-bg); }
-        .themed-accent-bg {
-            background: var(--accent-grad);
-            box-shadow: 0 8px 24px -4px var(--accent-glow);
+        /* ===================================================================== */
+        /* 4. أنيميشن زر الـ 3 نقاط العلوية (GPU Transform Only)                 */
+        /* ===================================================================== */
+        .three-dots-btn {
+            position: relative;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+            will-change: transform;
+        }
+        .three-dots-btn:hover {
+            border-color: var(--accent-primary);
+        }
+        .three-dots-btn:active {
+            transform: translate3d(0, 0, 0) scale(0.92);
         }
 
-        .wave-container {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 34vh;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 1;
-            contain: strict;
-        }
-
-        .wave-svg {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 200%;
-            height: 100%;
+        .magic-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
         }
 
-        .wave-1 { animation: waveFlow 24s linear infinite; opacity: 0.58; }
-        .wave-2 { animation: waveFlowReverse 18s linear infinite; opacity: 0.40; }
-        .wave-3 { animation: waveFlow 30s linear infinite; opacity: 0.28; }
+        .dot-1 { animation: dotWave 2.2s ease-in-out infinite 0s; }
+        .dot-2 { animation: dotWave 2.2s ease-in-out infinite 0.22s; }
+        .dot-3 { animation: dotWave 2.2s ease-in-out infinite 0.44s; }
 
-        @keyframes waveFlow {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
-        }
-        @keyframes waveFlowReverse {
-            0% { transform: translate3d(-50%, 0, 0); }
-            100% { transform: translate3d(0, 0, 0); }
+        @keyframes dotWave {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            45% { transform: translate3d(0, -3px, 0) scale(1.25); }
         }
 
-        .wave-fill-1 { fill: var(--wave-1); transition: fill 0.5s ease; }
-        .wave-fill-2 { fill: var(--wave-2); transition: fill 0.5s ease; }
-        .wave-fill-3 { fill: var(--wave-3); transition: fill 0.5s ease; }
+        .three-dots-btn.is-open .dot-1 { animation: none; transform: translate3d(0, -2px, 0) scaleX(2.4); }
+        .three-dots-btn.is-open .dot-2 { animation: none; transform: translate3d(0, 0, 0) scaleX(1.6); }
+        .three-dots-btn.is-open .dot-3 { animation: none; transform: translate3d(0, 2px, 0) scaleX(2.4); }
 
-        /* هالات الشفق حول حواف الشاشة */
-        .screen-edge-aurora {
-            position: fixed;
-            inset: 0;
+        /* ===================================================================== */
+        /* 5. البطاقات الرئيسية (معرفة سعر الطباعة + اسأل الذكاء الاصطناعي)       */
+        /* ===================================================================== */
+        .hero-menu-card {
+            position: relative;
+            background: var(--accent-grad);
+            box-shadow: 0 12px 28px -8px var(--accent-glow);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .ai-menu-card {
+            position: relative;
+            background: var(--ai-grad);
+            box-shadow: 0 12px 28px -8px rgba(56, 189, 248, 0.32);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .hero-menu-card:hover, .ai-menu-card:hover {
+            transform: translate3d(0, -3px, 0) scale(1.01);
+        }
+        .hero-menu-card:active, .ai-menu-card:active {
+            transform: translate3d(0, 0, 0) scale(0.98);
+        }
+
+        /* وميض ضوئي ناعم وخفيف جداً على البطاقات */
+        .card-shimmer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+            transform: translate3d(-180%, 0, 0) skewX(-20deg);
+            animation: shimmerFast 5.5s ease-in-out infinite;
             pointer-events: none;
-            z-index: 25;
-            overflow: hidden;
-            contain: strict;
+            will-change: transform;
+        }
+
+        @keyframes shimmerFast {
+            0%, 55% { transform: translate3d(-180%, 0, 0) skewX(-20deg); }
+            90%, 100% { transform: translate3d(260%, 0, 0) skewX(-20deg); }
+        }
+
+        /* ===================================================================== */
+        /* 6. الأزرار الثانوية ومؤشر الصوت (بدون backdrop-filter ثقيل)             */
+        /* ===================================================================== */
+        .social-card {
+            background-color: var(--subcard-bg);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .social-card:hover {
+            transform: translate3d(0, -3px, 0);
+            background-color: var(--subcard-hover);
+            border-color: var(--accent-primary);
+        }
+        .social-card:active {
+            transform: translate3d(0, 0, 0) scale(0.97);
+        }
+
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: var(--accent-primary);
+            transform-origin: bottom;
+            will-change: transform;
+        }
+        .eq-playing .eq-bar-1 { animation: eqScale 0.75s ease-in-out infinite alternate; }
+        .eq-playing .eq-bar-2 { animation: eqScale 0.55s ease-in-out infinite alternate 0.18s; }
+        .eq-playing .eq-bar-3 { animation: eqScale 0.85s ease-in-out infinite alternate 0.32s; }
+        .eq-playing .eq-bar-4 { animation: eqScale 0.65s ease-in-out infinite alternate 0.12s; }
+        .eq-paused .eq-bar { transform: scaleY(0.25) !important; opacity: 0.4; animation: none !important; }
+
+        @keyframes eqScale {
+            0% { transform: scaleY(0.28); }
+            100% { transform: scaleY(1); }
+        }
+
+        .theme-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .theme-drawer.open { grid-template-rows: 1fr; }
+        .theme-drawer-inner { overflow: hidden; }
+    </style>
+</head>
+<body class="text-slate-100 font-sans antialiased selection:bg-white/20">
+
+    <!-- إطار ضوئي خفيف حول حواف الشاشة -->
+    <div class="screen-edge-frame" aria-hidden="true"></div>
+
+    <!-- كانفاس الثلوج الوحيد المُحسّن لـ 120fps -->
+    <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-20" aria-hidden="true"></canvas>
+
+    <!-- طبقة غير مرئية للإغلاق عند النقر خارج القائمة الجانبية على الهواتف بدون أي تظليل داكن -->
+    <div id="mobile-overlay" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 z-30 bg-transparent lg:hidden" aria-hidden="true"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. القائمة الجانبية للهواتف (مستديرة اليسار، مستقيمة اليمين)          -->
+    <!-- ===================================================================== -->
+    <aside id="sidebar" class="sidebar-gpu themed-panel fixed lg:hidden top-0 bottom-0 right-0 z-50 w-72 max-w-[calc(100vw-1.5rem)] rounded-l-3xl rounded-r-none border-y border-l border-r-0 flex flex-col justify-between shadow-2xl overflow-hidden">
+
+        <!-- رأس القائمة الجانبية بالكامل قابل للضغط للإغلاق بدون أيقونة X -->
+        <button type="button" onclick="toggleMobileSidebar()" aria-label="إغلاق القائمة الجانبية" class="w-full h-16 flex items-center justify-between px-4 border-b border-white/10 shrink-0 cursor-pointer hover:bg-white/5 active:scale-[0.98] transition-transform text-right group">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <div class="themed-accent-bg w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                </div>
+                <span class="font-bold text-base tracking-tight text-slate-100 whitespace-nowrap">القائمة الجانبية</span>
+            </div>
+        </button>
+
+        <!-- محتوى القائمة الجانبية للهواتف: زر تواصل معي -->
+        <nav class="flex-1 p-3 space-y-2 overflow-y-auto">
+            <a href="https://t.me/krs50" target="_blank" rel="noopener noreferrer" class="group w-full flex items-center justify-between px-3.5 py-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-sky-400/40 transition-colors">
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shrink-0">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    </span>
+                    <div class="text-right">
+                        <div class="text-sm font-bold text-slate-100 leading-tight">تواصل معي</div>
+                        <div class="text-[11px] font-medium text-sky-400/90 mt-0.5" dir="ltr">@krs50</div>
+                    </div>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 group-hover:text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+            </a>
+        </nav>
+
+        <!-- تذييل القائمة الجانبية للهواتف: تغيير الثيم + إيقاف/تشغيل الموسيقى -->
+        <div class="p-3 border-t border-white/10 shrink-0 space-y-2 bg-black/25">
+            <!-- قائمة تغيير الثيم -->
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 overflow-hidden">
+                <button type="button" onclick="toggleThemeMenu('mobile')" class="w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-semibold text-slate-100 hover:bg-white/[0.06] transition-colors cursor-pointer">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-slate-100">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                        </span>
+                        <div class="text-right">
+                            <div class="leading-tight">تغيير الثيم</div>
+                            <div id="mobile-current-theme-label" class="text-[11px] font-normal text-slate-400">ليلة الشفق</div>
+                        </div>
+                    </div>
+                    <svg id="mobile-theme-chevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+
+                <div id="mobile-theme-drawer" class="theme-drawer">
+                    <div class="theme-drawer-inner">
+                        <div class="p-2 pt-1 space-y-1 border-t border-white/10">
+                            <button type="button" data-theme-btn="aurora" onclick="selectTheme('aurora')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-indigo-600 to-sky-400 ring-2 ring-white/20"></span>ليلة الشفق</span>
+                                <span class="theme-check text-indigo-400 font-bold">✓</span>
+                            </button>
+                            <button type="button" data-theme-btn="emerald" onclick="selectTheme('emerald')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-300 ring-2 ring-white/20"></span>الزمرد الملكي</span>
+                                <span class="theme-check text-emerald-400 font-bold hidden">✓</span>
+                            </button>
+                            <button type="button" data-theme-btn="ruby" onclick="selectTheme('ruby')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-rose-600 to-amber-400 ring-2 ring-white/20"></span>ياقوت الغسق</span>
+                                <span class="theme-check text-rose-400 font-bold hidden">✓</span>
+                            </button>
+                            <button type="button" data-theme-btn="gold" onclick="selectTheme('gold')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-amber-600 to-yellow-300 ring-2 ring-white/20"></span>الذهب الأسود</span>
+                                <span class="theme-check text-amber-400 font-bold hidden">✓</span>
+                            </button>
+                            <button type="button" data-theme-btn="ocean" onclick="selectTheme('ocean')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-cyan-600 to-blue-400 ring-2 ring-white/20"></span>المحيط العميق</span>
+                                <span class="theme-check text-cyan-400 font-bold hidden">✓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر إيقاف / تشغيل الموسيقى -->
+            <button type="button" onclick="toggleMusicUserPreference()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-sm font-semibold text-slate-100 transition-colors cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-slate-100">
+                        <svg class="music-icon-on w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        <svg class="music-icon-off w-4 h-4 hidden text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+                    </span>
+                    <div class="text-right">
+                        <div class="music-status-text leading-tight">إيقاف الموسيقى</div>
+                        <div class="music-sub-text text-[11px] font-normal text-slate-400">Quiet on Venus • 25%</div>
+                    </div>
+                </div>
+                <div class="music-eq eq-playing flex items-end gap-[2.5px] h-4 px-1">
+                    <span class="eq-bar eq-bar-1 h-3.5"></span>
+                    <span class="eq-bar eq-bar-2 h-3.5"></span>
+                    <span class="eq-bar eq-bar-3 h-3.5"></span>
+                    <span class="eq-bar eq-bar-4 h-3.5"></span>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- الهيكل الرئيسي للصفحة                                                 -->
+    <!-- ===================================================================== -->
+    <div class="relative z-10 flex h-screen w-full overflow-hidden">
+
+        <!-- ===================================================================== -->
+        <!-- 2. القائمة الجانبية للشاشات الكبيرة (Desktop Sidebar)                  -->
+        <!-- ===================================================================== -->
+        <aside id="desktop-sidebar" class="desktop-sidebar-gpu themed-panel hidden lg:flex w-72 border-l flex-col justify-between shrink-0">
+
+            <button type="button" onclick="toggleDesktopSidebar()" aria-label="طي أو توسيع القائمة الجانبية" class="w-full h-16 flex items-center justify-between px-4 border-b border-white/10 shrink-0 cursor-pointer hover:bg-white/5 transition-colors text-right group">
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <div class="themed-accent-bg w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                    </div>
+                    <span class="sidebar-text font-bold text-base tracking-tight text-slate-100 whitespace-nowrap">القائمة الجانبية</span>
+                </div>
+            </button>
+
+            <nav class="flex-1 p-3 space-y-2 overflow-y-auto">
+                <a href="https://t.me/krs50" target="_blank" rel="noopener noreferrer" title="تواصل معي (@krs50)" class="group w-full flex items-center justify-between px-3 py-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-sky-400/40 transition-colors">
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shrink-0">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        </span>
+                        <div class="sidebar-text text-right whitespace-nowrap">
+                            <div class="text-sm font-bold text-slate-100 leading-tight">تواصل معي</div>
+                            <div class="text-[11px] font-medium text-sky-400/90 mt-0.5" dir="ltr">@krs50</div>
+                        </div>
+                    </div>
+                    <svg class="sidebar-text w-4 h-4 text-slate-400 group-hover:text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+                </a>
+            </nav>
+
+            <div class="p-3 border-t border-white/10 shrink-0 space-y-2 bg-black/25">
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleThemeMenu('desktop')" title="تغيير الثيم" class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-slate-100 hover:bg-white/[0.06] transition-colors cursor-pointer">
+                        <div class="flex items-center gap-2.5 overflow-hidden">
+                            <span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-slate-100 shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                            </span>
+                            <div class="sidebar-text text-right whitespace-nowrap">
+                                <div class="leading-tight">تغيير الثيم</div>
+                                <div id="desktop-current-theme-label" class="text-[11px] font-normal text-slate-400">ليلة الشفق</div>
+                            </div>
+                        </div>
+                        <svg id="desktop-theme-chevron" class="sidebar-text w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+
+                    <div id="desktop-theme-drawer" class="theme-drawer sidebar-text">
+                        <div class="theme-drawer-inner">
+                            <div class="p-2 pt-1 space-y-1 border-t border-white/10">
+                                <button type="button" data-theme-btn="aurora" onclick="selectTheme('aurora')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                    <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-indigo-600 to-sky-400 ring-2 ring-white/20"></span>ليلة الشفق</span>
+                                    <span class="theme-check text-indigo-400 font-bold">✓</span>
+                                </button>
+                                <button type="button" data-theme-btn="emerald" onclick="selectTheme('emerald')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                    <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-300 ring-2 ring-white/20"></span>الزمرد الملكي</span>
+                                    <span class="theme-check text-emerald-400 font-bold hidden">✓</span>
+                                </button>
+                                <button type="button" data-theme-btn="ruby" onclick="selectTheme('ruby')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                    <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-rose-600 to-amber-400 ring-2 ring-white/20"></span>ياقوت الغسق</span>
+                                    <span class="theme-check text-rose-400 font-bold hidden">✓</span>
+                                </button>
+                                <button type="button" data-theme-btn="gold" onclick="selectTheme('gold')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                    <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-amber-600 to-yellow-300 ring-2 ring-white/20"></span>الذهب الأسود</span>
+                                    <span class="theme-check text-amber-400 font-bold hidden">✓</span>
+                                </button>
+                                <button type="button" data-theme-btn="ocean" onclick="selectTheme('ocean')" class="theme-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer">
+                                    <span class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full bg-gradient-to-tr from-cyan-600 to-blue-400 ring-2 ring-white/20"></span>المحيط العميق</span>
+                                    <span class="theme-check text-cyan-400 font-bold hidden">✓</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="toggleMusicUserPreference()" title="إيقاف أو تشغيل الموسيقى" class="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-sm font-semibold text-slate-100 transition-colors cursor-pointer">
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-slate-100 shrink-0">
+                            <svg class="music-icon-on w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                            <svg class="music-icon-off w-4 h-4 hidden text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+                        </span>
+                        <div class="sidebar-text text-right whitespace-nowrap">
+                            <div class="music-status-text leading-tight">إيقاف الموسيقى</div>
+                            <div class="music-sub-text text-[11px] font-normal text-slate-400">Quiet on Venus • 25%</div>
+                        </div>
+                    </div>
+                    <div class="sidebar-text music-eq eq-playing flex items-end gap-[2.5px] h-4 px-1 shrink-0">
+                        <span class="eq-bar eq-bar-1 h-3.5"></span>
+                        <span class="eq-bar eq-bar-2 h-3.5"></span>
+                        <span class="eq-bar eq-bar-3 h-3.5"></span>
+                        <span class="eq-bar eq-bar-4 h-3.5"></span>
+                    </div>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ===================================================================== -->
+        <!-- 3. منطقة المحتوى والشريط العلوي (Main Area & Top Header)               -->
+        <!-- ===================================================================== -->
+        <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+
+            <!-- الشريط العلوي بدون نقطة خضراء وبدون blur ثقيل -->
+            <header class="themed-card h-16 shrink-0 border-b px-4 sm:px-6 flex items-center justify-between relative">
+                <!-- زر الـ 3 نقاط المتحرك على اليمين -->
+                <div class="flex items-center z-10">
+                    <button type="button" id="top-dots-btn" onclick="handleTopDotsClick()" aria-label="فتح أو إغلاق القائمة الجانبية" class="three-dots-btn w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span class="magic-dot dot-1"></span>
+                        <span class="magic-dot dot-2"></span>
+                        <span class="magic-dot dot-3"></span>
+                    </button>
+                </div>
+
+                <!-- عنوان أنيق في منتصف الشريط العلوي -->
+                <div class="absolute inset-x-0 flex items-center justify-center pointer-events-none px-16">
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-slate-100 truncate">
+                        القائمة الرئيسية
+                    </h1>
+                </div>
+
+                <div class="w-11 h-11 shrink-0" aria-hidden="true"></div>
+            </header>
+
+            <!-- مساحة العمل الرئيسية (Main Menu Workspace) -->
+            <main class="flex-1 p-4 sm:p-6 overflow-y-auto flex flex-col">
+                <div class="themed-card w-full flex-1 rounded-3xl border p-5 sm:p-8 shadow-xl flex flex-col items-center justify-center">
+
+                    <div class="w-full max-w-xl flex flex-col items-center gap-4 sm:gap-5">
+
+                        <!-- 1. بطاقة/رابط القائمة الرئيسية: معرفة سعر الطباعة -> ينقلك إلى print.html -->
+                        <a href="print.html" id="print-price-card" class="hero-menu-card group w-full flex items-center justify-between p-4 sm:p-5 rounded-3xl text-white border border-white/25 cursor-pointer overflow-hidden">
+                            <span class="card-shimmer" aria-hidden="true"></span>
+
+                            <div class="relative flex items-center gap-3.5 sm:gap-4 text-right min-w-0">
+                                <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                                </span>
+
+                                <div class="min-w-0">
+                                    <div class="text-lg sm:text-xl font-extrabold tracking-wide text-white leading-snug">
+                                        معرفـة سعر الطباعـة
+                                    </div>
+                                    <div class="text-xs sm:text-sm font-medium text-white/85 mt-0.5 truncate">
+                                        احسب تكلفة الطباعة والملازم بسهولة
+                                    </div>
+                                </div>
+                            </div>
+
+                            <span class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0 mr-2">
+                                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                            </span>
+                        </a>
+
+                        <!-- 2. بطاقة/رابط الذكاء الاصطناعي: اسأل الذكاء الاصطناعي -> يفتح DeepSeek مباشرة -->
+                        <a href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer" class="ai-menu-card group w-full flex items-center justify-between p-4 sm:p-5 rounded-3xl text-white border border-white/25 cursor-pointer overflow-hidden">
+                            <span class="card-shimmer" style="animation-delay: 1.5s;" aria-hidden="true"></span>
+
+                            <div class="relative flex items-center gap-3.5 sm:gap-4 text-right min-w-0">
+                                <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                                </span>
+
+                                <div class="min-w-0">
+                                    <div class="text-lg sm:text-xl font-extrabold tracking-wide text-white leading-snug">
+                                        اسأل الذكاء الاصطناعي
+                                    </div>
+                                    <div class="text-xs sm:text-sm font-medium text-white/85 mt-0.5 truncate">
+                                        الدخول المباشر إلى DeepSeek AI
+                                    </div>
+                                </div>
+                            </div>
+
+                            <span class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0 mr-2">
+                                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+                            </span>
+                        </a>
+
+                        <!-- الأزرار الثانوية الثلاثة أسفل البطاقات الرئيسية -->
+                        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5 pt-1">
+
+                            <!-- 1. صفحة الطباعة -->
+                            <a href="https://t.me/KRPRT" target="_blank" rel="noopener noreferrer" class="social-card group flex items-center justify-between p-3.5 sm:p-4 rounded-2xl overflow-hidden">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 shrink-0">
+                                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                                    </span>
+                                    <div class="text-right truncate">
+                                        <div class="text-sm font-bold text-slate-100 group-hover:text-white">صفحة الطباعة</div>
+                                        <div class="text-xs font-medium text-sky-400/90 mt-0.5" dir="ltr">@KRPRT</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-slate-400 group-hover:text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+                            </a>
+
+                            <!-- 2. قناتي الشخصية -->
+                            <a href="https://t.me/YHOJO" target="_blank" rel="noopener noreferrer" class="social-card group flex items-center justify-between p-3.5 sm:p-4 rounded-2xl overflow-hidden">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-400 shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                                    </span>
+                                    <div class="text-right truncate">
+                                        <div class="text-sm font-bold text-slate-100 group-hover:text-white">قناتي الشخصية</div>
+                                        <div class="text-xs font-medium text-indigo-400/90 mt-0.5" dir="ltr">@YHOJO</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+                            </a>
+
+                            <!-- 3. يوتيوب -->
+                            <a href="https://youtube.com/@xp2arena?si=ajQemgotEDz99WGj" target="_blank" rel="noopener noreferrer" class="social-card group flex items-center justify-between p-3.5 sm:p-4 rounded-2xl overflow-hidden">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/25 flex items-center justify-center text-rose-400 shrink-0">
+                                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                    </span>
+                                    <div class="text-right truncate">
+                                        <div class="text-sm font-bold text-slate-100 group-hover:text-white">يوتيوب</div>
+                                        <div class="text-xs font-medium text-rose-400/90 mt-0.5" dir="ltr">@xp2arena</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-slate-400 group-hover:text-rose-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+                            </a>
+
+                        </div>
+
+                        <!-- واتساب كنص فقط (ليس زراً ولا رابطاً) -->
+                        <div class="flex items-center justify-center gap-2 text-sm text-slate-300 select-text pt-1">
+                            <svg class="w-4 h-4 fill-emerald-400 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                            <span class="font-semibold text-slate-200">واتساب:</span>
+                            <span class="font-bold text-emerald-400 tracking-wide" dir="ltr">@KRS20</span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- المنطق البرمجي المُحسّن لـ 120fps حقيقية (Zero-Lag Engine)             -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. نظام الثيمات الليلية الفاخرة (5 ثيمات)
+        // =====================================================================
+        const THEMES_META = {
+            aurora:  { name: 'ليلة الشفق',   snowFill: 'rgba(226, 238, 255, 0.72)' },
+            emerald: { name: 'الزمرد الملكي', snowFill: 'rgba(215, 252, 240, 0.70)' },
+            ruby:    { name: 'ياقوت الغسق',  snowFill: 'rgba(255, 228, 236, 0.70)' },
+            gold:    { name: 'الذهب الأسود',  snowFill: 'rgba(254, 243, 199, 0.68)' },
+            ocean:   { name: 'المحيط العميق', snowFill: 'rgba(215, 246, 255, 0.72)' }
+        };
+
+        let activeSnowFill = THEMES_META.aurora.snowFill;
+
+        function selectTheme(themeKey) {
+            const meta = THEMES_META[themeKey] || THEMES_META.aurora;
+            document.documentElement.setAttribute('data-theme', themeKey);
+            activeSnowFill = meta.snowFill;
+
+            try {
+                localStorage.setItem('night_workspace_theme', themeKey);
+            } catch (e) {}
+
+            const mLabel = document.getElementById('mobile-current-theme-label');
+            const dLabel = document.getElementById('desktop-current-theme-label');
+            if (mLabel) mLabel.textContent = meta.name;
+            if (dLabel) dLabel.textContent = meta.name;
+
+            document.querySelectorAll('.theme-option-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-theme-btn') === themeKey;
+                const check = btn.querySelector('.theme-check');
+                btn.classList.toggle('bg-white/15', isSelected);
+                btn.classList.toggle('text-white', isSelected);
+                if (check) check.classList.toggle('hidden', !isSelected);
+            });
+        }
+
+        function toggleThemeMenu(target) {
+            const drawer = document.getElementById(`${target}-theme-drawer`);
+            const chevron = document.getElementById(`${target}-theme-chevron`);
+            if (!drawer) return;
+
+            if (target === 'desktop' && isDesktopSidebarCollapsed) {
+                toggleDesktopSidebar();
+                drawer.classList.add('open');
+                if (chevron) chevron.style.transform = 'rotate(180deg)';
+                return;
+            }
+
+            const isOpen = drawer.classList.toggle('open');
+            if (chevron) {
+                chevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        }
+
+        // =====================================================================
+        // 2. التحكم في القائمة الجانبية (GPU Transform 120fps)
+        // =====================================================================
+        let isDesktopSidebarCollapsed = false;
+        let isMobileSidebarOpen = false;
+
+        function handleTopDotsClick() {
+            if (window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            } else {
+                toggleDesktopSidebar();
+            }
+        }
+
+        function syncDotsAnimationState() {
+            const dotsBtn = document.getElementById('top-dots-btn');
+            if (!dotsBtn) return;
+            const isActive = window.innerWidth < 1024 ? isMobileSidebarOpen : !isDesktopSidebarCollapsed;
+            dotsBtn.classList.toggle('is-open', isActive);
+        }
+
+        function toggleDesktopSidebar() {
+            const sidebar = document.getElementById('desktop-sidebar');
+            if (!sidebar) return;
+            const texts = sidebar.querySelectorAll('.sidebar-text');
+
+            isDesktopSidebarCollapsed = !isDesktopSidebarCollapsed;
+            sidebar.classList.toggle('w-72', !isDesktopSidebarCollapsed);
+            sidebar.classList.toggle('w-20', isDesktopSidebarCollapsed);
+            texts.forEach(el => el.classList.toggle('hidden', isDesktopSidebarCollapsed));
+
+            syncDotsAnimationState();
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            if (!sidebar) return;
+
+            isMobileSidebarOpen = !sidebar.classList.contains('is-open');
+            sidebar.classList.toggle('is-open', isMobileSidebarOpen);
+            if (overlay) overlay.classList.toggle('hidden', !isMobileSidebarOpen);
+
+            syncDotsAnimationState();
+        }
+
+        // =====================================================================
+        // 3. محرك تساقط الثلوج فائق السرعة 120fps (Zero ShadowBlur Overhead)
+        // =====================================================================
+        function initSnowfall() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: true });
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = `${width}px`;
+                canvas.style.height = `${height}px`;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+
+            // عدد متوازن وخفيف جداً لمعالج الرسوميات
+            const flakeCount = Math.min(55, Math.floor((width * height) / 18000));
+            const flakes = Array.from({ length: flakeCount }, () => {
+                const depth = Math.random();
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 0.9 + depth * 1.9,
+                    speedY: 22 + depth * 45,
+                    speedX: (Math.random() - 0.5) * 14,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.28 + depth * 0.58
+                };
+            });
+
+            let lastTime = performance.now();
+
+            function renderSnow(now) {
+                const dt = Math.min((now - lastTime) * 0.001, 0.05);
+                lastTime = now;
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = activeSnowFill;
+
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    f.phase += 0.65 * dt;
+                    f.y += f.speedY * dt;
+                    f.x += (f.speedX + Math.sin(f.phase) * 14) * dt;
+
+                    if (f.y > height + 6) {
+                        f.y = -6;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 6) f.x = -6;
+                    if (f.x < -6) f.x = width + 6;
+
+                    ctx.globalAlpha = f.alpha;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(renderSnow);
+            }
+
+            requestAnimationFrame(renderSnow);
+        }
+
+        // =====================================================================
+        // 4. مقطوعة "Quiet on Venus" (جدولة تدريجية خفيفة Lookahead + صوت 25%)
+        // =====================================================================
+        let audioCtx = null;
+        let masterGain = null;
+        let isMusicLoopActive = false;
+        let isMusicEnabledByUser = true;
+        let schedulerInterval = null;
+
+        const BPM = 60;
+        const BEAT = 60 / BPM; // 1.0s
+
+        const NOTES = {
+            'C2':65.41,'D2':73.42,'E2':82.41,'F2':87.31,'G2':98.00,'A2':110.00,'B2':123.47,
+            'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.00,'A3':220.00,'B3':246.94,
+            'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,'A4':440.00,'B4':493.88,
+            'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,
+            'REST':0
+        };
+
+        const MELODY = [
+            ['E4',2],['G4',1],['A4',1],['G4',2],['E4',2],
+            ['D4',2],['E4',1],['G4',1],['A4',4],
+            ['A4',2],['C5',1],['D5',1],['C5',2],['A4',2],
+            ['G4',2],['A4',1],['C5',1],['D5',4],
+            ['E5',2],['D5',1],['C5',1],['A4',2],['G4',2],
+            ['A4',2],['G4',1],['E4',1],['D4',4],
+            ['E4',2],['G4',1],['A4',1],['C5',2],['A4',2],
+            ['G4',4],['REST',4],
+        ];
+
+        const BASS = [
+            ['C3',4],['A2',4],['F2',4],['G2',4],
+            ['A2',4],['F2',4],['C3',4],['G2',4],
+            ['C3',4],['A2',4],['F2',4],['G2',4],
+            ['A2',4],['F2',4],['C3',4],['G2',4],
+        ];
+
+        const CHORDS = [
+            ['C4','E4','G4',4],['A3','C4','E4',4],
+            ['F3','A3','C4',4],['G3','B3','D4',4],
+            ['A3','C4','E4',4],['F3','A3','C4',4],
+            ['C4','E4','G4',4],['G3','B3','D4',4],
+            ['C4','E4','G4',4],['A3','C4','E4',4],
+            ['F3','A3','C4',4],['G3','B3','D4',4],
+            ['A3','C4','E4',4],['F3','A3','C4',4],
+            ['C4','E4','G4',4],['G3','B3','D4',4],
+        ];
+
+        // حساب طوابير الأحداث مسبقاً مرة واحدة لجدولتها تدريجياً بدون إجهاد المعالج
+        function buildEventTimeline() {
+            const events = [];
+            let t = 0;
+            for (const [n, d] of MELODY) {
+                const dur = d * BEAT;
+                if (n !== 'REST') events.push({ time: t, freq: NOTES[n], dur: dur * 0.95, type: 'sine', vol: 0.16 });
+                t += dur;
+            }
+            const totalDuration = t + 0.4;
+
+            t = 0;
+            for (const [n, d] of BASS) {
+                const dur = d * BEAT;
+                events.push({ time: t, freq: NOTES[n], dur: dur * 0.95, type: 'triangle', vol: 0.09 });
+                t += dur;
+            }
+
+            t = 0;
+            for (const [n1, n2, n3, d] of CHORDS) {
+                const dur = d * BEAT;
+                events.push({ time: t, freq: NOTES[n1], dur: dur * 0.95, type: 'triangle', vol: 0.045 });
+                events.push({ time: t + 0.015, freq: NOTES[n2], dur: dur * 0.95, type: 'triangle', vol: 0.045 });
+                events.push({ time: t + 0.03, freq: NOTES[n3], dur: dur * 0.95, type: 'triangle', vol: 0.045 });
+                t += dur;
+            }
+
+            events.sort((a, b) => a.time - b.time);
+            return { events, totalDuration };
+        }
+
+        const VENUS_TIMELINE = buildEventTimeline();
+        let cycleStartTime = 0;
+        let nextEventIndex = 0;
+
+        function playVenusNote(freq, start, dur, type, vol) {
+            if (!freq || !audioCtx || !masterGain || !isMusicEnabledByUser) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+
+            gain.gain.setValueAtTime(0, start);
+            gain.gain.linearRampToValueAtTime(vol, start + 0.05);
+            gain.gain.exponentialRampToValueAtTime(vol * 0.6, start + dur * 0.4);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(start);
+            osc.stop(start + dur + 0.06);
+        }
+
+        // جدولة النوتات القادمة خلال 0.35 ثانية فقط (Lookahead Scheduler - صفر لاق)
+        function runLookaheadScheduler() {
+            if (!isMusicLoopActive || !isMusicEnabledByUser || !audioCtx || audioCtx.state !== 'running' || document.hidden) return;
+
+            const lookahead = 0.35;
+            const now = audioCtx.currentTime;
+
+            while (true) {
+                const ev = VENUS_TIMELINE.events[nextEventIndex];
+                const evPlayTime = cycleStartTime + ev.time;
+
+                if (evPlayTime < now + lookahead) {
+                    if (evPlayTime >= now - 0.05) {
+                        playVenusNote(ev.freq, Math.max(evPlayTime, now), ev.dur, ev.type, ev.vol);
+                    }
+                    nextEventIndex++;
+                    if (nextEventIndex >= VENUS_TIMELINE.events.length) {
+                        nextEventIndex = 0;
+                        cycleStartTime += VENUS_TIMELINE.totalDuration;
+                    }
+                } else {
+                    break;
+                }
+            }
+        }
+
+        function initAudioContextEarly() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                audioCtx = new AudioContext();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.25, audioCtx.currentTime); // صوت 25%
+                masterGain.connect(audioCtx.destination);
+            }
+        }
+
+        function startQuietOnVenus() {
+            if (!isMusicEnabledByUser || document.hidden) return;
+            try {
+                initAudioContextEarly();
+                if (!audioCtx) return;
+
+                const beginLoop = () => {
+                    if (!isMusicEnabledByUser || document.hidden || audioCtx.state !== 'running') return;
+                    if (!isMusicLoopActive) {
+                        isMusicLoopActive = true;
+                        cycleStartTime = audioCtx.currentTime + 0.02;
+                        nextEventIndex = 0;
+                        runLookaheadScheduler();
+                        clearInterval(schedulerInterval);
+                        schedulerInterval = setInterval(runLookaheadScheduler, 100);
+                    }
+                };
+
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(beginLoop).catch(() => {});
+                } else if (audioCtx.state === 'running') {
+                    beginLoop();
+                }
+            } catch (e) {}
+        }
+
+        function pauseQuietOnVenus() {
+            isMusicLoopActive = false;
+            clearInterval(schedulerInterval);
+            if (audioCtx && audioCtx.state === 'running') {
+                audioCtx.suspend().catch(() => {});
+            }
+        }
+
+        function updateMusicUI() {
+            document.querySelectorAll('.music-status-text').forEach(el => {
+                el.textContent = isMusicEnabledByUser ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى';
+            });
+            document.querySelectorAll('.music-sub-text').forEach(el => {
+                el.textContent = isMusicEnabledByUser ? 'Quiet on Venus • 25%' : 'متوقفة حالياً';
+            });
+            document.querySelectorAll('.music-icon-on').forEach(el => {
+                el.classList.toggle('hidden', !isMusicEnabledByUser);
+            });
+            document.querySelectorAll('.music-icon-off').forEach(el => {
+                el.classList.toggle('hidden', isMusicEnabledByUser);
+            });
+            document.querySelectorAll('.music-eq').forEach(el => {
+                el.classList.toggle('eq-playing', isMusicEnabledByUser);
+                el.classList.toggle('eq-paused', !isMusicEnabledByUser);
+            });
+        }
+
+        function toggleMusicUserPreference() {
+            isMusicEnabledByUser = !isMusicEnabledByUser;
+            try {
+                localStorage.setItem('night_workspace_music_enabled', String(isMusicEnabledByUser));
+            } catch (e) {}
+
+            if (isMusicEnabledByUser) {
+                startQuietOnVenus();
+            } else {
+                pauseQuietOnVenus();
+            }
+            updateMusicUI();
+        }
+
+        // التوقف التلقائي عند الخروج من المتصفح أو التطبيق والاستئناف عند العودة
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                pauseQuietOnVenus();
+            } else if (isMusicEnabledByUser) {
+                startQuietOnVenus();
+            }
+        });
+
+        window.addEventListener('pagehide', pauseQuietOnVenus);
+        window.addEventListener('blur', pauseQuietOnVenus);
+        window.addEventListener('focus', () => {
+            if (isMusicEnabledByUser && !document.hidden) startQuietOnVenus();
+        });
+
+        try {
+            if (localStorage.getItem('night_workspace_music_enabled') === 'false') {
+                isMusicEnabledByUser = false;
+            }
+        } catch (e) {}
+        if (isMusicEnabledByUser) startQuietOnVenus();
+
+        const instantUnlockEvents = ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'];
+        function unlockAudioImmediately() {
+            if (isMusicEnabledByUser && !isMusicLoopActive && !document.hidden) {
+                startQuietOnVenus();
+            }
+            if (isMusicLoopActive) {
+                instantUnlockEvents.forEach(evt => window.removeEventListener(evt, unlockAudioImmediately, true));
+            }
+        }
+        instantUnlockEvents.forEach(evt => {
+            window.addEventListener(evt, unlockAudioImmediately, { capture: true, passive: true });
+        });
+
+        // =====================================================================
+        // 5. التهيئة الشاملة عند تحميل الصفحة
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            let savedTheme = 'aurora';
+            try {
+                const storedTheme = localStorage.getItem('night_workspace_theme');
+                if (storedTheme && THEMES_META[storedTheme]) savedTheme = storedTheme;
+            } catch (e) {}
+            selectTheme(savedTheme);
+
+            updateMusicUI();
+            initSnowfall();
+            syncDotsAnimationState();
+            window.addEventListener('resize', syncDotsAnimationState, { passive: true });
+
+            if (isMusicEnabledByUser) startQuietOnVenus();
+        });
+    </script>
+</body>
+</html>ntain: strict;
         }
 
         .edge-orb {
