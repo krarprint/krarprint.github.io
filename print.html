@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="gold">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -9,112 +9,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-/* ===================================================================== */
-/* 1. متغيرات الثيمات الليلية الفاخرة (الذهب الأسود هو الافتراضي)        */
-/* ===================================================================== */
-:root, [data-theme="gold"] {
+:root {
     --bg-base: #090806;
     --bg-gradient: radial-gradient(circle at 20% 10%, #2a200d 0%, #090806 55%, #161108 100%);
-    --edge-glow: inset 0 0 50px rgba(245, 158, 11, 0.22), inset 0 0 18px rgba(253, 224, 71, 0.14);
-    --card-bg: rgba(24, 19, 11, 0.94);
+    --edge-glow: inset 0 0 45px rgba(245, 158, 11, 0.2), inset 0 0 16px rgba(253, 224, 71, 0.12);
+    --card-bg: rgba(24, 19, 11, 0.95);
     --sub-bg: rgba(255, 255, 255, 0.04);
     --border-color: rgba(251, 191, 36, 0.28);
     --accent-primary: #fbbf24;
     --accent-secondary: #fde047;
     --accent-grad: linear-gradient(135deg, #d97706, #b45309, #eab308);
-    --accent-glow: rgba(245, 158, 11, 0.35);
     --text-main: #fefce8;
     --text-muted: #d6d3d1;
-    --input-bg: rgba(15, 12, 7, 0.9);
+    --input-bg: rgba(15, 12, 7, 0.92);
 }
 
-[data-theme="aurora"] {
-    --bg-base: #070b14;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #16234a 0%, #070b14 55%, #0b1226 100%);
-    --edge-glow: inset 0 0 50px rgba(99, 102, 241, 0.24), inset 0 0 18px rgba(56, 189, 248, 0.16);
-    --card-bg: rgba(14, 22, 42, 0.94);
-    --sub-bg: rgba(255, 255, 255, 0.045);
-    --border-color: rgba(129, 140, 248, 0.28);
-    --accent-primary: #818cf8;
-    --accent-secondary: #38bdf8;
-    --accent-grad: linear-gradient(135deg, #4f46e5, #7c3aed, #0284c7);
-    --accent-glow: rgba(99, 102, 241, 0.35);
-    --text-main: #f8fafc;
-    --text-muted: #cbd5e1;
-    --input-bg: rgba(9, 14, 28, 0.9);
-}
-
-[data-theme="emerald"] {
-    --bg-base: #040d0a;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #0c3327 0%, #040d0a 55%, #071c15 100%);
-    --edge-glow: inset 0 0 50px rgba(16, 185, 129, 0.24), inset 0 0 18px rgba(45, 212, 191, 0.16);
-    --card-bg: rgba(8, 28, 21, 0.94);
-    --sub-bg: rgba(255, 255, 255, 0.045);
-    --border-color: rgba(52, 211, 153, 0.28);
-    --accent-primary: #34d399;
-    --accent-secondary: #2dd4bf;
-    --accent-grad: linear-gradient(135deg, #059669, #0d9488, #10b981);
-    --accent-glow: rgba(16, 185, 129, 0.35);
-    --text-main: #ecfdf5;
-    --text-muted: #a7f3d0;
-    --input-bg: rgba(5, 18, 13, 0.9);
-}
-
-[data-theme="ruby"] {
-    --bg-base: #0d050a;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #361229 0%, #0d050a 55%, #1f0a17 100%);
-    --edge-glow: inset 0 0 50px rgba(244, 63, 94, 0.24), inset 0 0 18px rgba(251, 191, 36, 0.15);
-    --card-bg: rgba(30, 11, 23, 0.94);
-    --sub-bg: rgba(255, 255, 255, 0.045);
-    --border-color: rgba(251, 113, 133, 0.28);
-    --accent-primary: #fb7185;
-    --accent-secondary: #fbbf24;
-    --accent-grad: linear-gradient(135deg, #e11d48, #be185d, #d97706);
-    --accent-glow: rgba(244, 63, 94, 0.35);
-    --text-main: #fff1f2;
-    --text-muted: #fecdd3;
-    --input-bg: rgba(20, 7, 15, 0.9);
-}
-
-[data-theme="ocean"] {
-    --bg-base: #040b14;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #0b2d4a 0%, #040b14 55%, #071d2e 100%);
-    --edge-glow: inset 0 0 50px rgba(6, 182, 212, 0.24), inset 0 0 18px rgba(59, 130, 246, 0.16);
-    --card-bg: rgba(9, 26, 42, 0.94);
-    --sub-bg: rgba(255, 255, 255, 0.045);
-    --border-color: rgba(34, 211, 238, 0.28);
-    --accent-primary: #22d3ee;
-    --accent-secondary: #60a5fa;
-    --accent-grad: linear-gradient(135deg, #0891b2, #0284c7, #2563eb);
-    --accent-glow: rgba(6, 182, 212, 0.35);
-    --text-main: #ecfeff;
-    --text-muted: #bae6fd;
-    --input-bg: rgba(6, 17, 28, 0.9);
-}
-
-/* ===================================================================== */
-/* 2. الأساسيات وضبط القياس التلقائي لجميع الشاشات (Responsive Fix)      */
-/* ===================================================================== */
-*, *::before, *::after { 
-    box-sizing: border-box; 
+*, *::before, *::after {
+    box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
     font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-html {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-}
-
-body {
+html, body {
     margin: 0;
     padding: 0;
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
+    overscroll-behavior-x: none;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
     background-color: var(--bg-base);
     background-image: var(--bg-gradient);
     background-attachment: fixed;
@@ -127,16 +54,13 @@ body {
     align-items: center;
     padding-top: calc(74px + env(safe-area-inset-top));
     padding-bottom: max(20px, env(safe-area-inset-bottom));
-    padding-left: max(12px, env(safe-area-inset-left));
-    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left: 14px;
+    padding-right: 14px;
 }
 
 .screen-edge-frame {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     pointer-events: none;
     z-index: 40;
     box-shadow: var(--edge-glow);
@@ -144,8 +68,7 @@ body {
 
 #snow-canvas {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
@@ -153,7 +76,7 @@ body {
 }
 
 /* ===================================================================== */
-/* 3. الشريط العلوي المتجاوب مع كل أحجام الشاشات                        */
+/* الشريط العلوي وزر الرجوع مع الأنيميشن                                 */
 /* ===================================================================== */
 .top-navbar {
     position: fixed;
@@ -161,37 +84,57 @@ body {
     left: 0;
     right: 0;
     width: 100%;
-    max-width: 100%;
-    height: calc(64px + env(safe-area-inset-top));
+    height: calc(62px + env(safe-area-inset-top));
     padding-top: env(safe-area-inset-top);
-    padding-left: max(14px, env(safe-area-inset-left));
-    padding-right: max(14px, env(safe-area-inset-right));
-    background: var(--card-bg);
+    padding-left: 16px;
+    padding-right: 16px;
+    background: rgba(18, 14, 8, 0.96);
     border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    justify-content: flex-start;
     z-index: 50;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .back-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 8px 12px;
-    border-radius: 13px;
-    background: var(--sub-bg);
-    border: 1px solid var(--border-color);
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(217, 119, 6, 0.08));
+    border: 1px solid rgba(251, 191, 36, 0.38);
     color: var(--text-main);
     text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 13.5px;
+    font-weight: 800;
     white-space: nowrap;
-    flex-shrink: 0;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.back-icon-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--accent-grad);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    animation: backPulse 2.4s ease-in-out infinite;
+}
+
+.back-icon-box svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.25s ease;
+}
+
+@keyframes backPulse {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3px); }
 }
 
 .back-btn:hover {
@@ -201,98 +144,26 @@ body {
     transform: scale(0.95);
 }
 
-.theme-switcher-wrapper {
-    position: relative;
-    flex-shrink: 0;
-}
-
-.theme-trigger-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 8px 12px;
-    border-radius: 13px;
-    background: var(--accent-grad);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 800;
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow: 0 4px 15px var(--accent-glow);
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.theme-trigger-btn:active {
-    transform: scale(0.95);
-}
-
-.theme-dropdown {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    width: 195px;
-    max-width: calc(100vw - 28px);
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
-    padding: 6px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-8px) scale(0.96);
-    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s;
-    z-index: 60;
-}
-
-.theme-dropdown.open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
-}
-
-.theme-item {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 10px;
-    border: none;
-    background: transparent;
-    color: var(--text-main);
-    font-size: 13px;
-    font-weight: 700;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: background-color 0.18s ease;
-    text-align: right;
-}
-
-.theme-item:hover, .theme-item.active {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.theme-dot {
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-left: 8px;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    vertical-align: middle;
-}
-
 /* ===================================================================== */
-/* 4. حاوية الحاسبة والبطاقات                                            */
+/* حاوية المحتوى ومستطيل العنوان المتوهج بلطف                           */
 /* ===================================================================== */
 .container {
     width: 100%;
-    max-width: 600px;
+    max-width: 580px;
     margin: 0 auto;
-    padding: 6px 0;
     position: relative;
     z-index: 10;
+}
+
+@keyframes headerGlow {
+    0%, 100% {
+        box-shadow: 0 10px 26px -4px rgba(245, 158, 11, 0.35), 0 0 14px rgba(253, 224, 71, 0.18);
+        border-color: rgba(253, 224, 71, 0.35);
+    }
+    50% {
+        box-shadow: 0 14px 36px -2px rgba(245, 158, 11, 0.65), 0 0 26px rgba(253, 224, 71, 0.42);
+        border-color: rgba(253, 224, 71, 0.75);
+    }
 }
 
 .header {
@@ -303,15 +174,15 @@ body {
     padding: 26px 16px;
     border-radius: 24px;
     margin-bottom: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 14px 32px -6px var(--accent-glow);
+    border: 1.5px solid rgba(253, 224, 71, 0.45);
+    animation: headerGlow 3.2s ease-in-out infinite;
     position: relative;
     overflow: hidden;
 }
 
 .header h1 {
     margin: 0;
-    font-size: clamp(24px, 6.5vw, 35px);
+    font-size: clamp(24px, 6.5vw, 34px);
     letter-spacing: 1.5px;
     font-weight: 900;
     color: #ffffff;
@@ -320,8 +191,8 @@ body {
 
 .header p {
     margin: 6px 0 0;
-    opacity: 0.95;
-    font-size: clamp(13px, 3.8vw, 16px);
+    opacity: 0.96;
+    font-size: clamp(13.5px, 3.8vw, 16px);
     font-weight: 700;
 }
 
@@ -331,7 +202,7 @@ body {
     border-radius: 24px;
     padding: 20px 16px;
     margin-bottom: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     border: 1px solid var(--border-color);
 }
 
@@ -364,11 +235,11 @@ select, input {
     border-radius: 15px;
     background: var(--input-bg);
     padding: 0 16px;
-    font-size: 16px !important; 
+    font-size: 16px !important;
     font-weight: 700;
     color: var(--text-main);
     outline: none;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    transition: border-color 0.2s ease;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -395,21 +266,12 @@ select {
     pointer-events: none;
 }
 
-select:hover, input:hover, select:focus, input:focus {
+select:focus, input:focus {
     border-color: var(--accent-primary);
 }
 
-@keyframes subtleShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-1.5px); }
-    75% { transform: translateX(1.5px); }
-}
-.input-shake {
-    animation: subtleShake 0.2s ease;
-}
-
 /* ===================================================================== */
-/* 5. صندوق النتائج والسعر النهائي                                        */
+/* صندوق النتائج والسعر النهائي                                          */
 /* ===================================================================== */
 .result {
     margin-top: 20px;
@@ -429,7 +291,7 @@ select:hover, input:hover, select:focus, input:focus {
     font-size: clamp(13.5px, 3.8vw, 16px);
     font-weight: 600;
 }
-.row span:first-child { 
+.row span:first-child {
     color: var(--text-muted);
     flex-shrink: 0;
 }
@@ -440,13 +302,11 @@ select:hover, input:hover, select:focus, input:focus {
     color: var(--text-main);
     opacity: 0.35;
     text-align: left;
-    transform: scale(0.96);
-    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    transition: opacity 0.2s ease, color 0.2s ease;
 }
 .value.active {
     opacity: 1;
     color: var(--accent-secondary);
-    transform: scale(1);
 }
 
 .price-box {
@@ -456,10 +316,8 @@ select:hover, input:hover, select:focus, input:focus {
     border-radius: 18px;
     padding: 18px 14px;
     text-align: center;
-    box-shadow: 0 10px 26px -4px var(--accent-glow);
+    box-shadow: 0 10px 24px -4px rgba(245, 158, 11, 0.38);
     border: 1px solid rgba(255, 255, 255, 0.25);
-    position: relative;
-    overflow: hidden;
 }
 
 .price-title {
@@ -478,7 +336,7 @@ select:hover, input:hover, select:focus, input:focus {
 }
 
 /* ===================================================================== */
-/* 6. زر التلكرام والملاحظات والتذييل                                     */
+/* زر التلكرام والملاحظات والتذييل                                       */
 /* ===================================================================== */
 .telegram-btn {
     display: flex;
@@ -494,8 +352,8 @@ select:hover, input:hover, select:focus, input:focus {
     padding: 15px;
     font-size: clamp(15px, 4.2vw, 18px);
     font-weight: 800;
-    box-shadow: 0 8px 22px rgba(0, 136, 204, 0.32);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    box-shadow: 0 8px 20px rgba(0, 136, 204, 0.32);
+    transition: transform 0.2s ease;
     touch-action: manipulation;
 }
 
@@ -550,22 +408,6 @@ select:hover, input:hover, select:focus, input:focus {
     color: var(--accent-primary);
     letter-spacing: 1px;
 }
-
-/* ضبط إضافي للهواتف ذات الشاشات الضيقة جداً */
-@media (max-width: 380px) {
-    .top-navbar {
-        padding-left: 10px;
-        padding-right: 10px;
-    }
-    .back-btn, .theme-trigger-btn {
-        padding: 7px 10px;
-        font-size: 12px;
-        gap: 5px;
-    }
-    .card {
-        padding: 16px 12px;
-    }
-}
 </style>
 </head>
 <body>
@@ -575,40 +417,14 @@ select:hover, input:hover, select:focus, input:focus {
 
 <header class="top-navbar">
     <a href="index.html" class="back-btn">
-        <i class="fas fa-arrow-right"></i>
+        <span class="back-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="M13 6l6 6-6 6"></path>
+            </svg>
+        </span>
         <span>القائمة الرئيسية</span>
     </a>
-
-    <div class="theme-switcher-wrapper" id="themeSwitcherWrapper">
-        <button type="button" class="theme-trigger-btn" id="themeTriggerBtn" onclick="toggleThemeDropdown()">
-            <i class="fas fa-palette"></i>
-            <span id="currentThemeName">الذهب الأسود</span>
-            <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
-        </button>
-
-        <div class="theme-dropdown" id="themeDropdown">
-            <button type="button" class="theme-item active" data-theme-opt="gold" onclick="applyTheme('gold')">
-                <span><span class="theme-dot" style="background: linear-gradient(135deg,#d97706,#fde047);"></span>الذهب الأسود</span>
-                <i class="fas fa-check check-icon" style="color: #fbbf24;"></i>
-            </button>
-            <button type="button" class="theme-item" data-theme-opt="aurora" onclick="applyTheme('aurora')">
-                <span><span class="theme-dot" style="background: linear-gradient(135deg,#4f46e5,#38bdf8);"></span>ليلة الشفق</span>
-                <i class="fas fa-check check-icon" style="color: #818cf8; display: none;"></i>
-            </button>
-            <button type="button" class="theme-item" data-theme-opt="emerald" onclick="applyTheme('emerald')">
-                <span><span class="theme-dot" style="background: linear-gradient(135deg,#059669,#2dd4bf);"></span>الزمرد الملكي</span>
-                <i class="fas fa-check check-icon" style="color: #34d399; display: none;"></i>
-            </button>
-            <button type="button" class="theme-item" data-theme-opt="ruby" onclick="applyTheme('ruby')">
-                <span><span class="theme-dot" style="background: linear-gradient(135deg,#e11d48,#fbbf24);"></span>ياقوت الغسق</span>
-                <i class="fas fa-check check-icon" style="color: #fb7185; display: none;"></i>
-            </button>
-            <button type="button" class="theme-item" data-theme-opt="ocean" onclick="applyTheme('ocean')">
-                <span><span class="theme-dot" style="background: linear-gradient(135deg,#0891b2,#60a5fa);"></span>المحيط العميق</span>
-                <i class="fas fa-check check-icon" style="color: #22d3ee; display: none;"></i>
-            </button>
-        </div>
-    </div>
 </header>
 
 <div class="container">
@@ -659,7 +475,7 @@ select:hover, input:hover, select:focus, input:focus {
             </div>
         </div>
 
-        <a href="https://t.me/KRS50" target="_blank" rel="noopener noreferrer" class="telegram-btn" id="telegramBtn">
+        <a href="https://t.me/KRS50" target="_blank" rel="noopener noreferrer" class="telegram-btn">
             <i class="fab fa-telegram-plane"></i>
             تواصل معي عبر تلجرام
         </a>
@@ -682,56 +498,7 @@ select:hover, input:hover, select:focus, input:focus {
 
 <script>
 // =====================================================================
-// 1. نظام الثيمات
-// =====================================================================
-const THEME_CONFIG = {
-    gold:    { label: 'الذهب الأسود',  snow: 'rgba(254, 243, 199, 0.72)' },
-    aurora:  { label: 'ليلة الشفق',   snow: 'rgba(226, 238, 255, 0.72)' },
-    emerald: { label: 'الزمرد الملكي', snow: 'rgba(215, 252, 240, 0.72)' },
-    ruby:    { label: 'ياقوت الغسق',  snow: 'rgba(255, 228, 236, 0.72)' },
-    ocean:   { label: 'المحيط العميق', snow: 'rgba(215, 246, 255, 0.72)' }
-};
-
-let currentSnowColor = THEME_CONFIG.gold.snow;
-
-function applyTheme(themeKey, saveChoice = true) {
-    const cfg = THEME_CONFIG[themeKey] || THEME_CONFIG.gold;
-    document.documentElement.setAttribute('data-theme', themeKey);
-    currentSnowColor = cfg.snow;
-
-    const labelEl = document.getElementById('currentThemeName');
-    if (labelEl) labelEl.textContent = cfg.label;
-
-    document.querySelectorAll('.theme-item').forEach(btn => {
-        const isMatch = btn.getAttribute('data-theme-opt') === themeKey;
-        btn.classList.toggle('active', isMatch);
-        const icon = btn.querySelector('.check-icon');
-        if (icon) icon.style.display = isMatch ? 'inline-block' : 'none';
-    });
-
-    if (saveChoice) {
-        try { localStorage.setItem('krar_print_theme', themeKey); } catch (e) {}
-    }
-
-    const dropdown = document.getElementById('themeDropdown');
-    if (dropdown) dropdown.classList.remove('open');
-}
-
-function toggleThemeDropdown() {
-    const dropdown = document.getElementById('themeDropdown');
-    if (dropdown) dropdown.classList.toggle('open');
-}
-
-document.addEventListener('click', (e) => {
-    const wrapper = document.getElementById('themeSwitcherWrapper');
-    const dropdown = document.getElementById('themeDropdown');
-    if (wrapper && dropdown && !wrapper.contains(e.target)) {
-        dropdown.classList.remove('open');
-    }
-});
-
-// =====================================================================
-// 2. محرك تساقط الثلوج الخفيف 120fps
+// 1. محرك تساقط الثلوج الخفيف والسلس (Ultra-Light 120fps)
 // =====================================================================
 function initFastSnow() {
     const canvas = document.getElementById('snow-canvas');
@@ -752,17 +519,17 @@ function initFastSnow() {
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const count = Math.min(45, Math.floor((width * height) / 19000));
+    const count = Math.min(35, Math.floor((width * height) / 22000));
     const flakes = Array.from({ length: count }, () => {
         const depth = Math.random();
         return {
             x: Math.random() * width,
             y: Math.random() * height,
-            r: 1 + depth * 1.8,
-            vy: 24 + depth * 44,
-            vx: (Math.random() - 0.5) * 14,
+            r: 1 + depth * 1.6,
+            vy: 22 + depth * 40,
+            vx: (Math.random() - 0.5) * 12,
             phase: Math.random() * Math.PI * 2,
-            alpha: 0.3 + depth * 0.55
+            alpha: 0.3 + depth * 0.5
         };
     });
 
@@ -772,13 +539,13 @@ function initFastSnow() {
         last = now;
 
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = currentSnowColor;
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.72)';
 
         for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
             f.phase += 0.7 * dt;
             f.y += f.vy * dt;
-            f.x += (f.vx + Math.sin(f.phase) * 14) * dt;
+            f.x += (f.vx + Math.sin(f.phase) * 12) * dt;
 
             if (f.y > height + 6) {
                 f.y = -6;
@@ -799,7 +566,7 @@ function initFastSnow() {
 }
 
 // =====================================================================
-// 3. مقطوعة "Quiet on Venus"
+// 2. مقطوعة "Quiet on Venus" (صوت هادئ 20%)
 // =====================================================================
 let audioCtx = null;
 let masterGain = null;
@@ -980,7 +747,7 @@ function unlockAudio() {
 unlockEvents.forEach(ev => window.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
 
 // =====================================================================
-// 4. منطق حاسبة أسعار الطباعة KRAR PRINTING
+// 3. منطق حاسبة أسعار الطباعة KRAR PRINTING
 // =====================================================================
 const discounts = [
     { min: 1, max: 34, papersPerGroup: 2, price: 250 },
@@ -1007,14 +774,8 @@ function parseArabicNumber(str) {
 }
 
 type.addEventListener("change", calculate);
-
 ['input', 'keyup', 'change', 'paste'].forEach(evt => {
-    number.addEventListener(evt, function() {
-        number.classList.remove("input-shake");
-        void number.offsetWidth;
-        number.classList.add("input-shake");
-        calculate();
-    });
+    number.addEventListener(evt, calculate);
 });
 
 function calculate() {
@@ -1093,7 +854,6 @@ function calculate() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    applyTheme('gold', false);
     initFastSnow();
     startVenusMusic();
 });
