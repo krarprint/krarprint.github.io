@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="gold">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>KRAR PRINTING — حاسبة أسعار الطباعة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +15,8 @@
 :root, [data-theme="gold"] {
     --bg-base: #090806;
     --bg-gradient: radial-gradient(circle at 20% 10%, #2a200d 0%, #090806 55%, #161108 100%);
-    --edge-glow: inset 0 0 60px rgba(245, 158, 11, 0.22), inset 0 0 22px rgba(253, 224, 71, 0.14);
-    --card-bg: rgba(24, 19, 11, 0.92);
+    --edge-glow: inset 0 0 50px rgba(245, 158, 11, 0.22), inset 0 0 18px rgba(253, 224, 71, 0.14);
+    --card-bg: rgba(24, 19, 11, 0.94);
     --sub-bg: rgba(255, 255, 255, 0.04);
     --border-color: rgba(251, 191, 36, 0.28);
     --accent-primary: #fbbf24;
@@ -31,8 +31,8 @@
 [data-theme="aurora"] {
     --bg-base: #070b14;
     --bg-gradient: radial-gradient(circle at 20% 10%, #16234a 0%, #070b14 55%, #0b1226 100%);
-    --edge-glow: inset 0 0 60px rgba(99, 102, 241, 0.24), inset 0 0 22px rgba(56, 189, 248, 0.16);
-    --card-bg: rgba(14, 22, 42, 0.92);
+    --edge-glow: inset 0 0 50px rgba(99, 102, 241, 0.24), inset 0 0 18px rgba(56, 189, 248, 0.16);
+    --card-bg: rgba(14, 22, 42, 0.94);
     --sub-bg: rgba(255, 255, 255, 0.045);
     --border-color: rgba(129, 140, 248, 0.28);
     --accent-primary: #818cf8;
@@ -47,8 +47,8 @@
 [data-theme="emerald"] {
     --bg-base: #040d0a;
     --bg-gradient: radial-gradient(circle at 20% 10%, #0c3327 0%, #040d0a 55%, #071c15 100%);
-    --edge-glow: inset 0 0 60px rgba(16, 185, 129, 0.24), inset 0 0 22px rgba(45, 212, 191, 0.16);
-    --card-bg: rgba(8, 28, 21, 0.92);
+    --edge-glow: inset 0 0 50px rgba(16, 185, 129, 0.24), inset 0 0 18px rgba(45, 212, 191, 0.16);
+    --card-bg: rgba(8, 28, 21, 0.94);
     --sub-bg: rgba(255, 255, 255, 0.045);
     --border-color: rgba(52, 211, 153, 0.28);
     --accent-primary: #34d399;
@@ -63,8 +63,8 @@
 [data-theme="ruby"] {
     --bg-base: #0d050a;
     --bg-gradient: radial-gradient(circle at 20% 10%, #361229 0%, #0d050a 55%, #1f0a17 100%);
-    --edge-glow: inset 0 0 60px rgba(244, 63, 94, 0.24), inset 0 0 22px rgba(251, 191, 36, 0.15);
-    --card-bg: rgba(30, 11, 23, 0.92);
+    --edge-glow: inset 0 0 50px rgba(244, 63, 94, 0.24), inset 0 0 18px rgba(251, 191, 36, 0.15);
+    --card-bg: rgba(30, 11, 23, 0.94);
     --sub-bg: rgba(255, 255, 255, 0.045);
     --border-color: rgba(251, 113, 133, 0.28);
     --accent-primary: #fb7185;
@@ -79,8 +79,8 @@
 [data-theme="ocean"] {
     --bg-base: #040b14;
     --bg-gradient: radial-gradient(circle at 20% 10%, #0b2d4a 0%, #040b14 55%, #071d2e 100%);
-    --edge-glow: inset 0 0 60px rgba(6, 182, 212, 0.24), inset 0 0 22px rgba(59, 130, 246, 0.16);
-    --card-bg: rgba(9, 26, 42, 0.92);
+    --edge-glow: inset 0 0 50px rgba(6, 182, 212, 0.24), inset 0 0 18px rgba(59, 130, 246, 0.16);
+    --card-bg: rgba(9, 26, 42, 0.94);
     --sub-bg: rgba(255, 255, 255, 0.045);
     --border-color: rgba(34, 211, 238, 0.28);
     --accent-primary: #22d3ee;
@@ -93,28 +93,35 @@
 }
 
 /* ===================================================================== */
-/* 2. الأساسيات وتسريع الأداء 120fps (Zero-Lag GPU Rendering)            */
+/* 2. الأساسيات وضبط القياس التلقائي لجميع الشاشات (Responsive Fix)      */
 /* ===================================================================== */
-html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-}
-
-* { 
+*, *::before, *::after { 
     box-sizing: border-box; 
     -webkit-tap-highlight-color: transparent;
     font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     background-color: var(--bg-base);
     background-image: var(--bg-gradient);
     background-attachment: fixed;
     color: var(--text-main);
     position: relative;
-    overflow-x: hidden;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -126,7 +133,10 @@ body {
 
 .screen-edge-frame {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     z-index: 40;
     box-shadow: var(--edge-glow);
@@ -134,27 +144,34 @@ body {
 
 #snow-canvas {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     z-index: 30;
 }
 
 /* ===================================================================== */
-/* 3. الشريط العلوي وزر تغيير الثيم في الأعلى                            */
+/* 3. الشريط العلوي المتجاوب مع كل أحجام الشاشات                        */
 /* ===================================================================== */
 .top-navbar {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
+    width: 100%;
+    max-width: 100%;
     height: calc(64px + env(safe-area-inset-top));
     padding-top: env(safe-area-inset-top);
-    padding-inline: 16px;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
     background: var(--card-bg);
     border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     z-index: 50;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
 }
@@ -162,76 +179,77 @@ body {
 .back-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 14px;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 13px;
     background: var(--sub-bg);
     border: 1px solid var(--border-color);
     color: var(--text-main);
     text-decoration: none;
     font-size: 13px;
     font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-    will-change: transform;
 }
 
 .back-btn:hover {
     border-color: var(--accent-primary);
 }
 .back-btn:active {
-    transform: translate3d(0, 0, 0) scale(0.95);
+    transform: scale(0.95);
 }
 
 .theme-switcher-wrapper {
     position: relative;
+    flex-shrink: 0;
 }
 
 .theme-trigger-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 14px;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 13px;
     background: var(--accent-grad);
     border: 1px solid rgba(255, 255, 255, 0.22);
     color: #ffffff;
     font-size: 13px;
     font-weight: 800;
+    white-space: nowrap;
     cursor: pointer;
     box-shadow: 0 4px 15px var(--accent-glow);
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
 }
 
-.theme-trigger-btn:hover {
-    transform: translate3d(0, -1px, 0);
-}
 .theme-trigger-btn:active {
-    transform: translate3d(0, 0, 0) scale(0.95);
+    transform: scale(0.95);
 }
 
 .theme-dropdown {
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
-    width: 205px;
+    width: 195px;
+    max-width: calc(100vw - 28px);
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 18px;
     padding: 6px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
     opacity: 0;
     visibility: hidden;
-    transform: translate3d(0, -8px, 0) scale(0.96);
+    transform: translateY(-8px) scale(0.96);
     transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s;
-    will-change: transform, opacity;
     z-index: 60;
 }
 
 .theme-dropdown.open {
     opacity: 1;
     visibility: visible;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translateY(0) scale(1);
 }
 
 .theme-item {
@@ -239,7 +257,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 9px 12px;
+    padding: 9px 10px;
     border: none;
     background: transparent;
     color: var(--text-main);
@@ -256,8 +274,8 @@ body {
 }
 
 .theme-dot {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     display: inline-block;
     margin-left: 8px;
@@ -270,20 +288,21 @@ body {
 /* ===================================================================== */
 .container {
     width: 100%;
-    max-width: 650px;
-    margin: auto;
-    padding: 10px 6px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 6px 0;
     position: relative;
     z-index: 10;
 }
 
 .header {
+    width: 100%;
     background: var(--accent-grad);
     color: white;
     text-align: center;
-    padding: 30px 20px;
-    border-radius: 26px;
-    margin-bottom: 20px;
+    padding: 26px 16px;
+    border-radius: 24px;
+    margin-bottom: 16px;
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: 0 14px 32px -6px var(--accent-glow);
     position: relative;
@@ -292,33 +311,34 @@ body {
 
 .header h1 {
     margin: 0;
-    font-size: clamp(26px, 5vw, 35px);
-    letter-spacing: 2px;
+    font-size: clamp(24px, 6.5vw, 35px);
+    letter-spacing: 1.5px;
     font-weight: 900;
     color: #ffffff;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
 .header p {
-    margin: 8px 0 0;
+    margin: 6px 0 0;
     opacity: 0.95;
-    font-size: clamp(14px, 3vw, 16px);
+    font-size: clamp(13px, 3.8vw, 16px);
     font-weight: 700;
 }
 
 .card {
+    width: 100%;
     background: var(--card-bg);
     border-radius: 24px;
-    padding: clamp(18px, 4vw, 28px);
-    margin-bottom: 18px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     border: 1px solid var(--border-color);
 }
 
 .title {
-    font-size: clamp(18px, 4vw, 21px);
+    font-size: clamp(18px, 4.8vw, 21px);
     font-weight: 800;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     color: var(--accent-primary);
     text-align: center;
 }
@@ -328,17 +348,760 @@ label {
     font-weight: 700;
     margin-bottom: 8px;
     color: var(--text-muted);
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .select-wrapper {
     position: relative;
+    width: 100%;
 }
 
 select, input {
     width: 100%;
-    height: 55px;
+    max-width: 100%;
+    height: 52px;
     border: 2px solid var(--border-color);
+    border-radius: 15px;
+    background: var(--input-bg);
+    padding: 0 16px;
+    font-size: 16px !important; 
+    font-weight: 700;
+    color: var(--text-main);
+    outline: none;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+select {
+    padding-left: 40px;
+    cursor: pointer;
+}
+
+.select-wrapper::after {
+    content: '▼';
+    font-size: 11px;
+    color: var(--accent-primary);
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+select:hover, input:hover, select:focus, input:focus {
+    border-color: var(--accent-primary);
+}
+
+@keyframes subtleShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-1.5px); }
+    75% { transform: translateX(1.5px); }
+}
+.input-shake {
+    animation: subtleShake 0.2s ease;
+}
+
+/* ===================================================================== */
+/* 5. صندوق النتائج والسعر النهائي                                        */
+/* ===================================================================== */
+.result {
+    margin-top: 20px;
+    background: var(--sub-bg);
+    border-radius: 18px;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: clamp(13.5px, 3.8vw, 16px);
+    font-weight: 600;
+}
+.row span:first-child { 
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+.row:last-child { border-bottom: none; }
+
+.value {
+    font-weight: 800;
+    color: var(--text-main);
+    opacity: 0.35;
+    text-align: left;
+    transform: scale(0.96);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+.value.active {
+    opacity: 1;
+    color: var(--accent-secondary);
+    transform: scale(1);
+}
+
+.price-box {
+    margin-top: 14px;
+    background: var(--accent-grad);
+    color: white;
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 10px 26px -4px var(--accent-glow);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.price-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    opacity: 0.92;
+}
+
+.price {
+    font-size: clamp(24px, 7vw, 38px);
+    font-weight: 900;
+    margin-top: 4px;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    word-break: break-word;
+}
+
+/* ===================================================================== */
+/* 6. زر التلكرام والملاحظات والتذييل                                     */
+/* ===================================================================== */
+.telegram-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #0088cc, #229ed9);
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    padding: 15px;
+    font-size: clamp(15px, 4.2vw, 18px);
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(0, 136, 204, 0.32);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    touch-action: manipulation;
+}
+
+.telegram-btn:active {
+    transform: scale(0.97);
+}
+
+.telegram-btn i {
+    font-size: 21px;
+}
+
+.notes-box {
+    margin-top: 20px;
+    background: var(--sub-bg);
+    border-radius: 18px;
+    padding: 16px 14px;
+    border: 1px solid var(--border-color);
+    border-right: 4px solid var(--accent-primary);
+}
+
+.notes-title {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--accent-primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notes-list {
+    margin: 0;
+    padding-right: 18px;
+    font-size: clamp(13px, 3.6vw, 14px);
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.notes-list li {
+    margin-bottom: 7px;
+}
+.notes-list li:last-child {
+    margin-bottom: 0;
+}
+
+.footer {
+    text-align: center;
+    padding: 12px 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent-primary);
+    letter-spacing: 1px;
+}
+
+/* ضبط إضافي للهواتف ذات الشاشات الضيقة جداً */
+@media (max-width: 380px) {
+    .top-navbar {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .back-btn, .theme-trigger-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+        gap: 5px;
+    }
+    .card {
+        padding: 16px 12px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="screen-edge-frame" aria-hidden="true"></div>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+<header class="top-navbar">
+    <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-right"></i>
+        <span>القائمة الرئيسية</span>
+    </a>
+
+    <div class="theme-switcher-wrapper" id="themeSwitcherWrapper">
+        <button type="button" class="theme-trigger-btn" id="themeTriggerBtn" onclick="toggleThemeDropdown()">
+            <i class="fas fa-palette"></i>
+            <span id="currentThemeName">الذهب الأسود</span>
+            <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+        </button>
+
+        <div class="theme-dropdown" id="themeDropdown">
+            <button type="button" class="theme-item active" data-theme-opt="gold" onclick="applyTheme('gold')">
+                <span><span class="theme-dot" style="background: linear-gradient(135deg,#d97706,#fde047);"></span>الذهب الأسود</span>
+                <i class="fas fa-check check-icon" style="color: #fbbf24;"></i>
+            </button>
+            <button type="button" class="theme-item" data-theme-opt="aurora" onclick="applyTheme('aurora')">
+                <span><span class="theme-dot" style="background: linear-gradient(135deg,#4f46e5,#38bdf8);"></span>ليلة الشفق</span>
+                <i class="fas fa-check check-icon" style="color: #818cf8; display: none;"></i>
+            </button>
+            <button type="button" class="theme-item" data-theme-opt="emerald" onclick="applyTheme('emerald')">
+                <span><span class="theme-dot" style="background: linear-gradient(135deg,#059669,#2dd4bf);"></span>الزمرد الملكي</span>
+                <i class="fas fa-check check-icon" style="color: #34d399; display: none;"></i>
+            </button>
+            <button type="button" class="theme-item" data-theme-opt="ruby" onclick="applyTheme('ruby')">
+                <span><span class="theme-dot" style="background: linear-gradient(135deg,#e11d48,#fbbf24);"></span>ياقوت الغسق</span>
+                <i class="fas fa-check check-icon" style="color: #fb7185; display: none;"></i>
+            </button>
+            <button type="button" class="theme-item" data-theme-opt="ocean" onclick="applyTheme('ocean')">
+                <span><span class="theme-dot" style="background: linear-gradient(135deg,#0891b2,#60a5fa);"></span>المحيط العميق</span>
+                <i class="fas fa-check check-icon" style="color: #22d3ee; display: none;"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="header">
+        <h1>KRAR PRINTING</h1>
+        <p>حاسبة أسعار طباعة الكتب والملفات</p>
+    </div>
+
+    <div class="card">
+        <div class="title">احسب سعر الطباعة</div>
+
+        <label for="type">اختر نوع العدد</label>
+        <div class="select-wrapper">
+            <select id="type">
+                <option value="pages">عدد الصفحات</option>
+                <option value="papers">عدد الأوراق</option>
+            </select>
+        </div>
+
+        <div style="height:16px;"></div>
+
+        <label for="number">اكتب العدد</label>
+        <input id="number" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="مثلاً: 100">
+
+        <div class="result">
+            <div class="row">
+                <span>عدد الصفحات</span>
+                <span class="value" id="pagesResult">0</span>
+            </div>
+            <div class="row">
+                <span>عدد الأوراق</span>
+                <span class="value" id="papersResult">0</span>
+            </div>
+            <div class="row">
+                <span>التسعيرة المطبقة</span>
+                <span class="value" id="discountResult">-</span>
+            </div>
+            <div class="row">
+                <span>عدد المجموعات</span>
+                <span class="value" id="groupsResult">0</span>
+            </div>
+
+            <div class="price-box">
+                <div class="price-title">السعر النهائي</div>
+                <div class="price" id="priceContainer">
+                    <span id="priceResult">0</span> دينار
+                </div>
+            </div>
+        </div>
+
+        <a href="https://t.me/KRS50" target="_blank" rel="noopener noreferrer" class="telegram-btn" id="telegramBtn">
+            <i class="fab fa-telegram-plane"></i>
+            تواصل معي عبر تلجرام
+        </a>
+
+        <div class="notes-box">
+            <div class="notes-title">📌 ملاحظات هامة</div>
+            <ul class="notes-list">
+                <li>📚 يتوفر طباعة ملازم، كتب، وملفات بكافة أنواعها.</li>
+                <li>🎨 الطباعة (ملون + عادي) حسب اختيارك.</li>
+                <li>✨ طباعة بجودة عالية وواضحة جداً.</li>
+                <li>📒 الملفات من 40 ورقة وفوق (جلاد + كبس) للحفاظ على نظافة الورق، والملفات الصغيرة (كبس فقط).</li>
+                <li>🎁 خصم خاص ومميز للكتب من 71 ورقة فما فوق.</li>
+                <li>🌸 أسعار مناسبة ومخفضة خاصة بالطلاب.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">KRAR PRINTING © 2026</div>
+</div>
+
+<script>
+// =====================================================================
+// 1. نظام الثيمات
+// =====================================================================
+const THEME_CONFIG = {
+    gold:    { label: 'الذهب الأسود',  snow: 'rgba(254, 243, 199, 0.72)' },
+    aurora:  { label: 'ليلة الشفق',   snow: 'rgba(226, 238, 255, 0.72)' },
+    emerald: { label: 'الزمرد الملكي', snow: 'rgba(215, 252, 240, 0.72)' },
+    ruby:    { label: 'ياقوت الغسق',  snow: 'rgba(255, 228, 236, 0.72)' },
+    ocean:   { label: 'المحيط العميق', snow: 'rgba(215, 246, 255, 0.72)' }
+};
+
+let currentSnowColor = THEME_CONFIG.gold.snow;
+
+function applyTheme(themeKey, saveChoice = true) {
+    const cfg = THEME_CONFIG[themeKey] || THEME_CONFIG.gold;
+    document.documentElement.setAttribute('data-theme', themeKey);
+    currentSnowColor = cfg.snow;
+
+    const labelEl = document.getElementById('currentThemeName');
+    if (labelEl) labelEl.textContent = cfg.label;
+
+    document.querySelectorAll('.theme-item').forEach(btn => {
+        const isMatch = btn.getAttribute('data-theme-opt') === themeKey;
+        btn.classList.toggle('active', isMatch);
+        const icon = btn.querySelector('.check-icon');
+        if (icon) icon.style.display = isMatch ? 'inline-block' : 'none';
+    });
+
+    if (saveChoice) {
+        try { localStorage.setItem('krar_print_theme', themeKey); } catch (e) {}
+    }
+
+    const dropdown = document.getElementById('themeDropdown');
+    if (dropdown) dropdown.classList.remove('open');
+}
+
+function toggleThemeDropdown() {
+    const dropdown = document.getElementById('themeDropdown');
+    if (dropdown) dropdown.classList.toggle('open');
+}
+
+document.addEventListener('click', (e) => {
+    const wrapper = document.getElementById('themeSwitcherWrapper');
+    const dropdown = document.getElementById('themeDropdown');
+    if (wrapper && dropdown && !wrapper.contains(e.target)) {
+        dropdown.classList.remove('open');
+    }
+});
+
+// =====================================================================
+// 2. محرك تساقط الثلوج الخفيف 120fps
+// =====================================================================
+function initFastSnow() {
+    const canvas = document.getElementById('snow-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let width = document.documentElement.clientWidth || window.innerWidth;
+    let height = window.innerHeight;
+
+    function resize() {
+        width = document.documentElement.clientWidth || window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const count = Math.min(45, Math.floor((width * height) / 19000));
+    const flakes = Array.from({ length: count }, () => {
+        const depth = Math.random();
+        return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1 + depth * 1.8,
+            vy: 24 + depth * 44,
+            vx: (Math.random() - 0.5) * 14,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.3 + depth * 0.55
+        };
+    });
+
+    let last = performance.now();
+    function frame(now) {
+        const dt = Math.min((now - last) * 0.001, 0.05);
+        last = now;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = currentSnowColor;
+
+        for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.phase += 0.7 * dt;
+            f.y += f.vy * dt;
+            f.x += (f.vx + Math.sin(f.phase) * 14) * dt;
+
+            if (f.y > height + 6) {
+                f.y = -6;
+                f.x = Math.random() * width;
+            }
+            if (f.x > width + 6) f.x = -6;
+            if (f.x < -6) f.x = width + 6;
+
+            ctx.globalAlpha = f.alpha;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+}
+
+// =====================================================================
+// 3. مقطوعة "Quiet on Venus"
+// =====================================================================
+let audioCtx = null;
+let masterGain = null;
+let isMusicRunning = false;
+let schedulerTimer = null;
+
+const BPM = 60;
+const BEAT = 60 / BPM;
+
+const NOTES = {
+    'C2':65.41,'D2':73.42,'E2':82.41,'F2':87.31,'G2':98.00,'A2':110.00,'B2':123.47,
+    'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.00,'A3':220.00,'B3':246.94,
+    'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,'A4':440.00,'B4':493.88,
+    'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,
+    'REST':0
+};
+
+const MELODY = [
+    ['E4',2],['G4',1],['A4',1],['G4',2],['E4',2],
+    ['D4',2],['E4',1],['G4',1],['A4',4],
+    ['A4',2],['C5',1],['D5',1],['C5',2],['A4',2],
+    ['G4',2],['A4',1],['C5',1],['D5',4],
+    ['E5',2],['D5',1],['C5',1],['A4',2],['G4',2],
+    ['A4',2],['G4',1],['E4',1],['D4',4],
+    ['E4',2],['G4',1],['A4',1],['C5',2],['A4',2],
+    ['G4',4],['REST',4],
+];
+
+const BASS = [
+    ['C3',4],['A2',4],['F2',4],['G2',4],
+    ['A2',4],['F2',4],['C3',4],['G2',4],
+    ['C3',4],['A2',4],['F2',4],['G2',4],
+    ['A2',4],['F2',4],['C3',4],['G2',4],
+];
+
+const CHORDS = [
+    ['C4','E4','G4',4],['A3','C4','E4',4],
+    ['F3','A3','C4',4],['G3','B3','D4',4],
+    ['A3','C4','E4',4],['F3','A3','C4',4],
+    ['C4','E4','G4',4],['G3','B3','D4',4],
+    ['C4','E4','G4',4],['A3','C4','E4',4],
+    ['F3','A3','C4',4],['G3','B3','D4',4],
+    ['A3','C4','E4',4],['F3','A3','C4',4],
+    ['C4','E4','G4',4],['G3','B3','D4',4],
+];
+
+function buildTimeline() {
+    const events = [];
+    let t = 0;
+    for (const [n, d] of MELODY) {
+        const dur = d * BEAT;
+        if (n !== 'REST') events.push({ time: t, freq: NOTES[n], dur: dur * 0.95, type: 'sine', vol: 0.16 });
+        t += dur;
+    }
+    const totalDuration = t + 0.4;
+
+    t = 0;
+    for (const [n, d] of BASS) {
+        const dur = d * BEAT;
+        events.push({ time: t, freq: NOTES[n], dur: dur * 0.95, type: 'triangle', vol: 0.09 });
+        t += dur;
+    }
+
+    t = 0;
+    for (const [n1, n2, n3, d] of CHORDS) {
+        const dur = d * BEAT;
+        events.push({ time: t, freq: NOTES[n1], dur: dur * 0.95, type: 'triangle', vol: 0.045 });
+        events.push({ time: t + 0.015, freq: NOTES[n2], dur: dur * 0.95, type: 'triangle', vol: 0.045 });
+        events.push({ time: t + 0.03, freq: NOTES[n3], dur: dur * 0.95, type: 'triangle', vol: 0.045 });
+        t += dur;
+    }
+
+    events.sort((a, b) => a.time - b.time);
+    return { events, totalDuration };
+}
+
+const TIMELINE = buildTimeline();
+let cycleStart = 0;
+let eventIdx = 0;
+
+function playNote(freq, start, dur, type, vol) {
+    if (!freq || !audioCtx || !masterGain) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(vol, start + 0.05);
+    gain.gain.exponentialRampToValueAtTime(vol * 0.6, start + dur * 0.4);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(start);
+    osc.stop(start + dur + 0.06);
+}
+
+function scheduleAhead() {
+    if (!isMusicRunning || !audioCtx || audioCtx.state !== 'running' || document.hidden) return;
+    const now = audioCtx.currentTime;
+    const horizon = now + 0.35;
+
+    while (true) {
+        const ev = TIMELINE.events[eventIdx];
+        const playAt = cycleStart + ev.time;
+        if (playAt < horizon) {
+            if (playAt >= now - 0.05) {
+                playNote(ev.freq, Math.max(playAt, now), ev.dur, ev.type, ev.vol);
+            }
+            eventIdx++;
+            if (eventIdx >= TIMELINE.events.length) {
+                eventIdx = 0;
+                cycleStart += TIMELINE.totalDuration;
+            }
+        } else {
+            break;
+        }
+    }
+}
+
+function startVenusMusic() {
+    if (document.hidden) return;
+    try {
+        if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.20, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+        }
+
+        const run = () => {
+            if (document.hidden || audioCtx.state !== 'running') return;
+            if (!isMusicRunning) {
+                isMusicRunning = true;
+                cycleStart = audioCtx.currentTime + 0.02;
+                eventIdx = 0;
+                scheduleAhead();
+                clearInterval(schedulerTimer);
+                schedulerTimer = setInterval(scheduleAhead, 100);
+            }
+        };
+
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().then(run).catch(() => {});
+        } else if (audioCtx.state === 'running') {
+            run();
+        }
+    } catch (e) {}
+}
+
+function stopVenusMusic() {
+    isMusicRunning = false;
+    clearInterval(schedulerTimer);
+    if (audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend().catch(() => {});
+    }
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopVenusMusic();
+    else startVenusMusic();
+});
+window.addEventListener('pagehide', stopVenusMusic);
+window.addEventListener('blur', stopVenusMusic);
+window.addEventListener('focus', () => { if (!document.hidden) startVenusMusic(); });
+
+startVenusMusic();
+const unlockEvents = ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'];
+function unlockAudio() {
+    if (!isMusicRunning && !document.hidden) startVenusMusic();
+    if (isMusicRunning) {
+        unlockEvents.forEach(ev => window.removeEventListener(ev, unlockAudio, true));
+    }
+}
+unlockEvents.forEach(ev => window.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+
+// =====================================================================
+// 4. منطق حاسبة أسعار الطباعة KRAR PRINTING
+// =====================================================================
+const discounts = [
+    { min: 1, max: 34, papersPerGroup: 2, price: 250 },
+    { min: 35, max: 70, papersPerGroup: 3, price: 250 },
+    { min: 71, max: 140, papersPerGroup: 4, price: 250 }
+];
+
+const MAX_PAPERS = 140;
+
+const type = document.getElementById("type");
+const number = document.getElementById("number");
+const pagesResult = document.getElementById("pagesResult");
+const papersResult = document.getElementById("papersResult");
+const discountResult = document.getElementById("discountResult");
+const groupsResult = document.getElementById("groupsResult");
+const priceContainer = document.getElementById("priceContainer");
+
+function parseArabicNumber(str) {
+    if (!str) return 0;
+    const normalized = String(str)
+        .replace(/[٠١٢٣٤٥٦٧٨٩]/g, d => d.charCodeAt(0) - 1632)
+        .replace(/[۰۱۲۳۴۵۶۷۸۹]/g, d => d.charCodeAt(0) - 1776);
+    return parseFloat(normalized) || 0;
+}
+
+type.addEventListener("change", calculate);
+
+['input', 'keyup', 'change', 'paste'].forEach(evt => {
+    number.addEventListener(evt, function() {
+        number.classList.remove("input-shake");
+        void number.offsetWidth;
+        number.classList.add("input-shake");
+        calculate();
+    });
+});
+
+function calculate() {
+    const rawValue = number.value;
+    const input = parseArabicNumber(rawValue);
+
+    if (!input || input <= 0) {
+        pagesResult.textContent = "0";
+        papersResult.textContent = "0";
+        discountResult.textContent = "-";
+        groupsResult.textContent = "0";
+        priceContainer.innerHTML = '<span id="priceResult">0</span> دينار';
+
+        pagesResult.classList.remove("active");
+        papersResult.classList.remove("active");
+        discountResult.classList.remove("active");
+        groupsResult.classList.remove("active");
+        return;
+    }
+
+    let pages, papers;
+
+    if (type.value === "pages") {
+        pages = Math.ceil(input);
+        papers = Math.ceil(pages / 2);
+    } else {
+        papers = Math.ceil(input);
+        pages = papers * 2;
+    }
+
+    pagesResult.textContent = pages.toLocaleString();
+    papersResult.textContent = papers.toLocaleString();
+
+    if (papers > MAX_PAPERS) {
+        discountResult.textContent = `تجاوز الحد الأقصى (${MAX_PAPERS} ورقة)`;
+        groupsResult.textContent = "-";
+        priceContainer.innerHTML = "غير متوفر حالياً";
+        
+        pagesResult.classList.add("active");
+        papersResult.classList.add("active");
+        discountResult.classList.add("active");
+        groupsResult.classList.add("active");
+        return;
+    }
+
+    let discount = null;
+    for (let i = 0; i < discounts.length; i++) {
+        if (papers >= discounts[i].min && papers <= discounts[i].max) {
+            discount = discounts[i];
+            break;
+        }
+    }
+
+    if (!discount) {
+        discountResult.textContent = "غير مشمول";
+        groupsResult.textContent = "-";
+        priceContainer.innerHTML = "غير متوفر حالياً";
+        pagesResult.classList.add("active");
+        papersResult.classList.add("active");
+        discountResult.classList.add("active");
+        groupsResult.classList.add("active");
+        return;
+    }
+
+    const groups = Math.ceil(papers / discount.papersPerGroup);
+    const total = groups * discount.price;
+
+    discountResult.textContent = `كل ${discount.papersPerGroup} بـ ${discount.price} د.ع`;
+    groupsResult.textContent = groups.toLocaleString();
+    priceContainer.innerHTML = `<span id="priceResult">${total.toLocaleString()}</span> دينار`;
+
+    pagesResult.classList.add("active");
+    papersResult.classList.add("active");
+    discountResult.classList.add("active");
+    groupsResult.classList.add("active");
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    applyTheme('gold', false);
+    initFastSnow();
+    startVenusMusic();
+});
+</script>
+
+</body>
+</html>
+ar(--border-color);
     border-radius: 16px;
     background: var(--input-bg);
     padding: 0 20px;
