@@ -1,2165 +1,1612 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="gold">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>KRAR PRINTING — حاسبة أسعار الطباعة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root, [data-theme="gold"] {
-    --bg-base: #090806;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #2a200d 0%, #090806 55%, #161108 100%);
-    --edge-glow: inset 0 0 45px rgba(245, 158, 11, 0.2), inset 0 0 16px rgba(253, 224, 71, 0.12);
-    --card-bg: rgba(24, 19, 11, 0.96);
-    --sub-bg: rgba(255, 255, 255, 0.04);
-    --border-color: rgba(251, 191, 36, 0.3);
-    --accent-primary: #fbbf24;
-    --accent-secondary: #fde047;
-    --accent-grad: linear-gradient(135deg, #d97706, #b45309, #eab308);
-    --accent-shadow: rgba(245, 158, 11, 0.38);
-    --text-main: #fefce8;
-    --text-muted: #d6d3d1;
-    --input-bg: rgba(15, 12, 7, 0.92);
-    --snow-color: rgba(253, 224, 71, 0.38);
-}
-
-[data-theme="sapphire"] {
-    --bg-base: #050914;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #0f254a 0%, #050914 55%, #091326 100%);
-    --edge-glow: inset 0 0 45px rgba(56, 189, 248, 0.2), inset 0 0 16px rgba(125, 211, 252, 0.12);
-    --card-bg: rgba(11, 20, 38, 0.96);
-    --sub-bg: rgba(255, 255, 255, 0.04);
-    --border-color: rgba(56, 189, 248, 0.32);
-    --accent-primary: #38bdf8;
-    --accent-secondary: #7dd3fc;
-    --accent-grad: linear-gradient(135deg, #0284c7, #1d4ed8, #0ea5e9);
-    --accent-shadow: rgba(14, 165, 233, 0.38);
-    --text-main: #f0f9ff;
-    --text-muted: #cbd5e1;
-    --input-bg: rgba(7, 13, 26, 0.92);
-    --snow-color: rgba(125, 211, 252, 0.38);
-}
-
-[data-theme="emerald"] {
-    --bg-base: #040d09;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #0b3322 0%, #040d09 55%, #071c13 100%);
-    --edge-glow: inset 0 0 45px rgba(16, 185, 129, 0.2), inset 0 0 16px rgba(110, 231, 183, 0.12);
-    --card-bg: rgba(10, 26, 19, 0.96);
-    --sub-bg: rgba(255, 255, 255, 0.04);
-    --border-color: rgba(52, 211, 153, 0.3);
-    --accent-primary: #34d399;
-    --accent-secondary: #6ee7b7;
-    --accent-grad: linear-gradient(135deg, #059669, #047857, #10b981);
-    --accent-shadow: rgba(16, 185, 129, 0.38);
-    --text-main: #ecfdf5;
-    --text-muted: #d1d5db;
-    --input-bg: rgba(6, 18, 13, 0.92);
-    --snow-color: rgba(110, 231, 183, 0.38);
-}
-
-[data-theme="amethyst"] {
-    --bg-base: #0b0614;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #261247 0%, #0b0614 55%, #150b29 100%);
-    --edge-glow: inset 0 0 45px rgba(168, 85, 247, 0.22), inset 0 0 16px rgba(216, 180, 254, 0.12);
-    --card-bg: rgba(22, 13, 38, 0.96);
-    --sub-bg: rgba(255, 255, 255, 0.04);
-    --border-color: rgba(192, 132, 252, 0.32);
-    --accent-primary: #c084fc;
-    --accent-secondary: #e9d5ff;
-    --accent-grad: linear-gradient(135deg, #7e22ce, #6b21a8, #9333ea);
-    --accent-shadow: rgba(168, 85, 247, 0.38);
-    --text-main: #faf5ff;
-    --text-muted: #d8b4fe;
-    --input-bg: rgba(14, 8, 26, 0.92);
-    --snow-color: rgba(216, 180, 254, 0.38);
-}
-
-[data-theme="crimson"] {
-    --bg-base: #120608;
-    --bg-gradient: radial-gradient(circle at 20% 10%, #3d1018 0%, #120608 55%, #210a0e 100%);
-    --edge-glow: inset 0 0 45px rgba(244, 63, 94, 0.22), inset 0 0 16px rgba(253, 164, 175, 0.12);
-    --card-bg: rgba(31, 12, 16, 0.96);
-    --sub-bg: rgba(255, 255, 255, 0.04);
-    --border-color: rgba(251, 113, 133, 0.32);
-    --accent-primary: #fb7185;
-    --accent-secondary: #fda4af;
-    --accent-grad: linear-gradient(135deg, #e11d48, #be123c, #f43f5e);
-    --accent-shadow: rgba(244, 63, 94, 0.38);
-    --text-main: #fff1f2;
-    --text-muted: #fecdd3;
-    --input-bg: rgba(20, 7, 10, 0.92);
-    --snow-color: rgba(253, 164, 175, 0.38);
-}
-
-*, *::before, *::after {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    overscroll-behavior-x: none;
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-}
-
-body {
-    background-color: var(--bg-base);
-    background-image: var(--bg-gradient);
-    background-attachment: fixed;
-    color: var(--text-main);
-    position: relative;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: calc(76px + env(safe-area-inset-top));
-    padding-bottom: max(26px, env(safe-area-inset-bottom));
-    padding-left: max(14px, env(safe-area-inset-left));
-    padding-right: max(14px, env(safe-area-inset-right));
-    transition: background-color 0.4s ease, color 0.3s ease;
-}
-
-.svg-icon {
-    width: 1.15em;
-    height: 1.15em;
-    vertical-align: -0.18em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-}
-
-.screen-edge-frame {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 40;
-    box-shadow: var(--edge-glow);
-    transition: box-shadow 0.4s ease;
-}
-
-#snow-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 30;
-}
-
-/* ===================================================================== */
-/* الشريط العلوي (القائمة على اليمين + زر الرجوع على اليسار)            */
-/* ===================================================================== */
-.top-navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: calc(64px + env(safe-area-inset-top));
-    padding-top: env(safe-area-inset-top);
-    padding-left: max(16px, env(safe-area-inset-left));
-    padding-right: max(16px, env(safe-area-inset-right));
-    background: rgba(12, 10, 8, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 50;
-    box-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
-}
-
-.nav-btn-anim {
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.nav-btn-anim:hover, .nav-btn-anim:focus-visible {
-    border-color: var(--accent-primary);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px var(--accent-shadow);
-    outline: none;
-}
-.nav-btn-anim:active {
-    transform: scale(0.93);
-}
-
-.menu-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    border-radius: 14px;
-    background: var(--accent-grad);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 4px 14px var(--accent-shadow);
-}
-
-.back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 15px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-    font-size: 13.5px;
-    font-weight: 800;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.back-icon-box {
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
-    background: var(--accent-grad);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    box-shadow: 0 2px 8px var(--accent-shadow);
-    animation: backPulse 2.4s ease-in-out infinite;
-}
-
-.back-icon-box svg {
-    width: 14px;
-    height: 14px;
-}
-
-@keyframes backPulse {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(-3px); }
-}
-
-/* ===================================================================== */
-/* القائمة الجانبية العريضة من اليمين (Right Side Drawer)                */
-/* ===================================================================== */
-.drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    z-index: 90;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-.drawer-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.side-drawer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 350px;
-    max-width: 88vw;
-    background: var(--card-bg);
-    border-left: 1.5px solid var(--border-color);
-    z-index: 100;
-    padding: calc(20px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    overflow-y: auto;
-    transform: translateX(105%);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.8);
-}
-.side-drawer.open {
-    transform: translateX(0);
-}
-
-.drawer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.drawer-title {
-    font-size: 18px;
-    font-weight: 900;
-    color: var(--accent-primary);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.drawer-close {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    background: var(--sub-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.drawer-close:hover { border-color: var(--accent-primary); }
-.drawer-close:active { transform: scale(0.9); }
-
-.drawer-section {
-    background: var(--sub-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
-    padding: 15px;
-}
-
-.drawer-sec-title {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: var(--accent-secondary);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* مشغل الموسيقى في القائمة الجانبية */
-.music-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-}
-
-.music-btn {
-    flex: 1;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--accent-grad);
-    border: none;
-    color: #fff;
-    font-size: 13.5px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    transition: transform 0.2s ease;
-}
-.music-btn:active { transform: scale(0.95); }
-
-.vol-step-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    background: var(--input-bg);
-    border: 1px solid var(--border-color);
-    color: var(--accent-primary);
-    font-weight: 900;
-    font-size: 17px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.15s ease, border-color 0.2s ease;
-}
-.vol-step-btn:hover { border-color: var(--accent-primary); }
-.vol-step-btn:active { transform: scale(0.9); }
-
-.volume-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.volume-slider {
-    flex: 1;
-    height: 6px !important;
-    padding: 0 !important;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.15);
-    accent-color: var(--accent-primary);
-    cursor: pointer;
-}
-
-.vol-badge {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--accent-secondary);
-    min-width: 40px;
-    text-align: left;
-}
-
-/* البحث في القائمة الجانبية */
-.drawer-search-input {
-    height: 44px !important;
-    font-size: 14px !important;
-    border-radius: 13px !important;
-    padding: 0 14px !important;
-}
-
-.search-results-box {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    max-height: 170px;
-    overflow-y: auto;
-}
-
-.search-item {
-    padding: 9px 12px;
-    border-radius: 11px;
-    background: var(--input-bg);
-    border: 1px solid var(--border-color);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-main);
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: border-color 0.2s ease, transform 0.15s ease;
-}
-.search-item:hover {
-    border-color: var(--accent-primary);
-    transform: translateX(-3px);
-}
-
-/* الثيمات في القائمة الجانبية */
-.themes-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-}
-
-.theme-chip {
-    padding: 10px 10px;
-    border-radius: 12px;
-    background: var(--input-bg);
-    border: 1.5px solid var(--border-color);
-    color: var(--text-main);
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.theme-chip:active { transform: scale(0.95); }
-.theme-chip.active {
-    border-color: var(--accent-secondary);
-    background: rgba(255, 255, 255, 0.09);
-}
-
-.theme-dot {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-/* ===================================================================== */
-/* الحاوية المتجاوبة لجميع الشاشات (موبايل / تابلت / شاشات / تلفزيون)    */
-/* ===================================================================== */
-.container {
-    width: 100%;
-    max-width: 620px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 10;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-@media (min-width: 900px) {
-    .container {
-        max-width: 720px;
-    }
-    .side-drawer {
-        width: 390px;
-    }
-}
-
-/* شاشات التلفزيون والشاشات الكبيرة جداً */
-@media (min-width: 1400px) {
-    html {
-        font-size: 18px;
-    }
-    .container {
-        max-width: 840px;
-    }
-    .side-drawer {
-        width: 430px;
-    }
-    select, input[type="number"], input[type="text"] {
-        height: 58px;
-        font-size: 17px !important;
-    }
-}
-
-@keyframes headerGlow {
-    0%, 100% {
-        box-shadow: 0 10px 26px -4px var(--accent-shadow), 0 0 14px rgba(255, 255, 255, 0.12);
-    }
-    50% {
-        box-shadow: 0 14px 36px -2px var(--accent-shadow), 0 0 26px rgba(255, 255, 255, 0.28);
-    }
-}
-
-.header {
-    width: 100%;
-    background: var(--accent-grad);
-    color: white;
-    text-align: center;
-    padding: clamp(20px, 3.5vw, 28px) 16px;
-    border-radius: 24px;
-    margin-bottom: 18px;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    animation: headerGlow 3.2s ease-in-out infinite;
-    position: relative;
-    overflow: hidden;
-}
-
-.header h1 {
-    margin: 0;
-    font-size: clamp(24px, 5vw, 38px);
-    letter-spacing: 1.5px;
-    font-weight: 900;
-    color: #ffffff;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-}
-
-.header p {
-    margin: 4px 0 0;
-    opacity: 0.96;
-    font-size: clamp(13.5px, 2.5vw, 17px);
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-}
-
-/* ===================================================================== */
-/* شاشة البداية الوسطى وقائمة الأقسام                                    */
-/* ===================================================================== */
-.landing-center {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 52vh;
-    padding: 16px 0;
-}
-
-@keyframes pulseTrigger {
-    0%, 100% { transform: scale(1); box-shadow: 0 12px 32px var(--accent-shadow); }
-    50% { transform: scale(1.03); box-shadow: 0 18px 44px var(--accent-shadow); }
-}
-
-@keyframes btnShimmer {
-    0% { left: -120%; }
-    60%, 100% { left: 140%; }
-}
-
-.anim-btn {
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-}
-.anim-btn::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-    transform: skewX(-22deg);
-    animation: btnShimmer 3.6s infinite ease-in-out;
-    pointer-events: none;
-}
-.anim-btn:hover, .anim-btn:focus-visible {
-    transform: translateY(-3px) scale(1.015);
-    box-shadow: 0 12px 28px var(--accent-shadow);
-    outline: none;
-}
-.anim-btn:active {
-    transform: scale(0.95);
-}
-
-.main-trigger-btn {
-    width: 100%;
-    max-width: 420px;
-    padding: 26px 20px;
-    border-radius: 26px;
-    background: var(--card-bg);
-    border: 2px solid var(--accent-primary);
-    color: var(--accent-secondary);
-    font-size: clamp(22px, 5vw, 30px);
-    font-weight: 900;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    animation: pulseTrigger 2.6s infinite ease-in-out;
-}
-
-.options-menu {
-    width: 100%;
-    max-width: 480px;
-    display: none;
-    flex-direction: column;
-    gap: 14px;
-    animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.options-menu.show {
-    display: flex;
-}
-
-@keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(18px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.choice-card {
-    width: 100%;
-    background: var(--card-bg);
-    border: 1.5px solid var(--border-color);
-    border-radius: 20px;
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--text-main);
-    font-size: clamp(17px, 3.2vw, 20px);
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-}
-
-.choice-card:hover {
-    border-color: var(--accent-primary);
-}
-
-.choice-info {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.choice-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--accent-grad);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 21px;
-    color: #fff;
-    box-shadow: 0 4px 12px var(--accent-shadow);
-}
-
-.choice-sub {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-top: 2px;
-}
-
-/* ===================================================================== */
-/* البطاقات والحقول                                                      */
-/* ===================================================================== */
-.section-view {
-    display: none;
-    animation: fadeSlideUp 0.35s ease forwards;
-}
-.section-view.active {
-    display: block;
-}
-
-.card {
-    width: 100%;
-    background: var(--card-bg);
-    border-radius: 24px;
-    padding: clamp(18px, 3vw, 26px) clamp(16px, 3vw, 24px);
-    margin-bottom: 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-    border: 1px solid var(--border-color);
-}
-
-.title {
-    font-size: clamp(18px, 4vw, 24px);
-    font-weight: 800;
-    margin-bottom: 18px;
-    color: var(--accent-primary);
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.form-group {
-    margin-bottom: 16px;
-}
-
-label {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--text-muted);
-    font-size: clamp(13.5px, 2.5vw, 15.5px);
-    line-height: 1.5;
-}
-
-label .svg-icon {
-    color: var(--accent-primary);
-    width: 17px;
-    height: 17px;
-}
-
-.select-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-select, input[type="number"], input[type="text"] {
-    width: 100%;
-    max-width: 100%;
-    height: 52px;
-    border: 2px solid var(--border-color);
-    border-radius: 15px;
-    background: var(--input-bg);
-    padding: 0 16px;
-    font-size: 15px !important;
-    font-weight: 700;
-    color: var(--text-main);
-    outline: none;
-    transition: border-color 0.2s ease;
-    -webkit-appearance: none;
-    appearance: none;
-    touch-action: manipulation;
-}
-
-input::placeholder { color: rgba(255, 255, 255, 0.35); }
-select { padding-left: 38px; cursor: pointer; }
-
-.select-wrapper::after {
-    content: '▼';
-    font-size: 11px;
-    color: var(--accent-primary);
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-}
-
-select:focus, input:focus { border-color: var(--accent-primary); }
-
-/* أزرار الدقة وخيار الإطار */
-.pill-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-}
-
-.pill-btn {
-    background: var(--input-bg);
-    border: 2px solid var(--border-color);
-    border-radius: 14px;
-    padding: 12px 6px;
-    color: var(--text-muted);
-    font-size: 13.5px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
-    text-align: center;
-}
-.pill-btn:active { transform: scale(0.94); }
-
-.pill-btn .svg-icon {
-    width: 20px;
-    height: 20px;
-    color: var(--accent-primary);
-}
-
-.pill-btn.active {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: var(--accent-secondary);
-    color: #ffffff;
-    box-shadow: 0 4px 14px var(--accent-shadow);
-    transform: translateY(-2px);
-}
-
-.frame-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-.frame-btn {
-    background: var(--input-bg);
-    border: 2px solid var(--border-color);
-    border-radius: 14px;
-    padding: 12px 10px;
-    color: var(--text-muted);
-    font-size: 13.5px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
-}
-.frame-btn:active { transform: scale(0.94); }
-
-.frame-btn .svg-icon {
-    width: 18px;
-    height: 18px;
-    color: var(--accent-primary);
-}
-
-.frame-btn.active {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: var(--accent-secondary);
-    color: #ffffff;
-    box-shadow: 0 4px 14px var(--accent-shadow);
-    transform: translateY(-2px);
-}
-
-.error-msg {
-    color: #f87171;
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 6px;
-    display: none;
-    align-items: center;
-    gap: 6px;
-}
-
-/* صندوق النتائج */
-.result {
-    margin-top: 18px;
-    background: var(--sub-bg);
-    border-radius: 18px;
-    padding: 14px;
-    border: 1px solid var(--border-color);
-}
-
-.row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: clamp(13px, 2.8vw, 15.5px);
-    font-weight: 600;
-}
-.row span:first-child {
-    color: var(--text-muted);
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-.row span:first-child .svg-icon {
-    color: var(--accent-primary);
-    width: 16px;
-    height: 16px;
-}
-.row:last-child { border-bottom: none; }
-
-.value {
-    font-weight: 800;
-    color: var(--text-main);
-    opacity: 0.35;
-    text-align: left;
-    transition: opacity 0.2s ease, color 0.2s ease;
-}
-.value.active {
-    opacity: 1;
-    color: var(--accent-secondary);
-}
-
-.price-box {
-    margin-top: 14px;
-    background: var(--accent-grad);
-    color: white;
-    border-radius: 18px;
-    padding: 18px 14px;
-    text-align: center;
-    box-shadow: 0 10px 24px -4px var(--accent-shadow);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.price-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    opacity: 0.94;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-}
-
-.price {
-    font-size: clamp(24px, 6vw, 38px);
-    font-weight: 900;
-    margin-top: 4px;
-    color: #ffffff;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
-.price-disclaimer {
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px dashed var(--accent-primary);
-    color: var(--accent-secondary);
-    font-size: 13px;
-    font-weight: 800;
-    text-align: center;
-    line-height: 1.65;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-/* معاينة ورقة A4 وتقسيم الصور */
-.a4-preview-wrapper {
-    margin-top: 18px;
-    background: var(--sub-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.preview-label {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--accent-primary);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    text-align: center;
-}
-
-.a4-sheet {
-    width: 170px;
-    height: 240px;
-    background: #ffffff;
-    border-radius: 6px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--accent-primary);
-    position: relative;
-    display: grid;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.a4-sheet.with-frame {
-    border: 8px solid #78350f;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8), 0 0 0 2px #fde047, inset 0 0 10px rgba(0,0,0,0.35);
-}
-
-.a4-cell {
-    border: 1.5px dashed #d97706;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #78350f;
-    font-weight: 800;
-    font-size: 11px;
-    background: rgba(251, 191, 36, 0.08);
-    text-align: center;
-    padding: 2px;
-}
-
-.a4-cell span {
-    font-size: 9.5px;
-    color: #92400e;
-    direction: ltr;
-    margin-top: 2px;
-}
-
-/* تخطيطات التقسيم داخل ورقة A4 */
-.layout-full { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-.layout-2h   { grid-template-columns: 1fr; grid-template-rows: repeat(2, 1fr); }
-.layout-2v   { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
-.layout-3h   { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
-.layout-3v   { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
-.layout-4    { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
-
-/* زر التلكرام والتذييل */
-.telegram-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    margin-top: 18px;
-    background: linear-gradient(135deg, #0088cc, #229ed9);
-    color: white;
-    text-decoration: none;
-    border-radius: 15px;
-    padding: 15px 14px;
-    font-size: clamp(14.5px, 3.2vw, 17.5px);
-    font-weight: 800;
-    box-shadow: 0 8px 20px rgba(0, 136, 204, 0.35);
-    text-align: center;
-    cursor: pointer;
-    border: none;
-}
-.telegram-btn .svg-icon { width: 22px; height: 22px; }
-
-.footer {
-    text-align: center;
-    padding: 14px 0 8px;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--accent-primary);
-    letter-spacing: 0.5px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#090806">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>KRAR PRINTING — القائمة الرئيسية</title>
+
+    <!-- خط Cairo العربي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           1. متغيرات الثيمات الليلية الخمسة (الذهب الأسود هو الافتراضي دائماً)
+           ===================================================================== */
+        :root, [data-theme="gold"] {
+            --bg-base: #090806;
+            --bg-gradient: radial-gradient(circle at 20% 12%, #2b200c 0%, #090806 55%, #161108 100%);
+            --edge-glow: inset 0 0 65px rgba(245, 158, 11, 0.22), inset 0 0 24px rgba(253, 224, 71, 0.15);
+            --card-bg: rgba(24, 19, 11, 0.92);
+            --card-hover: rgba(36, 28, 16, 0.96);
+            --sub-bg: rgba(255, 255, 255, 0.045);
+            --input-bg: rgba(15, 12, 7, 0.92);
+            --sidebar-bg: rgba(22, 17, 10, 0.97);
+            --border-color: rgba(251, 191, 36, 0.28);
+            --border-hover: rgba(253, 224, 71, 0.65);
+            --accent-primary: #fbbf24;
+            --accent-secondary: #fde047;
+            --accent-grad: linear-gradient(135deg, #d97706, #b45309, #eab308);
+            --ai-grad: linear-gradient(135deg, #b45309, #d97706, #0284c7);
+            --accent-glow: rgba(245, 158, 11, 0.38);
+            --text-main: #fefce8;
+            --text-muted: #d6d3d1;
+            --focus-ring: #fde047;
+        }
+
+        [data-theme="aurora"] {
+            --bg-base: #060a14;
+            --bg-gradient: radial-gradient(circle at 20% 12%, #19224a 0%, #060a14 55%, #0c1026 100%);
+            --edge-glow: inset 0 0 65px rgba(99, 102, 241, 0.24), inset 0 0 24px rgba(56, 189, 248, 0.16);
+            --card-bg: rgba(14, 20, 40, 0.92);
+            --card-hover: rgba(22, 31, 60, 0.96);
+            --sub-bg: rgba(255, 255, 255, 0.045);
+            --input-bg: rgba(8, 12, 26, 0.92);
+            --sidebar-bg: rgba(12, 17, 36, 0.97);
+            --border-color: rgba(129, 140, 248, 0.28);
+            --border-hover: rgba(165, 180, 252, 0.65);
+            --accent-primary: #818cf8;
+            --accent-secondary: #38bdf8;
+            --accent-grad: linear-gradient(135deg, #4f46e5, #6366f1, #0284c7);
+            --ai-grad: linear-gradient(135deg, #0ea5e9, #6366f1, #8b5cf6);
+            --accent-glow: rgba(99, 102, 241, 0.38);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --focus-ring: #818cf8;
+        }
+
+        [data-theme="emerald"] {
+            --bg-base: #040d0a;
+            --bg-gradient: radial-gradient(circle at 20% 12%, #0b3326 0%, #040d0a 55%, #071c15 100%);
+            --edge-glow: inset 0 0 65px rgba(16, 185, 129, 0.22), inset 0 0 24px rgba(45, 212, 191, 0.16);
+            --card-bg: rgba(8, 28, 21, 0.92);
+            --card-hover: rgba(13, 42, 32, 0.96);
+            --sub-bg: rgba(255, 255, 255, 0.045);
+            --input-bg: rgba(5, 18, 13, 0.92);
+            --sidebar-bg: rgba(7, 24, 18, 0.97);
+            --border-color: rgba(52, 211, 153, 0.28);
+            --border-hover: rgba(45, 212, 191, 0.65);
+            --accent-primary: #34d399;
+            --accent-secondary: #2dd4bf;
+            --accent-grad: linear-gradient(135deg, #059669, #0d9488, #10b981);
+            --ai-grad: linear-gradient(135deg, #0d9488, #0284c7, #10b981);
+            --accent-glow: rgba(16, 185, 129, 0.38);
+            --text-main: #ecfdf5;
+            --text-muted: #a7f3d0;
+            --focus-ring: #34d399;
+        }
+
+        [data-theme="ruby"] {
+            --bg-base: #0d0507;
+            --bg-gradient: radial-gradient(circle at 20% 12%, #38121b 0%, #0d0507 55%, #1f0a0f 100%);
+            --edge-glow: inset 0 0 65px rgba(244, 63, 94, 0.24), inset 0 0 24px rgba(251, 113, 133, 0.16);
+            --card-bg: rgba(30, 11, 16, 0.92);
+            --card-hover: rgba(44, 16, 24, 0.96);
+            --sub-bg: rgba(255, 255, 255, 0.045);
+            --input-bg: rgba(18, 6, 10, 0.92);
+            --sidebar-bg: rgba(24, 9, 13, 0.97);
+            --border-color: rgba(251, 113, 133, 0.28);
+            --border-hover: rgba(253, 164, 175, 0.65);
+            --accent-primary: #fb7185;
+            --accent-secondary: #f97316;
+            --accent-grad: linear-gradient(135deg, #e11d48, #ea580c, #f43f5e);
+            --ai-grad: linear-gradient(135deg, #e11d48, #db2777, #7c3aed);
+            --accent-glow: rgba(244, 63, 94, 0.38);
+            --text-main: #fff1f2;
+            --text-muted: #fecdd3;
+            --focus-ring: #fb7185;
+        }
+
+        [data-theme="ocean"] {
+            --bg-base: #040b14;
+            --bg-gradient: radial-gradient(circle at 20% 12%, #0b2d4a 0%, #040b14 55%, #071d2e 100%);
+            --edge-glow: inset 0 0 65px rgba(6, 182, 212, 0.24), inset 0 0 24px rgba(56, 189, 248, 0.16);
+            --card-bg: rgba(9, 26, 42, 0.92);
+            --card-hover: rgba(14, 38, 60, 0.96);
+            --sub-bg: rgba(255, 255, 255, 0.045);
+            --input-bg: rgba(5, 16, 28, 0.92);
+            --sidebar-bg: rgba(7, 21, 35, 0.97);
+            --border-color: rgba(34, 211, 238, 0.28);
+            --border-hover: rgba(103, 232, 249, 0.65);
+            --accent-primary: #22d3ee;
+            --accent-secondary: #38bdf8;
+            --accent-grad: linear-gradient(135deg, #0891b2, #0284c7, #06b6d4);
+            --ai-grad: linear-gradient(135deg, #0284c7, #2563eb, #06b6d4);
+            --accent-glow: rgba(6, 182, 212, 0.38);
+            --text-main: #ecfeff;
+            --text-muted: #bae6fd;
+            --focus-ring: #22d3ee;
+        }
+
+        /* =====================================================================
+           2. التهيئة العامة والتوافق مع جميع الشاشات
+           ===================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            background-color: var(--bg-base);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            transition: background-color 0.35s ease, color 0.3s ease;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--focus-ring) !important;
+            outline-offset: 3px !important;
+        }
+
+        .svg-icon {
+            width: 1.15em;
+            height: 1.15em;
+            vertical-align: -0.18em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        /* =====================================================================
+           3. طبقات العرض: الثلوج (z-1)، هالة الحواف (z-2)، المحتوى (z-10)
+           ===================================================================== */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .edge-aurora-frame {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            box-shadow: var(--edge-glow);
+            transition: box-shadow 0.35s ease;
+        }
+
+        /* =====================================================================
+           4. الشريط العلوي (متناغم مع شريط print.html + زر القائمة المتحرك)
+           ===================================================================== */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            width: 100%;
+            height: clamp(62px, 8vh, 72px);
+            padding-inline: clamp(14px, 3vw, 28px);
+            background: rgba(12, 10, 8, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 15px;
+            border-radius: 15px;
+            background: var(--accent-grad);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 16px var(--accent-glow);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+        }
+
+        .menu-toggle-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 22px var(--accent-glow);
+        }
+
+        .menu-toggle-btn:active {
+            transform: scale(0.94);
+        }
+
+        .dots-cluster {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .anim-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #ffffff;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .anim-dot.d1 { animation: dotWave 2s ease-in-out infinite 0s; }
+        .anim-dot.d2 { animation: dotWave 2s ease-in-out infinite 0.2s; }
+        .anim-dot.d3 { animation: dotWave 2s ease-in-out infinite 0.4s; }
+
+        @keyframes dotWave {
+            0%, 100% { transform: translateY(0) scale(1); }
+            45% { transform: translateY(-3px) scale(1.25); }
+        }
+
+        .menu-toggle-btn.is-open .anim-dot.d1 { animation: none; transform: translateY(-2px) scaleX(2.1); }
+        .menu-toggle-btn.is-open .anim-dot.d2 { animation: none; transform: scaleX(1.5); }
+        .menu-toggle-btn.is-open .anim-dot.d3 { animation: none; transform: translateY(2px) scaleX(2.1); }
+
+        .header-center-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(16px, 2.4vw, 21px);
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: 0.3px;
+            margin: 0;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .brand-pill {
+            padding: 6px 13px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            font-size: clamp(11px, 1.5vw, 13px);
+            font-weight: 900;
+            color: var(--accent-primary);
+            letter-spacing: 1.2px;
+            white-space: nowrap;
+        }
+
+        /* =====================================================================
+           5. القائمة الجانبية العريضة (مشابهة لـ print.html + زر الثيمات نفسه)
+           ===================================================================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 40;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 350px;
+            max-width: 88vw;
+            background: var(--sidebar-bg);
+            border-left: 1.5px solid var(--border-color);
+            border-radius: 26px 0 0 26px;
+            z-index: 50;
+            padding: calc(18px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+            transform: translate3d(105%, 0, 0);
+            transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -14px 0 42px rgba(0, 0, 0, 0.78);
+            will-change: transform;
+        }
+        .side-drawer.open {
+            transform: translate3d(0, 0, 0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 13px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .drawer-title {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .drawer-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: var(--sub-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .drawer-close:hover { border-color: var(--accent-primary); transform: rotate(90deg); }
+        .drawer-close:active { transform: scale(0.9); }
+
+        .drawer-section {
+            background: var(--sub-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px;
+        }
+
+        .drawer-sec-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--accent-secondary);
+            margin-bottom: 11px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* مشغل الموسيقى داخل القائمة الجانبية (مطابق لـ print.html) */
+        .music-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 11px;
+        }
+
+        .music-btn {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--accent-grad);
+            border: none;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            box-shadow: 0 4px 14px var(--accent-glow);
+            transition: transform 0.2s ease;
+        }
+        .music-btn:active { transform: scale(0.95); }
+
+        .vol-step-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            font-weight: 900;
+            font-size: 17px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+        .vol-step-btn:hover { border-color: var(--accent-primary); }
+        .vol-step-btn:active { transform: scale(0.9); }
+
+        .volume-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 5px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.18);
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            border: 2px solid #fff;
+            cursor: pointer;
+        }
+
+        .vol-badge {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent-secondary);
+            min-width: 38px;
+            text-align: left;
+        }
+
+        /* البحث السريع في القائمة الجانبية */
+        .drawer-search-input {
+            width: 100%;
+            height: 42px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border-radius: 13px;
+            padding: 0 13px;
+            background: var(--input-bg);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .drawer-search-input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .search-results-box {
+            margin-top: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 165px;
+            overflow-y: auto;
+        }
+
+        .search-item {
+            padding: 9px 12px;
+            border-radius: 11px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+        .search-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(-3px);
+        }
+
+        /* =====================================================================
+           صندوق الثيمات المنبثق / القابل للطي (Accordion) - محفوظ كما هو تماماً
+           ===================================================================== */
+        .theme-accordion-box {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            overflow: hidden;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .theme-accordion-box.expanded {
+            border-color: var(--border-color);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .theme-accordion-trigger {
+            width: 100%;
+            padding: 12px 14px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: right;
+            transition: background-color 0.18s ease;
+        }
+
+        .theme-accordion-trigger:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .theme-palette-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            flex-shrink: 0;
+        }
+
+        .theme-chevron-icon {
+            color: var(--text-muted);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            flex-shrink: 0;
+        }
+
+        .theme-accordion-box.expanded .theme-chevron-icon {
+            transform: rotate(180deg);
+            color: var(--accent-primary);
+        }
+
+        .theme-accordion-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .theme-accordion-box.expanded .theme-accordion-panel {
+            grid-template-rows: 1fr;
+        }
+
+        .theme-accordion-inner {
+            overflow: hidden;
+        }
+
+        .theme-options-list {
+            padding: 6px 10px 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .theme-popup-item {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 13px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background-color 0.16s ease, border-color 0.16s ease;
+        }
+
+        .theme-popup-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .theme-popup-item.active {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .theme-dot-circle {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            flex-shrink: 0;
+        }
+
+        .theme-active-check {
+            color: var(--accent-primary);
+            opacity: 0;
+            transform: scale(0.6);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-popup-item.active .theme-active-check {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* زر التلكرام داخل القائمة الجانبية */
+        .drawer-tg-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0088cc, #229ed9);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 800;
+            box-shadow: 0 6px 18px rgba(0, 136, 204, 0.35);
+            transition: transform 0.2s ease;
+        }
+        .drawer-tg-btn:active { transform: scale(0.96); }
+
+        /* =====================================================================
+           6. أنيميشن الأزرار والبطاقات في الواجهة الرئيسية
+           ===================================================================== */
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 22px, 0) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes btnShimmer {
+            0% { left: -120%; }
+            55%, 100% { left: 145%; }
+        }
+
+        @keyframes gentleGlowPulse {
+            0%, 100% { box-shadow: 0 12px 28px -6px var(--accent-glow); }
+            50% { box-shadow: 0 16px 38px -2px var(--accent-glow); }
+        }
+
+        .anim-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            will-change: transform;
+        }
+
+        .anim-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: skewX(-22deg);
+            animation: btnShimmer 4.2s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .anim-btn:hover, .anim-btn:focus-visible {
+            transform: translate3d(0, -4px, 0) scale(1.015);
+            box-shadow: 0 14px 32px var(--accent-glow);
+        }
+
+        .anim-btn:active {
+            transform: translate3d(0, 0, 0) scale(0.96);
+        }
+
+        /* =====================================================================
+           7. مساحة العمل الرئيسية والبطاقات
+           ===================================================================== */
+        .main-workspace {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            width: 100%;
+            max-width: clamp(340px, 92vw, 760px);
+            margin: 0 auto;
+            padding: clamp(18px, 3.5vh, 36px) clamp(12px, 3vw, 24px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(14px, 2.2vh, 22px);
+        }
+
+        .primary-menu-card {
+            width: 100%;
+            padding: clamp(17px, 2.8vw, 24px) clamp(18px, 3.2vw, 28px);
+            border-radius: clamp(22px, 3vw, 28px);
+            background: var(--accent-grad);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            opacity: 0;
+            animation: cardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards, gentleGlowPulse 3.4s ease-in-out infinite;
+        }
+
+        .primary-menu-card.delay-1 { animation-delay: 0.06s, 0s; }
+        .primary-menu-card.delay-2 { animation-delay: 0.16s, 1.2s; }
+
+        .primary-menu-card.ai-variant {
+            background: var(--ai-grad);
+            box-shadow: 0 14px 32px -8px rgba(99, 102, 241, 0.38);
+        }
+
+        .card-icon-box {
+            width: clamp(48px, 6.5vw, 60px);
+            height: clamp(48px, 6.5vw, 60px);
+            border-radius: clamp(15px, 2vw, 20px);
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .primary-menu-card:hover .card-icon-box {
+            transform: rotate(-6deg) scale(1.07);
+        }
+
+        .card-title-text {
+            font-size: clamp(18px, 2.8vw, 24px);
+            font-weight: 900;
+            line-height: 1.3;
+            color: #ffffff;
+        }
+
+        .card-sub-text {
+            font-size: clamp(12px, 1.8vw, 15px);
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 3px;
+        }
+
+        .card-arrow-box {
+            width: clamp(36px, 5vw, 44px);
+            height: clamp(36px, 5vw, 44px);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .primary-menu-card:hover .card-arrow-box {
+            transform: translateX(-4px);
+        }
+
+        .secondary-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(10px, 1.8vw, 16px);
+        }
+
+        @media (max-width: 600px) {
+            .secondary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .secondary-card {
+            padding: clamp(14px, 2.2vw, 18px);
+            border-radius: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+            opacity: 0;
+            animation: cardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .secondary-card.s-delay-1 { animation-delay: 0.25s; }
+        .secondary-card.s-delay-2 { animation-delay: 0.33s; }
+        .secondary-card.s-delay-3 { animation-delay: 0.41s; }
+
+        .secondary-card:hover {
+            background: var(--card-hover);
+            border-color: var(--border-hover);
+        }
+
+        .sec-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .secondary-card:hover .sec-icon {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-plain-row {
+            margin-top: 4px;
+            padding: 9px 20px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: clamp(13px, 1.9vw, 16px);
+            font-weight: 700;
+            color: var(--text-main);
+            user-select: text;
+            -webkit-user-select: text;
+            opacity: 0;
+            animation: cardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards;
+        }
+
+        .footer-brand {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 10px 16px 16px;
+            font-size: clamp(12px, 1.5vw, 14px);
+            font-weight: 800;
+            color: var(--accent-primary);
+            letter-spacing: 1px;
+        }
+    </style>
 </head>
-<body data-theme="gold">
+<body>
 
-<div class="screen-edge-frame"></div>
-<canvas id="snow-canvas"></canvas>
+    <!-- 1. طبقة تساقط الثلوج الخلفية -->
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-<!-- خلفية القائمة الجانبية -->
-<div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleSideDrawer(false)"></div>
+    <!-- 2. إطار الإضاءة المحيطي حول الشاشة -->
+    <div class="edge-aurora-frame" aria-hidden="true"></div>
 
-<!-- القائمة الجانبية العريضة من اليمين -->
-<aside id="sideDrawer" class="side-drawer" aria-label="القائمة الجانبية">
-    <div class="drawer-header">
-        <div class="drawer-title">
-            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>القائمة والإعدادات</span>
-        </div>
-        <button type="button" class="drawer-close" onclick="playClickSound(); toggleSideDrawer(false)">
-            <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <!-- 3. الشريط العلوي -->
+    <header class="top-header">
+        <button type="button" id="dotsToggleBtn" class="menu-toggle-btn anim-btn" onclick="playClickSound(); toggleSidebar()" aria-label="فتح أو إغلاق القائمة الجانبية" aria-expanded="false">
+            <span class="dots-cluster">
+                <span class="anim-dot d1"></span>
+                <span class="anim-dot d2"></span>
+                <span class="anim-dot d3"></span>
+            </span>
+            <span>القائمة</span>
         </button>
-    </div>
 
-    <!-- 1. قسم الموسيقى والصوت (Quiet on Venus - افتراضي 40%) -->
-    <div class="drawer-section">
-        <div class="drawer-sec-title">
-            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            <span>موسيقى الخلفية (Quiet on Venus)</span>
-        </div>
-        <div class="music-controls">
-            <button type="button" id="musicToggleBtn" class="music-btn" onclick="playClickSound(); toggleMusic()">
-                <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                <span id="musicBtnLabel">تشغيل الموسيقى</span>
-            </button>
-            <button type="button" class="vol-step-btn" title="تخفيض الصوت" onclick="playClickSound(); changeVolume(-0.1)">−</button>
-            <button type="button" class="vol-step-btn" title="تعلية الصوت" onclick="playClickSound(); changeVolume(0.1)">+</button>
-        </div>
-        <div class="volume-row">
-            <svg class="svg-icon" style="color:var(--accent-primary);" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="40" oninput="setVolumeFromSlider(this.value)">
-            <span id="volumeLabel" class="vol-badge">40%</span>
-        </div>
-    </div>
+        <h1 class="header-center-title">القائمة الرئيسية</h1>
 
-    <!-- 2. خيار البحث السريع -->
-    <div class="drawer-section">
-        <div class="drawer-sec-title">
-            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>بحث سريع (قسم أو عدد صفحات)</span>
-        </div>
-        <input type="text" id="drawerSearchInput" class="drawer-search-input" placeholder="اكتب: كتاب، ملزمة، صور، أو رقم صفحة..." oninput="handleDrawerSearch()">
-        <div id="searchResultsBox" class="search-results-box"></div>
-    </div>
+        <span class="brand-pill">KRAR</span>
+    </header>
 
-    <!-- 3. خيار الثيمات -->
-    <div class="drawer-section">
-        <div class="drawer-sec-title">
-            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-            <span>اختر ثيم المظهر</span>
-        </div>
-        <div class="themes-grid">
-            <button type="button" class="theme-chip active" data-t="gold" onclick="setTheme('gold', this)">
-                <span class="theme-dot" style="background:#fbbf24;"></span>
-                <span>ذهبي ملكي</span>
-            </button>
-            <button type="button" class="theme-chip" data-t="sapphire" onclick="setTheme('sapphire', this)">
-                <span class="theme-dot" style="background:#38bdf8;"></span>
-                <span>أزرق ياقوتي</span>
-            </button>
-            <button type="button" class="theme-chip" data-t="emerald" onclick="setTheme('emerald', this)">
-                <span class="theme-dot" style="background:#34d399;"></span>
-                <span>أخضر زمردي</span>
-            </button>
-            <button type="button" class="theme-chip" data-t="amethyst" onclick="setTheme('amethyst', this)">
-                <span class="theme-dot" style="background:#c084fc;"></span>
-                <span>بنفسجي ملكي</span>
-            </button>
-            <button type="button" class="theme-chip" data-t="crimson" onclick="setTheme('crimson', this)" style="grid-column: span 2;">
-                <span class="theme-dot" style="background:#fb7185;"></span>
-                <span>أحمر قرمزي فاخر</span>
-            </button>
-        </div>
-    </div>
+    <!-- 4. خلفية القائمة الجانبية والقائمة الجانبية (مشابهة لـ print.html + زر الثيمات نفسه) -->
+    <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeSidebar()" aria-hidden="true"></div>
 
-    <!-- 4. خيار التواصل المباشر -->
-    <div class="drawer-section">
-        <div class="drawer-sec-title">
-            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span>تواصل مع ڪرار</span>
+    <aside id="slideSidebar" class="side-drawer" aria-label="القائمة الجانبية">
+        <div class="drawer-header">
+            <div class="drawer-title">
+                <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>القائمة والإعدادات</span>
+            </div>
+            <button type="button" class="drawer-close" onclick="playClickSound(); closeSidebar()" aria-label="إغلاق القائمة">
+                <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
         </div>
-        <a href="tg://resolve?domain=krs50" onclick="playClickSound()" class="telegram-btn anim-btn" style="margin-top:0; padding:12px; font-size:14px;">
-            <svg class="svg-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            <span>مراسلة تلكرام (@krs50)</span>
+
+        <!-- 1. قسم الموسيقى والصوت (Quiet on Venus - يبدأ مباشرة عند الدخول) -->
+        <div class="drawer-section">
+            <div class="drawer-sec-title">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>موسيقى الخلفية (Quiet on Venus)</span>
+            </div>
+            <div class="music-controls">
+                <button type="button" id="musicToggleBtn" class="music-btn" onclick="playClickSound(); toggleMusicPlayPause()">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span id="musicBtnLabel">إيقاف الموسيقى</span>
+                </button>
+                <button type="button" class="vol-step-btn" title="تخفيض الصوت" onclick="playClickSound(); changeVolume(-0.1)">−</button>
+                <button type="button" class="vol-step-btn" title="تعلية الصوت" onclick="playClickSound(); changeVolume(0.1)">+</button>
+            </div>
+            <div class="volume-row">
+                <svg class="svg-icon" style="color:var(--accent-primary);" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="40" oninput="handleVolumeSlide(this.value)" aria-label="مستوى الصوت">
+                <span id="volumeLabel" class="vol-badge">40%</span>
+            </div>
+        </div>
+
+        <!-- 2. خيار البحث السريع في خدمات الموقع -->
+        <div class="drawer-section">
+            <div class="drawer-sec-title">
+                <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>بحث سريع في الأقسام والخدمات</span>
+            </div>
+            <input type="text" id="drawerSearchInput" class="drawer-search-input" placeholder="اكتب: طباعة، ذكاء، يوتيوب، تلكرام..." oninput="handleDrawerSearch()">
+            <div id="searchResultsBox" class="search-results-box"></div>
+        </div>
+
+        <!-- 3. زر تغيير الثيم المنبثق / القابل للطي (Accordion) - محفوظ بنفس شكله الجميل -->
+        <div class="theme-accordion-box" id="themeAccordionBox">
+            <button type="button" class="theme-accordion-trigger" onclick="playClickSound(); toggleThemeAccordion()" aria-expanded="false" id="themeAccordionTrigger">
+                <div style="display:flex; align-items:center; gap:11px;">
+                    <span class="theme-palette-badge">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                    </span>
+                    <div style="text-align:right;">
+                        <div style="font-size:14px; font-weight:800;">تغيير الثيم</div>
+                        <div id="activeThemeSubtitle" style="font-size:11.5px; font-weight:600; color:var(--text-muted);">الذهب الأسود</div>
+                    </div>
+                </div>
+                <svg class="theme-chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <!-- القائمة المنبثقة بالثيمات الخمسة -->
+            <div class="theme-accordion-panel">
+                <div class="theme-accordion-inner">
+                    <div class="theme-options-list">
+                        <button type="button" class="theme-popup-item" data-theme-pick="aurora" onclick="playClickSound(); applyTheme('aurora')">
+                            <span style="display:flex; align-items:center; gap:10px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#6366f1,#3b82f6);"></span>
+                                <span>ليلة الشفق</span>
+                            </span>
+                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+
+                        <button type="button" class="theme-popup-item" data-theme-pick="emerald" onclick="playClickSound(); applyTheme('emerald')">
+                            <span style="display:flex; align-items:center; gap:10px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#10b981,#059669);"></span>
+                                <span>الزمرد الملكي</span>
+                            </span>
+                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+
+                        <button type="button" class="theme-popup-item" data-theme-pick="ruby" onclick="playClickSound(); applyTheme('ruby')">
+                            <span style="display:flex; align-items:center; gap:10px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#f43f5e,#f97316);"></span>
+                                <span>ياقوت الغسق</span>
+                            </span>
+                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+
+                        <button type="button" class="theme-popup-item active" data-theme-pick="gold" onclick="playClickSound(); applyTheme('gold')">
+                            <span style="display:flex; align-items:center; gap:10px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#f59e0b,#eab308);"></span>
+                                <span>الذهب الأسود</span>
+                            </span>
+                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+
+                        <button type="button" class="theme-popup-item" data-theme-pick="ocean" onclick="playClickSound(); applyTheme('ocean')">
+                            <span style="display:flex; align-items:center; gap:10px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#06b6d4,#0284c7);"></span>
+                                <span>المحيط العميق</span>
+                            </span>
+                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. قسم التواصل المباشر (مطابق لـ print.html) -->
+        <div class="drawer-section">
+            <div class="drawer-sec-title">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>تواصل مع ڪرار</span>
+            </div>
+            <a href="https://t.me/krs50" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="drawer-tg-btn anim-btn">
+                <svg class="svg-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span>مراسلة تلكرام (@krs50)</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- 5. مساحة العمل الرئيسية في المنتصف -->
+    <main class="main-workspace">
+
+        <!-- البطاقة الرئيسية 1: معرفة سعر الطباعة -> print.html -->
+        <a href="print.html" onclick="playClickSound()" class="primary-menu-card delay-1 anim-btn">
+            <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+                <span class="card-icon-box">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                </span>
+                <div style="text-align:right; min-width:0;">
+                    <div class="card-title-text">معرفـة سعر الطباعـة</div>
+                    <div class="card-sub-text">احسب تكلفة الطباعة والملازم بسهولة</div>
+                </div>
+            </div>
+            <span class="card-arrow-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
         </a>
-    </div>
-</aside>
 
-<!-- الشريط العلوي (القائمة على اليمين + رجوع على اليسار) -->
-<nav class="top-navbar">
-    <button type="button" class="menu-toggle-btn nav-btn-anim" onclick="playClickSound(); toggleSideDrawer(true)">
-        <svg class="svg-icon" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        <span>القائمة</span>
-    </button>
+        <!-- البطاقة الرئيسية 2: اسأل الذكاء الاصطناعي -> DeepSeek -->
+        <a href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="primary-menu-card ai-variant delay-2 anim-btn">
+            <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+                <span class="card-icon-box">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
+                </span>
+                <div style="text-align:right; min-width:0;">
+                    <div class="card-title-text">اسأل الذكاء الاصطناعي</div>
+                    <div class="card-sub-text">مساعدك الذكي للدراسة والبحث</div>
+                </div>
+            </div>
+            <span class="card-arrow-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+            </span>
+        </a>
 
-    <button type="button" class="back-btn nav-btn-anim" id="navBackBtn" onclick="playClickSound(); handleBackNavigation()">
-        <span class="back-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-        </span>
-        <span id="backBtnText">رجوع</span>
-    </button>
-</nav>
-
-<div class="container">
-    <!-- الهيدر -->
-    <div class="header">
-        <h1>KRAR PRINTING</h1>
-        <p>
-            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-5.1 3.7 1.9 6.1L12 16.8l-4.8 3.7 1.9-6.1L4 10.7l6.1-1.9z"/></svg>
-            حاسبة أسعار الطباعة الفورية
-        </p>
-    </div>
-
-    <!-- 0. شاشة البداية وقائمة الأقسام -->
-    <div id="view-home" class="landing-center">
-        <button type="button" id="mainTriggerBtn" class="main-trigger-btn anim-btn" onclick="playClickSound(); enterCategoriesMenu()">
-            <svg class="svg-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>شنو تريد تطبع ؟</span>
-        </button>
-
-        <!-- قائمة الأقسام الثلاثة -->
-        <div id="optionsMenu" class="options-menu">
-            <div class="choice-card anim-btn" onclick="playClickSound(); openSection('book')">
-                <div class="choice-info">
-                    <div class="choice-icon">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                    </div>
-                    <div>
-                        <div>1. كتاب</div>
-                        <span class="choice-sub">من 100 إلى 180 صفحة</span>
+        <!-- شبكة الأزرار الثانوية الثلاثة -->
+        <div class="secondary-grid">
+            <!-- 1. صفحة الطباعة @KRPRT -->
+            <a href="https://t.me/KRPRT" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card s-delay-1 anim-btn">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <span class="sec-icon" style="background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.3); color:#38bdf8;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    </span>
+                    <div style="text-align:right; overflow:hidden;">
+                        <div style="font-size:14px; font-weight:800; white-space:nowrap;">صفحة الطباعة</div>
+                        <div style="font-size:12px; font-weight:700; color:#38bdf8;" dir="ltr">@KRPRT</div>
                     </div>
                 </div>
-                <svg class="svg-icon" style="color: var(--accent-primary);" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-            </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted); flex-shrink:0;"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+            </a>
 
-            <div class="choice-card anim-btn" onclick="playClickSound(); openSection('file')">
-                <div class="choice-info">
-                    <div class="choice-icon">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    </div>
-                    <div>
-                        <div>2. ملزمة أو ملفات</div>
-                        <span class="choice-sub">من 1 إلى 100 صفحة</span>
+            <!-- 2. قناتي الشخصية @YHOJO -->
+            <a href="https://t.me/YHOJO" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card s-delay-2 anim-btn">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <span class="sec-icon" style="background:rgba(129,140,248,0.16); border:1px solid rgba(129,140,248,0.3); color:#818cf8;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    </span>
+                    <div style="text-align:right; overflow:hidden;">
+                        <div style="font-size:14px; font-weight:800; white-space:nowrap;">قناتي الشخصية</div>
+                        <div style="font-size:12px; font-weight:700; color:#818cf8;" dir="ltr">@YHOJO</div>
                     </div>
                 </div>
-                <svg class="svg-icon" style="color: var(--accent-primary);" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-            </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted); flex-shrink:0;"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+            </a>
 
-            <div class="choice-card anim-btn" onclick="playClickSound(); openSection('photo')">
-                <div class="choice-info">
-                    <div class="choice-icon">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                    </div>
-                    <div>
-                        <div>3. صور</div>
-                        <span class="choice-sub">قياس A4 + تقسيم + إطار</span>
+            <!-- 3. يوتيوب @xp2arena -->
+            <a href="https://youtube.com/@xp2arena?si=ajQemgotEDz99WGj" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card s-delay-3 anim-btn">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <span class="sec-icon" style="background:rgba(244,63,94,0.16); border:1px solid rgba(244,63,94,0.3); color:#fb7185;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </span>
+                    <div style="text-align:right; overflow:hidden;">
+                        <div style="font-size:14px; font-weight:800; white-space:nowrap;">يوتيوب</div>
+                        <div style="font-size:12px; font-weight:700; color:#fb7185;" dir="ltr">@xp2arena</div>
                     </div>
                 </div>
-                <svg class="svg-icon" style="color: var(--accent-primary);" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-            </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted); flex-shrink:0;"><path d="M17 17 7 7"/><path d="M7 17V7h10"/></svg>
+            </a>
         </div>
-    </div>
 
-    <!-- 1. قسم الكتب (100 - 180 صفحة) -->
-    <div id="view-book" class="section-view">
-        <div class="card">
-            <div class="title">
-                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                حاسبة طباعة الكتب
-            </div>
-
-            <div class="form-group">
-                <label for="bookPages">
-                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
-                    عدد صفحات الكتاب (من 100 إلى 180 صفحة فقط)
-                </label>
-                <input type="number" id="bookPages" min="100" max="180" inputmode="numeric" placeholder="أدخل عدد الصفحات (100 - 180)..." oninput="calculateBook()" onclick="playClickSound()">
-                <div id="bookError" class="error-msg">
-                    <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    يجب أن يكون عدد صفحات الكتاب بين 100 و 180 صفحة فقط.
-                </div>
-            </div>
-
-            <div class="result">
-                <div class="row">
-                    <span>
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                        نوع الطباعة:
-                    </span>
-                    <span class="value active">كتاب (وجه وظهر)</span>
-                </div>
-                <div class="row">
-                    <span>
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        عدد الصفحات المدخلة:
-                    </span>
-                    <span class="value" id="bookResPages">—</span>
-                </div>
-                <div class="row">
-                    <span>
-                        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        عدد الأوراق (وجه وظهر):
-                    </span>
-                    <span class="value" id="bookResSheets">—</span>
-                </div>
-                <div class="price-box">
-                    <div class="price-title">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
-                        السعر الإجمالي للكتاب
-                    </div>
-                    <div class="price" id="bookTotalPrice">0 د.ع</div>
-                </div>
-                <div class="price-disclaimer">
-                    <svg class="svg-icon" style="width:19px;height:19px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span>السعر يختلف للكتب وللملازم، وأيضاً أرسلوا لي السعر على تلكرام حتى أتأكد منه</span>
-                </div>
-            </div>
-
-            <button type="button" onclick="sendBookOrderToTelegram()" class="telegram-btn anim-btn">
-                <svg class="svg-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                <span>إرسال معلومات طباعة الكتاب إلى ڪرار</span>
-            </button>
+        <!-- نص واتساب فقط قابل للنسخ -->
+        <div class="whatsapp-plain-row">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#34d399" style="flex-shrink:0;"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+            <span>واتساب:</span>
+            <span style="color:#34d399; font-weight:800;" dir="ltr">@KRS20</span>
         </div>
-    </div>
 
-    <!-- 2. قسم الملازم أو الملفات (1 - 100 صفحة) -->
-    <div id="view-file" class="section-view">
-        <div class="card">
-            <div class="title">
-                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                حاسبة الملازم والملفات
-            </div>
+    </main>
 
-            <div class="form-group">
-                <label for="filePages">
-                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
-                    عدد الصفحات (من 1 إلى 100 صفحة فقط)
-                </label>
-                <input type="number" id="filePages" min="1" max="100" inputmode="numeric" placeholder="أدخل عدد الصفحات (1 - 100)..." oninput="calculateFile()" onclick="playClickSound()">
-                <div id="fileError" class="error-msg">
-                    <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    الحد المسموح في هذا القسم من 1 إلى 100 صفحة فقط.
-                </div>
-            </div>
+    <footer class="footer-brand">KRAR PRINTING © 2026</footer>
 
-            <div class="result">
-                <div class="row">
-                    <span>
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        عدد الصفحات:
-                    </span>
-                    <span class="value" id="fileResPages">—</span>
-                </div>
-                <div class="row">
-                    <span>
-                        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        عدد الأوراق (وجه وظهر):
-                    </span>
-                    <span class="value" id="fileResSheets">—</span>
-                </div>
-                <div class="price-box">
-                    <div class="price-title">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
-                        السعر الإجمالي
-                    </div>
-                    <div class="price" id="fileTotalPrice">0 د.ع</div>
-                </div>
-                <div class="price-disclaimer">
-                    <svg class="svg-icon" style="width:19px;height:19px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span>السعر يختلف للكتب وللملازم، وأيضاً أرسلوا لي السعر على تلكرام حتى أتأكد منه</span>
-                </div>
-            </div>
-
-            <button type="button" onclick="sendFileOrderToTelegram()" class="telegram-btn anim-btn">
-                <svg class="svg-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                <span>إرسال معلومات الطباعة إلى ڪرار</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- 3. قسم الصور -->
-    <div id="view-photo" class="section-view">
-        <div class="card">
-            <div class="title">
-                <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                طباعة الصور (قياس A4)
-            </div>
-
-            <div class="form-group">
-                <label for="photoSize">
-                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-                    1. حجم الورقة
-                </label>
-                <div class="select-wrapper">
-                    <select id="photoSize" onchange="playClickSound(); updatePhotoPreview()">
-                        <option value="A4" selected>ورق A4 قياسي (21 × 29.7 سم)</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="photoSplit">
-                    <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-                    2. تقسيم الصورة وسعر الجزء الواحد
-                </label>
-                <div class="select-wrapper">
-                    <select id="photoSplit" onchange="playClickSound(); updatePhotoPreview()">
-                        <option value="1">صورة كاملة (21 × 29.7 سم) — 2,000 د.ع</option>
-                        <option value="2h">جزئين أفقي (21 × 14.85 سم) — 1,000 د.ع</option>
-                        <option value="2v">جزئين عمودي (10.5 × 29.7 سم) — 1,000 د.ع</option>
-                        <option value="3h">3 أجزاء أفقي (21 × 9.9 سم) — 1,500 د.ع</option>
-                        <option value="3v">3 أجزاء عمودي (7 × 29.7 سم) — 1,500 د.ع</option>
-                        <option value="4">4 أجزاء (10.5 × 14.85 سم) — 2,000 د.ع</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- خيارات دقة الطباعة -->
-            <div class="form-group">
-                <label>
-                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-5.1 3.7 1.9 6.1L12 16.8l-4.8 3.7 1.9-6.1L4 10.7l6.1-1.9z"/></svg>
-                    3. دقة وجودة الطباعة
-                </label>
-                <div class="pill-grid">
-                    <button type="button" class="pill-btn" data-quality="متوسطة" onclick="selectQuality(this)">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
-                        <span>متوسطة</span>
-                    </button>
-                    <button type="button" class="pill-btn active" data-quality="عالية" onclick="selectQuality(this)">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                        <span>عالية</span>
-                    </button>
-                    <button type="button" class="pill-btn" data-quality="لامعة" onclick="selectQuality(this)">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/></svg>
-                        <span>لامعة</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- خيار الإطار -->
-            <div class="form-group">
-                <label>
-                    <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
-                    4. هل تريد طلب إطار مع الصورة؟ (الإطار الواحد 2,000 د.ع مع زجاجة)
-                </label>
-                <div class="frame-grid">
-                    <button type="button" class="frame-btn active" data-frame="no" onclick="selectFrame(this)">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                        <span>بدون إطار</span>
-                    </button>
-                    <button type="button" class="frame-btn" data-frame="yes" onclick="selectFrame(this)">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 12 11 14 15 10"/></svg>
-                        <span>نعم، مع إطار (+2,000)</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- معاينة خطوط تقسيم A4 -->
-            <div class="a4-preview-wrapper">
-                <div class="preview-label">
-                    <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-                    <span id="previewTitle">معاينة تقسيم ورقة A4 (صورة كاملة)</span>
-                </div>
-                <div id="a4SheetPreview" class="a4-sheet layout-full">
-                    <div class="a4-cell">صورة 1<span>21 × 29.7 سم</span></div>
-                </div>
-            </div>
-
-            <div class="result">
-                <div class="row">
-                    <span>
-                        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-                        نظام التقسيم:
-                    </span>
-                    <span class="value active" id="photoResSplit">صورة كاملة A4</span>
-                </div>
-                <div class="row">
-                    <span>
-                        <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                        دقة الطباعة:
-                    </span>
-                    <span class="value active" id="photoResQuality">عالية</span>
-                </div>
-                <div class="row">
-                    <span>
-                        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
-                        الإطار والزجاجة:
-                    </span>
-                    <span class="value active" id="photoResFrame">لا، بدون إطار</span>
-                </div>
-                <div class="price-box">
-                    <div class="price-title">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
-                        السعر الإجمالي
-                    </div>
-                    <div class="price" id="photoTotalPrice">2,000 د.ع</div>
-                </div>
-            </div>
-
-            <button type="button" onclick="sendPhotoOrderToTelegram()" class="telegram-btn anim-btn">
-                <svg class="svg-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                <span>إرسال معلومات طباعة صورتك الى ڪرار</span>
-            </button>
-        </div>
-    </div>
-
-    <div class="footer">KRAR PRINTING © 2026</div>
-</div>
-
-<script>
-// =====================================================================
-// 1. محرك الصوت: Quiet on Venus (صوت 40% + إيقاف تلقائي عند مغادرة المتصفح)
-// =====================================================================
-let audioCtx = null;
-let bgGainNode = null;
-let isMusicPlaying = false;
-let userPausedManually = false;
-let loopTimer = null;
-let activeOscillators = [];
-let currentVolume = 0.4; // 40%
-
-const QOV_BPM = 60;
-const QOV_BEAT = 60 / QOV_BPM;
-
-const QOV_NOTES = {
-    'C2':65.41,'D2':73.42,'E2':82.41,'F2':87.31,'G2':98.00,'A2':110.00,'B2':123.47,
-    'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.00,'A3':220.00,'B3':246.94,
-    'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,'A4':440.00,'B4':493.88,
-    'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,
-    'REST':0
-};
-
-const QOV_MELODY = [
-    ['E4',2],['G4',1],['A4',1],['G4',2],['E4',2],
-    ['D4',2],['E4',1],['G4',1],['A4',4],
-    ['A4',2],['C5',1],['D5',1],['C5',2],['A4',2],
-    ['G4',2],['A4',1],['C5',1],['D5',4],
-    ['E5',2],['D5',1],['C5',1],['A4',2],['G4',2],
-    ['A4',2],['G4',1],['E4',1],['D4',4],
-    ['E4',2],['G4',1],['A4',1],['C5',2],['A4',2],
-    ['G4',4],['REST',4],
-];
-
-const QOV_BASS = [
-    ['C3',4],['A2',4],['F2',4],['G2',4],
-    ['A2',4],['F2',4],['C3',4],['G2',4],
-    ['C3',4],['A2',4],['F2',4],['G2',4],
-    ['A2',4],['F2',4],['C3',4],['G2',4],
-];
-
-const QOV_CHORDS = [
-    ['C4','E4','G4',4],['A3','C4','E4',4],
-    ['F3','A3','C4',4],['G3','B3','D4',4],
-    ['A3','C4','E4',4],['F3','A3','C4',4],
-    ['C4','E4','G4',4],['G3','B3','D4',4],
-    ['C4','E4','G4',4],['A3','C4','E4',4],
-    ['F3','A3','C4',4],['G3','B3','D4',4],
-    ['A3','C4','E4',4],['F3','A3','C4',4],
-    ['C4','E4','G4',4],['G3','B3','D4',4],
-];
-
-function getQovDuration() {
-    let total = 0;
-    for (const [, d] of QOV_MELODY) total += d * QOV_BEAT;
-    return total;
-}
-
-function initAudioContext() {
-    if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-    }
-}
-
-function playClickSound() {
-    try {
-        initAudioContext();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(680, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(260, audioCtx.currentTime + 0.045);
-
-        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.045);
-    } catch (e) {}
-}
-
-function scheduleQuietOnVenus(startTime) {
-    if (!audioCtx || !bgGainNode) return;
-
-    function playNote(freq, start, dur, type, vol) {
-        if (!freq) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-
-        gain.gain.setValueAtTime(0, start);
-        gain.gain.linearRampToValueAtTime(vol, start + 0.08);
-        gain.gain.exponentialRampToValueAtTime(vol * 0.6, start + dur * 0.4);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-
-        osc.connect(gain);
-        gain.connect(bgGainNode);
-        osc.start(start);
-        osc.stop(start + dur + 0.1);
-
-        activeOscillators.push(osc);
-        osc.onended = () => {
-            const idx = activeOscillators.indexOf(osc);
-            if (idx > -1) activeOscillators.splice(idx, 1);
+    <!-- =====================================================================
+         المنطق البرمجي فائق السلاسة (الثلوج + التشغيل الفوري للموسيقى + الثيمات)
+         ===================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. إدارة الثيمات الليلية الخمسة (الذهب الأسود هو الافتراضي دائماً)
+        // =====================================================================
+        const THEMES = {
+            gold:    { name: 'الذهب الأسود',  snow: 'rgba(254, 245, 212, 0.88)', glow: 'rgba(253, 224, 71, 0.35)', meta: '#090806' },
+            aurora:  { name: 'ليلة الشفق',   snow: 'rgba(226, 238, 255, 0.88)', glow: 'rgba(129, 140, 248, 0.35)', meta: '#060a14' },
+            emerald: { name: 'الزمرد الملكي', snow: 'rgba(220, 252, 242, 0.88)', glow: 'rgba(52, 211, 153, 0.35)', meta: '#040d0a' },
+            ruby:    { name: 'ياقوت الغسق',  snow: 'rgba(255, 228, 236, 0.88)', glow: 'rgba(251, 113, 133, 0.35)', meta: '#0d0507' },
+            ocean:   { name: 'المحيط العميق', snow: 'rgba(215, 246, 255, 0.88)', glow: 'rgba(34, 211, 238, 0.35)', meta: '#040b14' }
         };
-    }
 
-    function playLayer(layer, type, vol) {
-        let t = startTime;
-        for (const [n, d] of layer) {
-            const dur = d * QOV_BEAT;
-            if (n !== 'REST') playNote(QOV_NOTES[n], t, dur * 0.95, type, vol);
-            t += dur;
+        let activeSnowColor = THEMES.gold.snow;
+        let activeSnowGlow = THEMES.gold.glow;
+
+        function toggleThemeAccordion() {
+            const box = document.getElementById('themeAccordionBox');
+            const trigger = document.getElementById('themeAccordionTrigger');
+            if (!box || !trigger) return;
+            const isExpanded = box.classList.toggle('expanded');
+            trigger.setAttribute('aria-expanded', String(isExpanded));
         }
-    }
 
-    playLayer(QOV_MELODY, 'sine', 0.16);
-    playLayer(QOV_BASS, 'triangle', 0.09);
+        function applyTheme(key) {
+            const cfg = THEMES[key] || THEMES.gold;
+            document.documentElement.setAttribute('data-theme', key);
+            activeSnowColor = cfg.snow;
+            activeSnowGlow = cfg.glow;
 
-    let t = startTime;
-    for (const ch of QOV_CHORDS) {
-        const [n1, n2, n3, d] = ch;
-        const dur = d * QOV_BEAT;
-        playNote(QOV_NOTES[n1], t, dur * 0.95, 'triangle', 0.045);
-        playNote(QOV_NOTES[n2], t + 0.02, dur * 0.95, 'triangle', 0.045);
-        playNote(QOV_NOTES[n3], t + 0.04, dur * 0.95, 'triangle', 0.045);
-        t += dur;
-    }
-}
+            const sub = document.getElementById('activeThemeSubtitle');
+            if (sub) sub.textContent = cfg.name;
 
-function clearScheduledAudio() {
-    if (loopTimer) {
-        clearTimeout(loopTimer);
-        loopTimer = null;
-    }
-    for (const osc of activeOscillators) {
-        try { osc.stop(); osc.disconnect(); } catch (e) {}
-    }
-    activeOscillators = [];
-}
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) metaTheme.setAttribute('content', cfg.meta);
 
-function startBackgroundMusic() {
-    if (isMusicPlaying || document.hidden) return;
-    try {
-        initAudioContext();
-        clearScheduledAudio();
-
-        bgGainNode = audioCtx.createGain();
-        // ضبط مستوى الصوت ليكون 40% متوازن مع مستوى الأغنية الأصلية
-        bgGainNode.gain.setValueAtTime(currentVolume * 0.625, audioCtx.currentTime);
-        bgGainNode.connect(audioCtx.destination);
-
-        isMusicPlaying = true;
-        updateMusicUI();
-
-        const loopDuration = getQovDuration();
-        const runLoop = () => {
-            if (!isMusicPlaying || document.hidden) return;
-            scheduleQuietOnVenus(audioCtx.currentTime + 0.05);
-            loopTimer = setTimeout(runLoop, loopDuration * 1000);
-        };
-        runLoop();
-    } catch (e) {}
-}
-
-function stopBackgroundMusic() {
-    isMusicPlaying = false;
-    clearScheduledAudio();
-    if (audioCtx && audioCtx.state === 'running') {
-        audioCtx.suspend().catch(() => {});
-    }
-    updateMusicUI();
-}
-
-function toggleMusic() {
-    if (isMusicPlaying) {
-        userPausedManually = true;
-        stopBackgroundMusic();
-    } else {
-        userPausedManually = false;
-        startBackgroundMusic();
-    }
-}
-
-function setVolumeFromSlider(val) {
-    currentVolume = Math.max(0, Math.min(1, parseInt(val, 10) / 100));
-    document.getElementById('volumeLabel').textContent = Math.round(currentVolume * 100) + '%';
-    if (bgGainNode && audioCtx) {
-        bgGainNode.gain.setValueAtTime(currentVolume * 0.625, audioCtx.currentTime);
-    }
-}
-
-function changeVolume(delta) {
-    const newVol = Math.max(0, Math.min(1, Math.round((currentVolume + delta) * 10) / 10));
-    const pct = Math.round(newVol * 100);
-    document.getElementById('volumeSlider').value = pct;
-    setVolumeFromSlider(pct);
-}
-
-function updateMusicUI() {
-    const label = document.getElementById('musicBtnLabel');
-    if (label) {
-        label.textContent = isMusicPlaying ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى';
-    }
-}
-
-// إيقاف الموسيقى فوراً عند الخروج من المتصفح أو تبديل التطبيق، واستئنافها عند العودة
-document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-        stopBackgroundMusic();
-    } else if (!userPausedManually) {
-        startBackgroundMusic();
-    }
-});
-
-window.addEventListener('pagehide', () => {
-    stopBackgroundMusic();
-});
-
-window.addEventListener('blur', () => {
-    if (document.hidden) {
-        stopBackgroundMusic();
-    }
-});
-
-window.addEventListener('DOMContentLoaded', () => {
-    startBackgroundMusic();
-    updatePhotoPreview();
-});
-
-document.addEventListener('pointerdown', function autoStartOnFirstTouch() {
-    if (!isMusicPlaying && !userPausedManually && !document.hidden) {
-        startBackgroundMusic();
-    }
-    document.removeEventListener('pointerdown', autoStartOnFirstTouch);
-}, { once: true });
-
-// =====================================================================
-// 2. جداول الأسعار (الكتب 100-180 + الملازم والملفات 1-100)
-// =====================================================================
-const BOOK_PRICES = {
-    100: 3000, 101: 3000, 102: 3000, 103: 3000, 104: 3000, 105: 3000,
-    106: 3250, 107: 3250, 108: 3250, 109: 3250, 110: 3250, 111: 3250,
-    112: 3500, 113: 3500, 114: 3500, 115: 3500, 116: 3500,
-    117: 3750, 118: 3750, 119: 3750, 120: 3750, 121: 3750, 122: 3750, 123: 3750,
-    124: 4000, 125: 4000, 126: 4000, 127: 4000, 128: 4000, 129: 4000, 130: 4000,
-    131: 4250, 132: 4250, 133: 4250, 134: 4250, 135: 4250, 136: 4250,
-    137: 4500, 138: 4500, 139: 4500, 140: 4500, 141: 4500, 142: 4500,
-    143: 4750, 144: 4750, 145: 4750, 146: 4750, 147: 4750, 148: 4750,
-    149: 5000, 150: 5000, 151: 5000, 152: 5000, 153: 5000, 154: 5000,
-    155: 5250, 156: 5250, 157: 5250, 158: 5250,
-    159: 5500, 160: 5500, 161: 5500, 162: 5500, 163: 5500,
-    164: 5750, 165: 5750, 166: 5750, 167: 5750, 168: 5750,
-    169: 6000, 170: 6000, 171: 6000, 172: 6000, 173: 6000, 174: 6000,
-    175: 6250, 176: 6250, 177: 6250,
-    178: 6500, 179: 6500, 180: 6500
-};
-
-const FILE_PRICES = {
-    1: 250,   2: 250,   3: 250,   4: 500,   5: 500,   6: 500,   7: 750,   8: 750,   9: 750,   10: 1000,
-    11: 750,  12: 1000, 13: 1250, 14: 1250, 15: 1250, 16: 1500, 17: 1500, 18: 1500, 19: 1750, 20: 1750,
-    21: 1750, 22: 2000, 23: 2000, 24: 2000, 25: 2250, 26: 2250, 27: 2500, 28: 2500, 29: 2500, 30: 2500,
-    31: 2750, 32: 2750, 33: 2750, 34: 3000, 35: 3000, 36: 3000, 37: 3250, 38: 3250, 39: 3250, 40: 3500,
-    41: 3500, 42: 3500, 43: 3750, 44: 3750, 45: 3750, 46: 4000, 47: 4000, 48: 4000, 49: 4250, 50: 4250,
-    51: 4250, 52: 4500, 53: 4500, 54: 4500, 55: 4750, 56: 4750, 57: 4750, 58: 5000, 59: 5000, 60: 5000,
-    61: 5250, 62: 5250, 63: 5250, 64: 5500, 65: 5500, 66: 5500, 67: 5750, 68: 5750, 69: 5750, 70: 6000,
-    71: 6000, 72: 6000, 73: 6250, 74: 6250, 75: 6250, 76: 6500, 77: 6500, 78: 6500, 79: 6750, 80: 6750,
-    81: 6750, 82: 7000, 83: 7000, 84: 7000, 85: 7250, 86: 7250, 87: 7250, 88: 7500, 89: 7500, 90: 7500,
-    91: 7750, 92: 7750, 93: 7750, 94: 8000, 95: 8000, 96: 8000, 97: 8250, 98: 8250, 99: 8250, 100: 8500
-};
-
-// =====================================================================
-// 3. التنقل بين الشاشات
-// =====================================================================
-let currentScreen = 'trigger';
-let selectedQuality = 'عالية';
-let wantsFrame = false;
-
-function enterCategoriesMenu() {
-    currentScreen = 'menu';
-    document.getElementById('view-home').style.display = 'flex';
-    document.getElementById('mainTriggerBtn').style.display = 'none';
-    document.getElementById('optionsMenu').classList.add('show');
-    document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
-    document.getElementById('backBtnText').textContent = 'رجوع';
-}
-
-function openSection(section) {
-    currentScreen = section;
-    document.getElementById('view-home').style.display = 'none';
-    document.getElementById('mainTriggerBtn').style.display = 'none';
-    document.getElementById('optionsMenu').classList.remove('show');
-    document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
-    document.getElementById('view-' + section).classList.add('active');
-    document.getElementById('backBtnText').textContent = 'رجوع للقائمة';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function handleBackNavigation() {
-    if (currentScreen === 'book' || currentScreen === 'file' || currentScreen === 'photo') {
-        enterCategoriesMenu();
-    } else if (currentScreen === 'menu') {
-        currentScreen = 'trigger';
-        document.getElementById('optionsMenu').classList.remove('show');
-        document.getElementById('mainTriggerBtn').style.display = 'flex';
-        document.getElementById('backBtnText').textContent = 'رجوع';
-    }
-}
-
-// =====================================================================
-// 4. القائمة الجانبية، الثيمات، والبحث السريع
-// =====================================================================
-function toggleSideDrawer(open) {
-    const drawer = document.getElementById('sideDrawer');
-    const backdrop = document.getElementById('drawerBackdrop');
-    if (open) {
-        drawer.classList.add('open');
-        backdrop.classList.add('open');
-    } else {
-        drawer.classList.remove('open');
-        backdrop.classList.remove('open');
-    }
-}
-
-function setTheme(themeName, btn) {
-    playClickSound();
-    document.body.setAttribute('data-theme', themeName);
-    document.querySelectorAll('.theme-chip').forEach(c => c.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-}
-
-function handleDrawerSearch() {
-    const q = document.getElementById('drawerSearchInput').value.trim();
-    const box = document.getElementById('searchResultsBox');
-    box.innerHTML = '';
-    if (!q) return;
-
-    const results = [];
-    const num = parseInt(q, 10);
-
-    if (!isNaN(num)) {
-        if (num >= 1 && num <= 100 && FILE_PRICES[num]) {
-            results.push({
-                label: `ملزمة / ملف (${num} صفحة)`,
-                price: `${FILE_PRICES[num].toLocaleString('en-US')} د.ع`,
-                action: () => {
-                    openSection('file');
-                    document.getElementById('filePages').value = num;
-                    calculateFile();
-                    toggleSideDrawer(false);
-                }
+            document.querySelectorAll('.theme-popup-item').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-theme-pick') === key);
             });
         }
-        if (num >= 100 && num <= 180 && BOOK_PRICES[num]) {
-            results.push({
-                label: `كتاب (${num} صفحة)`,
-                price: `${BOOK_PRICES[num].toLocaleString('en-US')} د.ع`,
-                action: () => {
-                    openSection('book');
-                    document.getElementById('bookPages').value = num;
-                    calculateBook();
-                    toggleSideDrawer(false);
+
+        // =====================================================================
+        // 2. فتح وإغلاق القائمة الجانبية + البحث السريع
+        // =====================================================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('slideSidebar');
+            if (sidebar.classList.contains('open')) closeSidebar();
+            else openSidebar();
+        }
+
+        function openSidebar() {
+            const sidebar = document.getElementById('slideSidebar');
+            const backdrop = document.getElementById('drawerBackdrop');
+            const btn = document.getElementById('dotsToggleBtn');
+            sidebar.classList.add('open');
+            backdrop.classList.add('open');
+            btn.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('slideSidebar');
+            const backdrop = document.getElementById('drawerBackdrop');
+            const btn = document.getElementById('dotsToggleBtn');
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
+            btn.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSidebar();
+        });
+
+        const QUICK_SEARCH_ITEMS = [
+            { keywords: ['طباع', 'سعر', 'ملزم', 'كتاب', 'صور', 'حاسب'], label: 'حاسبة أسعار الطباعة', tag: 'فتح الصفحة', url: 'print.html', blank: false },
+            { keywords: ['ذكاء', 'اصطناعي', 'ai', 'بحث', 'دراس', 'سؤال'], label: 'اسأل الذكاء الاصطناعي', tag: 'DeepSeek', url: 'https://chat.deepseek.com', blank: true },
+            { keywords: ['تلكرام', 'مراسل', 'تواصل', 'كرار', 'krs50'], label: 'مراسلة ڪرار على تلكرام', tag: '@krs50', url: 'https://t.me/krs50', blank: true },
+            { keywords: ['صفح', 'قنا', 'مطبعة', 'krprt'], label: 'صفحة الطباعة على تلكرام', tag: '@KRPRT', url: 'https://t.me/KRPRT', blank: true },
+            { keywords: ['شخصي', 'yhojo'], label: 'قناتي الشخصية', tag: '@YHOJO', url: 'https://t.me/YHOJO', blank: true },
+            { keywords: ['يوتيوب', 'فيديو', 'youtube', 'xp2'], label: 'قناة اليوتيوب', tag: '@xp2arena', url: 'https://youtube.com/@xp2arena?si=ajQemgotEDz99WGj', blank: true }
+        ];
+
+        function handleDrawerSearch() {
+            const q = document.getElementById('drawerSearchInput').value.trim().toLowerCase();
+            const box = document.getElementById('searchResultsBox');
+            box.innerHTML = '';
+            if (!q) return;
+
+            const matches = QUICK_SEARCH_ITEMS.filter(item =>
+                item.label.toLowerCase().includes(q) ||
+                item.tag.toLowerCase().includes(q) ||
+                item.keywords.some(k => q.includes(k) || k.includes(q))
+            );
+
+            if (matches.length === 0) {
+                box.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:8px;">لا توجد نتائج مطابقة</div>`;
+                return;
+            }
+
+            matches.forEach(item => {
+                const a = document.createElement('a');
+                a.className = 'search-item';
+                a.href = item.url;
+                if (item.blank) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
                 }
+                a.innerHTML = `<span>${item.label}</span><span style="color:var(--accent-secondary);" dir="ltr">${item.tag}</span>`;
+                a.onclick = () => { playClickSound(); closeSidebar(); };
+                box.appendChild(a);
             });
         }
-    }
 
-    if (q.includes('كتاب') || q.includes('كتب')) {
-        results.push({
-            label: 'قسم طباعة الكتب (100 - 180 صفحة)',
-            price: 'فتح القسم',
-            action: () => { openSection('book'); toggleSideDrawer(false); }
-        });
-    }
-    if (q.includes('ملزم') || q.includes('ملف')) {
-        results.push({
-            label: 'قسم الملازم والملفات (1 - 100 صفحة)',
-            price: 'فتح القسم',
-            action: () => { openSection('file'); toggleSideDrawer(false); }
-        });
-    }
-    if (q.includes('صور') || q.includes('اطار') || q.includes('إطار')) {
-        results.push({
-            label: 'قسم طباعة الصور A4 والإطارات',
-            price: 'فتح القسم',
-            action: () => { openSection('photo'); toggleSideDrawer(false); }
-        });
-    }
+        // =====================================================================
+        // 3. محرك الصوت: Quiet on Venus (يشتغل مباشرة عند الدخول + صوت نقرة)
+        // =====================================================================
+        let audioCtx = null;
+        let bgGainNode = null;
+        let isMusicPlaying = false;
+        let userPausedManually = false;
+        let loopTimer = null;
+        let activeOscillators = [];
+        let currentVolume = 0.4;
 
-    if (results.length === 0) {
-        box.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:8px;">لا توجد نتائج مطابقة</div>`;
-        return;
-    }
+        const QOV_BPM = 60;
+        const QOV_BEAT = 60 / QOV_BPM;
 
-    results.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'search-item';
-        div.innerHTML = `<span>${item.label}</span><span style="color:var(--accent-secondary);">${item.price}</span>`;
-        div.onclick = () => { playClickSound(); item.action(); };
-        box.appendChild(div);
-    });
-}
+        const QOV_NOTES = {
+            'C2':65.41,'D2':73.42,'E2':82.41,'F2':87.31,'G2':98.00,'A2':110.00,'B2':123.47,
+            'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.00,'A3':220.00,'B3':246.94,
+            'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,'A4':440.00,'B4':493.88,
+            'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,
+            'REST':0
+        };
 
-// =====================================================================
-// 5. حساب أسعار الكتب وإرسالها للتلكرام
-// =====================================================================
-function calculateBook() {
-    const input = document.getElementById('bookPages');
-    const errorEl = document.getElementById('bookError');
-    const resPages = document.getElementById('bookResPages');
-    const resSheets = document.getElementById('bookResSheets');
-    const totalPriceEl = document.getElementById('bookTotalPrice');
+        const QOV_MELODY = [
+            ['E4',2],['G4',1],['A4',1],['G4',2],['E4',2],
+            ['D4',2],['E4',1],['G4',1],['A4',4],
+            ['A4',2],['C5',1],['D5',1],['C5',2],['A4',2],
+            ['G4',2],['A4',1],['C5',1],['D5',4],
+            ['E5',2],['D5',1],['C5',1],['A4',2],['G4',2],
+            ['A4',2],['G4',1],['E4',1],['D4',4],
+            ['E4',2],['G4',1],['A4',1],['C5',2],['A4',2],
+            ['G4',4],['REST',4],
+        ];
 
-    const val = parseInt(input.value, 10);
+        const QOV_BASS = [
+            ['C3',4],['A2',4],['F2',4],['G2',4],
+            ['A2',4],['F2',4],['C3',4],['G2',4],
+            ['C3',4],['A2',4],['F2',4],['G2',4],
+            ['A2',4],['F2',4],['C3',4],['G2',4],
+        ];
 
-    if (!input.value || isNaN(val)) {
-        errorEl.style.display = 'none';
-        resPages.textContent = '—';
-        resPages.classList.remove('active');
-        resSheets.textContent = '—';
-        resSheets.classList.remove('active');
-        totalPriceEl.textContent = '0 د.ع';
-        return;
-    }
+        const QOV_CHORDS = [
+            ['C4','E4','G4',4],['A3','C4','E4',4],
+            ['F3','A3','C4',4],['G3','B3','D4',4],
+            ['A3','C4','E4',4],['F3','A3','C4',4],
+            ['C4','E4','G4',4],['G3','B3','D4',4],
+            ['C4','E4','G4',4],['A3','C4','E4',4],
+            ['F3','A3','C4',4],['G3','B3','D4',4],
+            ['A3','C4','E4',4],['F3','A3','C4',4],
+            ['C4','E4','G4',4],['G3','B3','D4',4],
+        ];
 
-    if (val < 100 || val > 180) {
-        errorEl.style.display = 'flex';
-        resPages.textContent = val + ' صفحة (خارج النطاق)';
-        resPages.classList.remove('active');
-        resSheets.textContent = '—';
-        resSheets.classList.remove('active');
-        totalPriceEl.textContent = '0 د.ع';
-        return;
-    }
-
-    errorEl.style.display = 'none';
-    const sheets = Math.ceil(val / 2);
-    const price = BOOK_PRICES[val] || 0;
-    resPages.textContent = val + ' صفحة';
-    resPages.classList.add('active');
-    resSheets.textContent = sheets + ' ورقة';
-    resSheets.classList.add('active');
-    totalPriceEl.textContent = price.toLocaleString('en-US') + ' د.ع';
-}
-
-function sendBookOrderToTelegram() {
-    playClickSound();
-    const val = parseInt(document.getElementById('bookPages').value, 10);
-    if (!val || val < 100 || val > 180) {
-        window.location.href = `tg://resolve?domain=krs50&text=${encodeURIComponent('مرحباً ڪرار، أريد الاستفسار عن طباعة كتاب.')}`;
-        return;
-    }
-    const sheets = Math.ceil(val / 2);
-    const price = BOOK_PRICES[val] || 0;
-
-    const message =
-`مرحباً ڪرار، أريد طباعة كتاب
-
- بالتفاصيل التالية:
-━━━━━━━━━━━━━━━━━━
-📚 نوع الطباعة: كتاب (وجه وظهر)
-
-📄 عدد الصفحات: ${val} صفحة
-
-📑 عدد الأوراق: ${sheets} ورقة
-
-💰 السعر الإجمالي: ««« ${price.toLocaleString('en-US')} د.ع »»»
-
-━━━━━━━━━━━━━━━━━━`;
-
-    window.location.href = `tg://resolve?domain=krs50&text=${encodeURIComponent(message)}`;
-}
-
-// =====================================================================
-// 6. حساب أسعار الملازم والملفات وإرسالها للتلكرام
-// =====================================================================
-function calculateFile() {
-    const input = document.getElementById('filePages');
-    const errorEl = document.getElementById('fileError');
-    const resPages = document.getElementById('fileResPages');
-    const resSheets = document.getElementById('fileResSheets');
-    const totalPriceEl = document.getElementById('fileTotalPrice');
-
-    const val = parseInt(input.value, 10);
-
-    if (!input.value || isNaN(val)) {
-        errorEl.style.display = 'none';
-        resPages.textContent = '—';
-        resPages.classList.remove('active');
-        resSheets.textContent = '—';
-        resSheets.classList.remove('active');
-        totalPriceEl.textContent = '0 د.ع';
-        return;
-    }
-
-    if (val < 1 || val > 100) {
-        errorEl.style.display = 'flex';
-        resPages.textContent = val + ' صفحة (الحد 100)';
-        resPages.classList.remove('active');
-        resSheets.textContent = '—';
-        resSheets.classList.remove('active');
-        totalPriceEl.textContent = '0 د.ع';
-        return;
-    }
-
-    errorEl.style.display = 'none';
-    const sheets = Math.ceil(val / 2);
-    const price = FILE_PRICES[val] || 0;
-
-    resPages.textContent = val + ' صفحة';
-    resPages.classList.add('active');
-    resSheets.textContent = sheets + (sheets === 1 ? ' ورقة' : (sheets === 2 ? ' ورقتين' : ' أوراق'));
-    resSheets.classList.add('active');
-    totalPriceEl.textContent = price.toLocaleString('en-US') + ' د.ع';
-}
-
-function sendFileOrderToTelegram() {
-    playClickSound();
-    const val = parseInt(document.getElementById('filePages').value, 10);
-    if (!val || val < 1 || val > 100) {
-        window.location.href = `tg://resolve?domain=krs50&text=${encodeURIComponent('مرحباً ڪرار، أريد طباعة ملزمة أو ملف.')}`;
-        return;
-    }
-    const sheets = Math.ceil(val / 2);
-    const price = FILE_PRICES[val] || 0;
-
-    const message =
-`مرحباً ڪرار، أريد طباعة ملزمة / ملف
-
- بالتفاصيل التالية:
-━━━━━━━━━━━━━━━━━━
-📂 نوع الطباعة: ملزمة أو ملفات (وجه وظهر)
-
-📄 عدد الصفحات: ${val} صفحة
-
-📑 عدد الأوراق: ${sheets} ورقة
-
-💰 السعر الإجمالي: ««« ${price.toLocaleString('en-US')} د.ع »»»
-
-━━━━━━━━━━━━━━━━━━`;
-
-    window.location.href = `tg://resolve?domain=krs50&text=${encodeURIComponent(message)}`;
-}
-
-// =====================================================================
-// 7. قسم الصور
-// =====================================================================
-const PHOTO_CONFIGS = {
-    '1':  { cls: 'layout-full', cells: 1, unitPrice: 2000, dim: '21 × 29.7 سم',   label: 'صورة كاملة A4' },
-    '2h': { cls: 'layout-2h',   cells: 2, unitPrice: 1000, dim: '21 × 14.85 سم',  label: 'جزئين أفقي (21 × 14.85 سم)' },
-    '2v': { cls: 'layout-2v',   cells: 2, unitPrice: 1000, dim: '10.5 × 29.7 سم', label: 'جزئين عمودي (10.5 × 29.7 سم)' },
-    '3h': { cls: 'layout-3h',   cells: 3, unitPrice: 1500, dim: '21 × 9.9 سم',    label: '3 أجزاء أفقي (21 × 9.9 سم)' },
-    '3v': { cls: 'layout-3v',   cells: 3, unitPrice: 1500, dim: '7 × 29.7 سم',    label: '3 أجزاء عمودي (7 × 29.7 سم)' },
-    '4':  { cls: 'layout-4',    cells: 4, unitPrice: 2000, dim: '10.5 × 14.85 سم',label: '4 أجزاء (10.5 × 14.85 سم)' }
-};
-
-function selectQuality(btn) {
-    playClickSound();
-    document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    selectedQuality = btn.getAttribute('data-quality');
-    updatePhotoPreview();
-}
-
-function selectFrame(btn) {
-    playClickSound();
-    document.querySelectorAll('.frame-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    wantsFrame = btn.getAttribute('data-frame') === 'yes';
-
-    const sheetEl = document.getElementById('a4SheetPreview');
-    if (wantsFrame) {
-        sheetEl.classList.add('with-frame');
-    } else {
-        sheetEl.classList.remove('with-frame');
-    }
-    updatePhotoPreview();
-}
-
-function updatePhotoPreview() {
-    const splitType = document.getElementById('photoSplit').value;
-    const sheetEl = document.getElementById('a4SheetPreview');
-    const titleEl = document.getElementById('previewTitle');
-
-    const cfg = PHOTO_CONFIGS[splitType];
-    sheetEl.className = 'a4-sheet ' + cfg.cls + (wantsFrame ? ' with-frame' : '');
-    titleEl.textContent = 'معاينة: ' + cfg.label;
-
-    let html = '';
-    for (let i = 1; i <= cfg.cells; i++) {
-        html += `<div class="a4-cell">جزء ${i}<span>${cfg.dim}</span></div>`;
-    }
-    sheetEl.innerHTML = html;
-
-    const totalPrice = cfg.unitPrice + (wantsFrame ? 2000 : 0);
-
-    document.getElementById('photoResSplit').textContent = cfg.label;
-    document.getElementById('photoResQuality').textContent = selectedQuality;
-    document.getElementById('photoResFrame').textContent = wantsFrame
-        ? 'نعم (+2,000 د.ع مع زجاجة)'
-        : 'لا، بدون إطار';
-    document.getElementById('photoTotalPrice').textContent = totalPrice.toLocaleString('en-US') + ' د.ع';
-}
-
-function sendPhotoOrderToTelegram() {
-    playClickSound();
-    const splitType = document.getElementById('photoSplit').value;
-    const cfg = PHOTO_CONFIGS[splitType];
-    const totalPrice = cfg.unitPrice + (wantsFrame ? 2000 : 0);
-    const frameText = wantsFrame ? 'نعم، مع إطار وزجاجة' : 'لا، بدون إطار';
-
-    const message =
-`مرحباً ڪرار، أريد طباعة صورة
-
- بالتفاصيل التالية:
-━━━━━━━━━━━━━━━━━━
-📄 حجم الورق: A4 قياسي
-
-✂️ نظام التقسيم: ${cfg.label}
-
-✨ دقة الطباعة: ${selectedQuality}
-
-🖼️ طلب إطار مع زجاجة: ${frameText}
-
-💰 السعر الإجمالي: ««« ${totalPrice.toLocaleString('en-US')} د.ع »»»
-
-━━━━━━━━━━━━━━━━━━`;
-
-    window.location.href = `tg://resolve?domain=krs50&text=${encodeURIComponent(message)}`;
-}
-
-// =====================================================================
-// 8. تأثير الثلوج الخفيف المتناغم مع الثيم
-// =====================================================================
-(function initSnow() {
-    const canvas = document.getElementById('snow-canvas');
-    const ctx = canvas.getContext('2d');
-    let w = canvas.width = window.innerWidth;
-    let h = canvas.height = window.innerHeight;
-
-    window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-    });
-
-    const flakes = Array.from({ length: 35 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 2.2 + 0.8,
-        d: Math.random() * 0.6 + 0.3
-    }));
-
-    function draw() {
-        ctx.clearRect(0, 0, w, h);
-        const snowColor = getComputedStyle(document.body).getPropertyValue('--snow-color').trim() || 'rgba(253, 224, 71, 0.38)';
-        ctx.fillStyle = snowColor;
-        ctx.beginPath();
-        for (let f of flakes) {
-            ctx.moveTo(f.x, f.y);
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            f.y += f.d;
-            f.x += Math.sin(f.y * 0.015) * 0.3;
-            if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+        function getQovDuration() {
+            let total = 0;
+            for (const [, d] of QOV_MELODY) total += d * QOV_BEAT;
+            return total;
         }
-        ctx.fill();
-        requestAnimationFrame(draw);
-    }
-    draw();
-})();
-</script>
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playClickSound() {
+            try {
+                initAudioContext();
+                if (!audioCtx || audioCtx.state !== 'running') return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(260, audioCtx.currentTime + 0.045);
+
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.045);
+            } catch (e) {}
+        }
+
+        function scheduleQuietOnVenus(startTime) {
+            if (!audioCtx || !bgGainNode) return;
+
+            function playNote(freq, start, dur, type, vol) {
+                if (!freq) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+
+                gain.gain.setValueAtTime(0, start);
+                gain.gain.linearRampToValueAtTime(vol, start + 0.08);
+                gain.gain.exponentialRampToValueAtTime(vol * 0.6, start + dur * 0.4);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+                osc.connect(gain);
+                gain.connect(bgGainNode);
+                osc.start(start);
+                osc.stop(start + dur + 0.1);
+
+                activeOscillators.push(osc);
+                osc.onended = () => {
+                    const idx = activeOscillators.indexOf(osc);
+                    if (idx > -1) activeOscillators.splice(idx, 1);
+                };
+            }
+
+            function playLayer(layer, type, vol) {
+                let t = startTime;
+                for (const [n, d] of layer) {
+                    const dur = d * QOV_BEAT;
+                    if (n !== 'REST') playNote(QOV_NOTES[n], t, dur * 0.95, type, vol);
+                    t += dur;
+                }
+            }
+
+            playLayer(QOV_MELODY, 'sine', 0.16);
+            playLayer(QOV_BASS, 'triangle', 0.09);
+
+            let t = startTime;
+            for (const ch of QOV_CHORDS) {
+                const [n1, n2, n3, d] = ch;
+                const dur = d * QOV_BEAT;
+                playNote(QOV_NOTES[n1], t, dur * 0.95, 'triangle', 0.045);
+                playNote(QOV_NOTES[n2], t + 0.02, dur * 0.95, 'triangle', 0.045);
+                playNote(QOV_NOTES[n3], t + 0.04, dur * 0.95, 'triangle', 0.045);
+                t += dur;
+            }
+        }
+
+        function clearScheduledAudio() {
+            if (loopTimer) {
+                clearTimeout(loopTimer);
+                loopTimer = null;
+            }
+            for (const osc of activeOscillators) {
+                try { osc.stop(); osc.disconnect(); } catch (e) {}
+            }
+            activeOscillators = [];
+        }
+
+        function startBackgroundMusic() {
+            if (document.hidden || userPausedManually) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => {
+                        if (!isMusicPlaying && !userPausedManually && !document.hidden) {
+                            launchMusicEngine();
+                        }
+                    }).catch(() => {});
+                    return;
+                }
+
+                if (!isMusicPlaying) {
+                    launchMusicEngine();
+                }
+            } catch (e) {}
+        }
+
+        function launchMusicEngine() {
+            if (isMusicPlaying || document.hidden || userPausedManually) return;
+            clearScheduledAudio();
+
+            bgGainNode = audioCtx.createGain();
+            bgGainNode.gain.setValueAtTime(currentVolume * 0.625, audioCtx.currentTime);
+            bgGainNode.connect(audioCtx.destination);
+
+            isMusicPlaying = true;
+            updateMusicUI();
+
+            const loopDuration = getQovDuration();
+            const runLoop = () => {
+                if (!isMusicPlaying || document.hidden) return;
+                scheduleQuietOnVenus(audioCtx.currentTime + 0.05);
+                loopTimer = setTimeout(runLoop, loopDuration * 1000);
+            };
+            runLoop();
+        }
+
+        function stopBackgroundMusic() {
+            isMusicPlaying = false;
+            clearScheduledAudio();
+            if (audioCtx && audioCtx.state === 'running') {
+                audioCtx.suspend().catch(() => {});
+            }
+            updateMusicUI();
+        }
+
+        function toggleMusicPlayPause() {
+            if (isMusicPlaying) {
+                userPausedManually = true;
+                stopBackgroundMusic();
+            } else {
+                userPausedManually = false;
+                startBackgroundMusic();
+            }
+        }
+
+        function handleVolumeSlide(val) {
+            currentVolume = Math.max(0, Math.min(1, parseInt(val, 10) / 100));
+            document.getElementById('volumeLabel').textContent = Math.round(currentVolume * 100) + '%';
+            if (bgGainNode && audioCtx) {
+                bgGainNode.gain.setValueAtTime(currentVolume * 0.625, audioCtx.currentTime);
+            }
+            if (currentVolume > 0 && !isMusicPlaying && !userPausedManually) {
+                startBackgroundMusic();
+            }
+        }
+
+        function changeVolume(delta) {
+            const newVol = Math.max(0, Math.min(1, Math.round((currentVolume + delta) * 10) / 10));
+            const pct = Math.round(newVol * 100);
+            document.getElementById('volumeSlider').value = pct;
+            handleVolumeSlide(pct);
+        }
+
+        function updateMusicUI() {
+            const label = document.getElementById('musicBtnLabel');
+            if (label) {
+                label.textContent = isMusicPlaying ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى';
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopBackgroundMusic();
+            } else if (!userPausedManually) {
+                startBackgroundMusic();
+            }
+        });
+
+        window.addEventListener('pagehide', stopBackgroundMusic);
+        window.addEventListener('blur', () => {
+            if (document.hidden) stopBackgroundMusic();
+        });
+
+        // محاولة التشغيل المباشر فور تحميل الصفحة وعند أول لمسة أو تفاعل
+        startBackgroundMusic();
+
+        ['pointerdown', 'touchstart', 'mousedown', 'click', 'scroll', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, function unlockAudio() {
+                if (!userPausedManually && (!isMusicPlaying || (audioCtx && audioCtx.state !== 'running'))) {
+                    startBackgroundMusic();
+                }
+                if (isMusicPlaying && audioCtx && audioCtx.state === 'running') {
+                    window.removeEventListener(evt, unlockAudio, true);
+                }
+            }, { capture: true, passive: true });
+        });
+
+        // =====================================================================
+        // 4. محرك تساقط الثلوج الطبيعي
+        // =====================================================================
+        function startNaturalSnowfall() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: true });
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+
+            function spawnFlakeFromTop(staggerOffset = 0) {
+                const depth = Math.random();
+                return {
+                    x: Math.random() * width,
+                    y: -10 - Math.random() * 50 - staggerOffset,
+                    r: 1.1 + depth * 2.3,
+                    vy: 26 + depth * 54,
+                    vx: (Math.random() - 0.5) * 14,
+                    swayAmp: 8 + depth * 16,
+                    swayFreq: 0.45 + Math.random() * 0.55,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.34 + depth * 0.56,
+                    hasGlow: depth > 0.72
+                };
+            }
+
+            const INITIAL_COUNT = 28;
+            const MAX_COUNT = 150;
+            const flakes = [];
+
+            for (let i = 0; i < INITIAL_COUNT; i++) {
+                flakes.push(spawnFlakeFromTop(i * 14));
+            }
+
+            let growthTimer = 0;
+            let lastTime = performance.now();
+
+            function renderLoop(now) {
+                const dt = Math.min((now - lastTime) * 0.001, 0.05);
+                lastTime = now;
+
+                if (!document.hidden && flakes.length < MAX_COUNT) {
+                    growthTimer += dt;
+                    if (growthTimer >= 2.2) {
+                        growthTimer = 0;
+                        const batch = Math.min(7, MAX_COUNT - flakes.length);
+                        for (let j = 0; j < batch; j++) {
+                            flakes.push(spawnFlakeFromTop(j * 10));
+                        }
+                    }
+                }
+
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    f.phase += f.swayFreq * dt;
+                    f.y += f.vy * dt;
+                    f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
+
+                    if (f.y > height + 10) {
+                        f.y = -10 - Math.random() * 50;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 10) f.x = -10;
+                    if (f.x < -10) f.x = width + 10;
+
+                    if (f.hasGlow) {
+                        ctx.globalAlpha = f.alpha * 0.26;
+                        ctx.fillStyle = activeSnowGlow;
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    ctx.globalAlpha = f.alpha;
+                    ctx.fillStyle = activeSnowColor;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(renderLoop);
+            }
+
+            requestAnimationFrame(renderLoop);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyTheme('gold');
+            startNaturalSnowfall();
+            startBackgroundMusic();
+        });
+
+        window.addEventListener('load', () => {
+            startBackgroundMusic();
+        });
+    </script>
 </body>
 </html>
