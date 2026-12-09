@@ -504,7 +504,6 @@ body {
     }
 }
 
-/* شاشات التلفزيون والشاشات الكبيرة جداً */
 @media (min-width: 1400px) {
     html {
         font-size: 18px;
@@ -1175,7 +1174,7 @@ select:focus, input:focus { border-color: var(--accent-primary); }
                 <path d="M5 12h14M13 5l7 7-7 7"/>
             </svg>
         </span>
-        <span id="backBtnText">رجوع</span>
+        <span id="backBtnText">رجوع للقائمة الرئيسية</span>
     </button>
 </nav>
 
@@ -1495,7 +1494,7 @@ let isMusicPlaying = false;
 let userPausedManually = false;
 let loopTimer = null;
 let activeOscillators = [];
-let currentVolume = 0.4; // 40%
+let currentVolume = 0.4;
 
 const QOV_BPM = 60;
 const QOV_BEAT = 60 / QOV_BPM;
@@ -1639,7 +1638,6 @@ function startBackgroundMusic() {
         clearScheduledAudio();
 
         bgGainNode = audioCtx.createGain();
-        // ضبط مستوى الصوت ليكون 40% متوازن مع مستوى الأغنية الأصلية
         bgGainNode.gain.setValueAtTime(currentVolume * 0.625, audioCtx.currentTime);
         bgGainNode.connect(audioCtx.destination);
 
@@ -1697,7 +1695,6 @@ function updateMusicUI() {
     }
 }
 
-// إيقاف الموسيقى فوراً عند الخروج من المتصفح أو تبديل التطبيق، واستئنافها عند العودة
 document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
         stopBackgroundMusic();
@@ -1763,7 +1760,7 @@ const FILE_PRICES = {
 };
 
 // =====================================================================
-// 3. التنقل بين الشاشات
+// 3. التنقل بين الشاشات وربط زر الرجوع بـ index.html
 // =====================================================================
 let currentScreen = 'trigger';
 let selectedQuality = 'عالية';
@@ -1785,7 +1782,7 @@ function openSection(section) {
     document.getElementById('optionsMenu').classList.remove('show');
     document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
     document.getElementById('view-' + section).classList.add('active');
-    document.getElementById('backBtnText').textContent = 'رجوع للقائمة';
+    document.getElementById('backBtnText').textContent = 'رجوع للأقسام';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1796,7 +1793,10 @@ function handleBackNavigation() {
         currentScreen = 'trigger';
         document.getElementById('optionsMenu').classList.remove('show');
         document.getElementById('mainTriggerBtn').style.display = 'flex';
-        document.getElementById('backBtnText').textContent = 'رجوع';
+        document.getElementById('backBtnText').textContent = 'رجوع للقائمة الرئيسية';
+    } else if (currentScreen === 'trigger') {
+        stopBackgroundMusic();
+        window.location.href = 'index.html';
     }
 }
 
