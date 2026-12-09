@@ -194,7 +194,7 @@
         }
 
         /* =====================================================================
-           4. الشريط العلوي (متناغم مع شريط print.html + زر القائمة المتحرك)
+           4. الشريط العلوي
            ===================================================================== */
         .top-header {
             position: sticky;
@@ -291,7 +291,7 @@
         }
 
         /* =====================================================================
-           5. القائمة الجانبية العريضة (مشابهة لـ print.html + زر الثيمات نفسه)
+           5. القائمة الجانبية العريضة + زر الثيمات القابل للطي
            ===================================================================== */
         .drawer-backdrop {
             position: fixed;
@@ -384,7 +384,7 @@
             gap: 8px;
         }
 
-        /* مشغل الموسيقى داخل القائمة الجانبية (مطابق لـ print.html) */
+        /* مشغل الموسيقى داخل القائمة الجانبية */
         .music-controls {
             display: flex;
             align-items: center;
@@ -513,9 +513,7 @@
             transform: translateX(-3px);
         }
 
-        /* =====================================================================
-           صندوق الثيمات المنبثق / القابل للطي (Accordion) - محفوظ كما هو تماماً
-           ===================================================================== */
+        /* صندوق الثيمات المنبثق / القابل للطي (Accordion) */
         .theme-accordion-box {
             border-radius: 20px;
             background: rgba(255, 255, 255, 0.045);
@@ -909,7 +907,7 @@
         <span class="brand-pill">KRAR</span>
     </header>
 
-    <!-- 4. خلفية القائمة الجانبية والقائمة الجانبية (مشابهة لـ print.html + زر الثيمات نفسه) -->
+    <!-- 4. خلفية القائمة الجانبية والقائمة الجانبية -->
     <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeSidebar()" aria-hidden="true"></div>
 
     <aside id="slideSidebar" class="side-drawer" aria-label="القائمة الجانبية">
@@ -923,7 +921,7 @@
             </button>
         </div>
 
-        <!-- 1. قسم الموسيقى والصوت (Quiet on Venus - يبدأ مباشرة عند الدخول) -->
+        <!-- 1. قسم الموسيقى والصوت -->
         <div class="drawer-section">
             <div class="drawer-sec-title">
                 <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -932,7 +930,7 @@
             <div class="music-controls">
                 <button type="button" id="musicToggleBtn" class="music-btn" onclick="playClickSound(); toggleMusicPlayPause()">
                     <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <span id="musicBtnLabel">إيقاف الموسيقى</span>
+                    <span id="musicBtnLabel">تشغيل الموسيقى</span>
                 </button>
                 <button type="button" class="vol-step-btn" title="تخفيض الصوت" onclick="playClickSound(); changeVolume(-0.1)">−</button>
                 <button type="button" class="vol-step-btn" title="تعلية الصوت" onclick="playClickSound(); changeVolume(0.1)">+</button>
@@ -954,7 +952,7 @@
             <div id="searchResultsBox" class="search-results-box"></div>
         </div>
 
-        <!-- 3. زر تغيير الثيم المنبثق / القابل للطي (Accordion) - محفوظ بنفس شكله الجميل -->
+        <!-- 3. زر تغيير الثيم المنبثق / القابل للطي (Accordion) -->
         <div class="theme-accordion-box" id="themeAccordionBox">
             <button type="button" class="theme-accordion-trigger" onclick="playClickSound(); toggleThemeAccordion()" aria-expanded="false" id="themeAccordionTrigger">
                 <div style="display:flex; align-items:center; gap:11px;">
@@ -969,7 +967,6 @@
                 <svg class="theme-chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </button>
 
-            <!-- القائمة المنبثقة بالثيمات الخمسة -->
             <div class="theme-accordion-panel">
                 <div class="theme-accordion-inner">
                     <div class="theme-options-list">
@@ -1017,7 +1014,7 @@
             </div>
         </div>
 
-        <!-- 4. قسم التواصل المباشر (مطابق لـ print.html) -->
+        <!-- 4. قسم التواصل المباشر -->
         <div class="drawer-section">
             <div class="drawer-sec-title">
                 <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -1122,11 +1119,11 @@
     <footer class="footer-brand">KRAR PRINTING © 2026</footer>
 
     <!-- =====================================================================
-         المنطق البرمجي فائق السلاسة (الثلوج + التشغيل الفوري للموسيقى + الثيمات)
+         المنطق البرمجي (الثلوج + التشغيل المضمون للموسيقى + الثيمات)
          ===================================================================== -->
     <script>
         // =====================================================================
-        // 1. إدارة الثيمات الليلية الخمسة (الذهب الأسود هو الافتراضي دائماً)
+        // 1. إدارة الثيمات الليلية الخمسة
         // =====================================================================
         const THEMES = {
             gold:    { name: 'الذهب الأسود',  snow: 'rgba(254, 245, 212, 0.88)', glow: 'rgba(253, 224, 71, 0.35)', meta: '#090806' },
@@ -1238,7 +1235,7 @@
         }
 
         // =====================================================================
-        // 3. محرك الصوت: Quiet on Venus (يشتغل مباشرة عند الدخول + صوت نقرة)
+        // 3. محرك الصوت المضمون: Quiet on Venus + صوت النقرة
         // =====================================================================
         let audioCtx = null;
         let bgGainNode = null;
@@ -1299,15 +1296,17 @@
                 const AC = window.AudioContext || window.webkitAudioContext;
                 if (AC) audioCtx = new AC();
             }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
-            }
         }
 
         function playClickSound() {
             try {
                 initAudioContext();
-                if (!audioCtx || audioCtx.state !== 'running') return;
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                if (audioCtx.state !== 'running') return;
+
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
@@ -1385,27 +1384,6 @@
             activeOscillators = [];
         }
 
-        function startBackgroundMusic() {
-            if (document.hidden || userPausedManually) return;
-            try {
-                initAudioContext();
-                if (!audioCtx) return;
-
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume().then(() => {
-                        if (!isMusicPlaying && !userPausedManually && !document.hidden) {
-                            launchMusicEngine();
-                        }
-                    }).catch(() => {});
-                    return;
-                }
-
-                if (!isMusicPlaying) {
-                    launchMusicEngine();
-                }
-            } catch (e) {}
-        }
-
         function launchMusicEngine() {
             if (isMusicPlaying || document.hidden || userPausedManually) return;
             clearScheduledAudio();
@@ -1424,6 +1402,22 @@
                 loopTimer = setTimeout(runLoop, loopDuration * 1000);
             };
             runLoop();
+        }
+
+        function startBackgroundMusic() {
+            if (document.hidden || userPausedManually) return;
+            initAudioContext();
+            if (!audioCtx) return;
+
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().then(() => {
+                    if (!isMusicPlaying && !userPausedManually && !document.hidden) {
+                        launchMusicEngine();
+                    }
+                }).catch(() => {});
+            } else if (!isMusicPlaying) {
+                launchMusicEngine();
+            }
         }
 
         function stopBackgroundMusic() {
@@ -1470,6 +1464,22 @@
             }
         }
 
+        // تفعيل الصوت إجبارياً عند أول لمسة أو نقرة في أي مكان بالصفحة
+        function enableAudioOnGesture() {
+            if (!userPausedManually) {
+                startBackgroundMusic();
+            }
+            if (audioCtx && audioCtx.state === 'running' && isMusicPlaying) {
+                ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+                    window.removeEventListener(evt, enableAudioOnGesture, true);
+                });
+            }
+        }
+
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, enableAudioOnGesture, { capture: true, passive: true });
+        });
+
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) {
                 stopBackgroundMusic();
@@ -1481,20 +1491,6 @@
         window.addEventListener('pagehide', stopBackgroundMusic);
         window.addEventListener('blur', () => {
             if (document.hidden) stopBackgroundMusic();
-        });
-
-        // محاولة التشغيل المباشر فور تحميل الصفحة وعند أول لمسة أو تفاعل
-        startBackgroundMusic();
-
-        ['pointerdown', 'touchstart', 'mousedown', 'click', 'scroll', 'keydown'].forEach(evt => {
-            window.addEventListener(evt, function unlockAudio() {
-                if (!userPausedManually && (!isMusicPlaying || (audioCtx && audioCtx.state !== 'running'))) {
-                    startBackgroundMusic();
-                }
-                if (isMusicPlaying && audioCtx && audioCtx.state === 'running') {
-                    window.removeEventListener(evt, unlockAudio, true);
-                }
-            }, { capture: true, passive: true });
         });
 
         // =====================================================================
