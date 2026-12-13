@@ -13,26 +13,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
+    <!-- مكتبة PDF.js لقراءة عدد صفحات ملفات PDF داخل المتصفح -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
     <style>
         /* =====================================================================
-           1. متغيرات الثيمات الليلية الخمسة (الذهب الأسود هو الافتراضي دائماً)
+           1. متغيرات الثيمات الليلية الخمسة (الذهب الأسود هو الافتراضي)
            ===================================================================== */
         :root, [data-theme="gold"] {
             --bg-base: #090806;
             --bg-gradient: radial-gradient(circle at 20% 12%, #2b200c 0%, #090806 55%, #161108 100%);
-            --edge-glow: inset 0 0 65px rgba(245, 158, 11, 0.22), inset 0 0 24px rgba(253, 224, 71, 0.15);
-            --card-bg: rgba(24, 19, 11, 0.92);
-            --card-hover: rgba(36, 28, 16, 0.96);
+            --edge-glow: inset 0 0 55px rgba(245, 158, 11, 0.2), inset 0 0 20px rgba(253, 224, 71, 0.14);
+            --card-bg: #18130b;
+            --card-hover: #241c10;
             --sub-bg: rgba(255, 255, 255, 0.045);
-            --input-bg: rgba(15, 12, 7, 0.92);
-            --sidebar-bg: rgba(22, 17, 10, 0.97);
-            --border-color: rgba(251, 191, 36, 0.28);
+            --input-bg: #0f0c07;
+            --sidebar-bg: #16110a;
+            --border-color: rgba(251, 191, 36, 0.3);
             --border-hover: rgba(253, 224, 71, 0.65);
             --accent-primary: #fbbf24;
             --accent-secondary: #fde047;
             --accent-grad: linear-gradient(135deg, #d97706, #b45309, #eab308);
-            --ai-grad: linear-gradient(135deg, #b45309, #d97706, #0284c7);
-            --accent-glow: rgba(245, 158, 11, 0.38);
+            --accent-glow: rgba(245, 158, 11, 0.34);
             --text-main: #fefce8;
             --text-muted: #d6d3d1;
             --focus-ring: #fde047;
@@ -41,19 +43,18 @@
         [data-theme="aurora"] {
             --bg-base: #060a14;
             --bg-gradient: radial-gradient(circle at 20% 12%, #19224a 0%, #060a14 55%, #0c1026 100%);
-            --edge-glow: inset 0 0 65px rgba(99, 102, 241, 0.24), inset 0 0 24px rgba(56, 189, 248, 0.16);
-            --card-bg: rgba(14, 20, 40, 0.92);
-            --card-hover: rgba(22, 31, 60, 0.96);
+            --edge-glow: inset 0 0 55px rgba(99, 102, 241, 0.22), inset 0 0 20px rgba(56, 189, 248, 0.15);
+            --card-bg: #0e1428;
+            --card-hover: #161f3c;
             --sub-bg: rgba(255, 255, 255, 0.045);
-            --input-bg: rgba(8, 12, 26, 0.92);
-            --sidebar-bg: rgba(12, 17, 36, 0.97);
-            --border-color: rgba(129, 140, 248, 0.28);
+            --input-bg: #080c1a;
+            --sidebar-bg: #0c1124;
+            --border-color: rgba(129, 140, 248, 0.3);
             --border-hover: rgba(165, 180, 252, 0.65);
             --accent-primary: #818cf8;
             --accent-secondary: #38bdf8;
             --accent-grad: linear-gradient(135deg, #4f46e5, #6366f1, #0284c7);
-            --ai-grad: linear-gradient(135deg, #0ea5e9, #6366f1, #8b5cf6);
-            --accent-glow: rgba(99, 102, 241, 0.38);
+            --accent-glow: rgba(99, 102, 241, 0.34);
             --text-main: #f8fafc;
             --text-muted: #cbd5e1;
             --focus-ring: #818cf8;
@@ -62,19 +63,18 @@
         [data-theme="emerald"] {
             --bg-base: #040d0a;
             --bg-gradient: radial-gradient(circle at 20% 12%, #0b3326 0%, #040d0a 55%, #071c15 100%);
-            --edge-glow: inset 0 0 65px rgba(16, 185, 129, 0.22), inset 0 0 24px rgba(45, 212, 191, 0.16);
-            --card-bg: rgba(8, 28, 21, 0.92);
-            --card-hover: rgba(13, 42, 32, 0.96);
+            --edge-glow: inset 0 0 55px rgba(16, 185, 129, 0.2), inset 0 0 20px rgba(45, 212, 191, 0.15);
+            --card-bg: #081c15;
+            --card-hover: #0d2a20;
             --sub-bg: rgba(255, 255, 255, 0.045);
-            --input-bg: rgba(5, 18, 13, 0.92);
-            --sidebar-bg: rgba(7, 24, 18, 0.97);
-            --border-color: rgba(52, 211, 153, 0.28);
+            --input-bg: #05120d;
+            --sidebar-bg: #071812;
+            --border-color: rgba(52, 211, 153, 0.3);
             --border-hover: rgba(45, 212, 191, 0.65);
             --accent-primary: #34d399;
             --accent-secondary: #2dd4bf;
             --accent-grad: linear-gradient(135deg, #059669, #0d9488, #10b981);
-            --ai-grad: linear-gradient(135deg, #0d9488, #0284c7, #10b981);
-            --accent-glow: rgba(16, 185, 129, 0.38);
+            --accent-glow: rgba(16, 185, 129, 0.34);
             --text-main: #ecfdf5;
             --text-muted: #a7f3d0;
             --focus-ring: #34d399;
@@ -83,19 +83,18 @@
         [data-theme="ruby"] {
             --bg-base: #0d0507;
             --bg-gradient: radial-gradient(circle at 20% 12%, #38121b 0%, #0d0507 55%, #1f0a0f 100%);
-            --edge-glow: inset 0 0 65px rgba(244, 63, 94, 0.24), inset 0 0 24px rgba(251, 113, 133, 0.16);
-            --card-bg: rgba(30, 11, 16, 0.92);
-            --card-hover: rgba(44, 16, 24, 0.96);
+            --edge-glow: inset 0 0 55px rgba(244, 63, 94, 0.22), inset 0 0 20px rgba(251, 113, 133, 0.15);
+            --card-bg: #1e0b10;
+            --card-hover: #2c1018;
             --sub-bg: rgba(255, 255, 255, 0.045);
-            --input-bg: rgba(18, 6, 10, 0.92);
-            --sidebar-bg: rgba(24, 9, 13, 0.97);
-            --border-color: rgba(251, 113, 133, 0.28);
+            --input-bg: #12060a;
+            --sidebar-bg: #18090d;
+            --border-color: rgba(251, 113, 133, 0.3);
             --border-hover: rgba(253, 164, 175, 0.65);
             --accent-primary: #fb7185;
             --accent-secondary: #f97316;
             --accent-grad: linear-gradient(135deg, #e11d48, #ea580c, #f43f5e);
-            --ai-grad: linear-gradient(135deg, #e11d48, #db2777, #7c3aed);
-            --accent-glow: rgba(244, 63, 94, 0.38);
+            --accent-glow: rgba(244, 63, 94, 0.34);
             --text-main: #fff1f2;
             --text-muted: #fecdd3;
             --focus-ring: #fb7185;
@@ -104,36 +103,48 @@
         [data-theme="ocean"] {
             --bg-base: #040b14;
             --bg-gradient: radial-gradient(circle at 20% 12%, #0b2d4a 0%, #040b14 55%, #071d2e 100%);
-            --edge-glow: inset 0 0 65px rgba(6, 182, 212, 0.24), inset 0 0 24px rgba(56, 189, 248, 0.16);
-            --card-bg: rgba(9, 26, 42, 0.92);
-            --card-hover: rgba(14, 38, 60, 0.96);
+            --edge-glow: inset 0 0 55px rgba(6, 182, 212, 0.22), inset 0 0 20px rgba(56, 189, 248, 0.15);
+            --card-bg: #091a2a;
+            --card-hover: #0e263c;
             --sub-bg: rgba(255, 255, 255, 0.045);
-            --input-bg: rgba(5, 16, 28, 0.92);
-            --sidebar-bg: rgba(7, 21, 35, 0.97);
-            --border-color: rgba(34, 211, 238, 0.28);
+            --input-bg: #05101c;
+            --sidebar-bg: #071523;
+            --border-color: rgba(34, 211, 238, 0.3);
             --border-hover: rgba(103, 232, 249, 0.65);
             --accent-primary: #22d3ee;
             --accent-secondary: #38bdf8;
             --accent-grad: linear-gradient(135deg, #0891b2, #0284c7, #06b6d4);
-            --ai-grad: linear-gradient(135deg, #0284c7, #2563eb, #06b6d4);
-            --accent-glow: rgba(6, 182, 212, 0.38);
+            --accent-glow: rgba(6, 182, 212, 0.34);
             --text-main: #ecfeff;
             --text-muted: #bae6fd;
             --focus-ring: #22d3ee;
         }
 
         /* =====================================================================
-           2. التهيئة العامة والتوافق مع جميع الشاشات
+           2. التهيئة العامة عالية الأداء (120fps) ومنع النسخ والتحديد
            ===================================================================== */
         *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
             font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        input, textarea {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
         }
 
         html {
             -webkit-text-size-adjust: 100%;
             height: 100%;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -143,7 +154,6 @@
             width: 100%;
             background-color: var(--bg-base);
             background-image: var(--bg-gradient);
-            background-attachment: fixed;
             color: var(--text-main);
             overflow-x: hidden;
             display: flex;
@@ -152,12 +162,11 @@
             padding-bottom: env(safe-area-inset-bottom);
             padding-left: env(safe-area-inset-left);
             padding-right: env(safe-area-inset-right);
-            transition: background-color 0.35s ease, color 0.3s ease;
         }
 
         :focus-visible {
-            outline: 3px solid var(--focus-ring) !important;
-            outline-offset: 3px !important;
+            outline: 2px solid var(--focus-ring) !important;
+            outline-offset: 2px !important;
         }
 
         .svg-icon {
@@ -173,7 +182,7 @@
         }
 
         /* =====================================================================
-           3. طبقات العرض: الثلوج (z-1)، هالة الحواف (z-2)، المحتوى (z-10)
+           3. طبقات العرض الخفيفة على GPU
            ===================================================================== */
         #snowCanvas {
             position: fixed;
@@ -182,6 +191,8 @@
             height: 100%;
             pointer-events: none;
             z-index: 1;
+            transform: translateZ(0);
+            will-change: transform;
         }
 
         .edge-aurora-frame {
@@ -190,52 +201,46 @@
             pointer-events: none;
             z-index: 2;
             box-shadow: var(--edge-glow);
-            transition: box-shadow 0.35s ease;
         }
 
         /* =====================================================================
-           4. الشريط العلوي
+           4. الشريط العلوي الثابت + زر تبديل الثيم السريع في الأعلى
            ===================================================================== */
         .top-header {
             position: sticky;
             top: 0;
             z-index: 20;
             width: 100%;
-            height: clamp(62px, 8vh, 72px);
+            height: clamp(60px, 7.5vh, 68px);
             padding-inline: clamp(14px, 3vw, 28px);
-            background: rgba(12, 10, 8, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(12, 10, 8, 0.94);
             border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.48);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            direction: rtl;
         }
 
         .menu-toggle-btn {
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            padding: 9px 15px;
-            border-radius: 15px;
+            padding: 8px 15px;
+            border-radius: 14px;
             background: var(--accent-grad);
             border: 1px solid rgba(255, 255, 255, 0.25);
             color: #ffffff;
             font-size: 14px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 4px 16px var(--accent-glow);
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
-        }
-
-        .menu-toggle-btn:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 8px 22px var(--accent-glow);
+            box-shadow: 0 4px 14px var(--accent-glow);
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateZ(0);
         }
 
         .menu-toggle-btn:active {
-            transform: scale(0.94);
+            transform: scale(0.95);
         }
 
         .dots-cluster {
@@ -249,60 +254,77 @@
             height: 5px;
             border-radius: 50%;
             background: #ffffff;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.18s ease;
         }
 
-        .anim-dot.d1 { animation: dotWave 2s ease-in-out infinite 0s; }
-        .anim-dot.d2 { animation: dotWave 2s ease-in-out infinite 0.2s; }
-        .anim-dot.d3 { animation: dotWave 2s ease-in-out infinite 0.4s; }
-
-        @keyframes dotWave {
-            0%, 100% { transform: translateY(0) scale(1); }
-            45% { transform: translateY(-3px) scale(1.25); }
-        }
-
-        .menu-toggle-btn.is-open .anim-dot.d1 { animation: none; transform: translateY(-2px) scaleX(2.1); }
-        .menu-toggle-btn.is-open .anim-dot.d2 { animation: none; transform: scaleX(1.5); }
-        .menu-toggle-btn.is-open .anim-dot.d3 { animation: none; transform: translateY(2px) scaleX(2.1); }
+        .menu-toggle-btn.is-open .anim-dot.d1 { transform: translateY(-2px) scaleX(2); }
+        .menu-toggle-btn.is-open .anim-dot.d2 { transform: scaleX(1.5); }
+        .menu-toggle-btn.is-open .anim-dot.d3 { transform: translateY(2px) scaleX(2); }
 
         .header-center-title {
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            font-size: clamp(16px, 2.4vw, 21px);
+            font-size: clamp(15px, 2.3vw, 20px);
             font-weight: 900;
             color: var(--text-main);
-            letter-spacing: 0.3px;
             margin: 0;
             white-space: nowrap;
             pointer-events: none;
         }
 
+        .header-left-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-theme-cycle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .quick-theme-cycle-btn:hover {
+            border-color: var(--accent-primary);
+        }
+        .quick-theme-cycle-btn:active {
+            transform: scale(0.93);
+        }
+
         .brand-pill {
-            padding: 6px 13px;
+            padding: 6px 11px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--border-color);
             font-size: clamp(11px, 1.5vw, 13px);
             font-weight: 900;
             color: var(--accent-primary);
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             white-space: nowrap;
         }
 
         /* =====================================================================
-           5. القائمة الجانبية العريضة + زر الثيمات القابل للطي
+           5. القائمة الجانبية (تبقى ثابتة في اليمين دائماً حتى عند تغيير اللغة)
            ===================================================================== */
         .drawer-backdrop {
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.72);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
             z-index: 40;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.22s ease;
+            will-change: opacity;
         }
         .drawer-backdrop.open {
             opacity: 1;
@@ -312,23 +334,26 @@
         .side-drawer {
             position: fixed;
             top: 0;
-            right: 0;
+            right: 0 !important;
+            left: auto !important;
             bottom: 0;
             width: 350px;
-            max-width: 88vw;
+            max-width: 89vw;
             background: var(--sidebar-bg);
             border-left: 1.5px solid var(--border-color);
-            border-radius: 26px 0 0 26px;
+            border-radius: 24px 0 0 24px;
             z-index: 50;
-            padding: calc(18px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) 16px;
+            padding: calc(16px + env(safe-area-inset-top)) max(15px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) 15px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 11px;
             overflow-y: auto;
+            overscroll-behavior: contain;
             transform: translate3d(105%, 0, 0);
-            transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: -14px 0 42px rgba(0, 0, 0, 0.78);
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -12px 0 36px rgba(0, 0, 0, 0.78);
             will-change: transform;
+            contain: content;
         }
         .side-drawer.open {
             transform: translate3d(0, 0, 0);
@@ -338,23 +363,23 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 13px;
+            padding-bottom: 11px;
             border-bottom: 1px solid var(--border-color);
         }
 
         .drawer-title {
-            font-size: 17px;
+            font-size: 16.5px;
             font-weight: 900;
             color: var(--accent-primary);
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
         }
 
         .drawer-close {
-            width: 36px;
-            height: 36px;
-            border-radius: 12px;
+            width: 35px;
+            height: 35px;
+            border-radius: 11px;
             background: var(--sub-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
@@ -362,78 +387,264 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.15s ease, border-color 0.15s ease;
         }
-        .drawer-close:hover { border-color: var(--accent-primary); transform: rotate(90deg); }
-        .drawer-close:active { transform: scale(0.9); }
+        .drawer-close:active { transform: scale(0.92); }
 
         .drawer-section {
             background: var(--sub-bg);
             border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 14px;
+            border-radius: 16px;
+            padding: 12px;
         }
 
         .drawer-sec-title {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 800;
             color: var(--accent-secondary);
-            margin-bottom: 11px;
+            margin-bottom: 9px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
-        /* مشغل الموسيقى داخل القائمة الجانبية */
-        .music-controls {
+        /* صندوق الثيمات البارز في أعلى القائمة الجانبية */
+        .theme-accordion-box {
+            border-radius: 18px;
+            background: var(--sub-bg);
+            border: 1.5px solid var(--accent-primary);
+            overflow: hidden;
+        }
+
+        .theme-accordion-trigger {
+            width: 100%;
+            padding: 11px 13px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 11px;
+            cursor: pointer;
+            text-align: inherit;
         }
 
-        .music-btn {
-            flex: 1;
-            padding: 10px 12px;
+        .theme-palette-badge {
+            width: 36px;
+            height: 36px;
             border-radius: 12px;
             background: var(--accent-grad);
-            border: none;
-            color: #fff;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .theme-chevron-icon {
+            color: var(--accent-primary);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-accordion-box.expanded .theme-chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        .theme-accordion-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.2s ease;
+        }
+
+        .theme-accordion-box.expanded .theme-accordion-panel {
+            grid-template-rows: 1fr;
+        }
+
+        .theme-accordion-inner {
+            overflow: hidden;
+        }
+
+        .theme-options-list {
+            padding: 6px 9px 9px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .theme-popup-item {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 11px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .theme-popup-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .theme-popup-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-color);
+        }
+
+        .theme-dot-circle {
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            flex-shrink: 0;
+        }
+
+        .theme-active-check {
+            color: var(--accent-primary);
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-popup-item.active .theme-active-check {
+            opacity: 1;
+        }
+
+        /* أزرار اللغة والتأثيرات */
+        .lang-switch-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .lang-pill-btn {
+            padding: 8px 10px;
+            border-radius: 11px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
             font-size: 13px;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            box-shadow: 0 4px 14px var(--accent-glow);
-            transition: transform 0.2s ease;
         }
-        .music-btn:active { transform: scale(0.95); }
 
-        .vol-step-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 11px;
+        .lang-pill-btn.active {
+            background: var(--accent-grad);
+            border-color: rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+        }
+
+        .setting-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 11px;
+            border-radius: 12px;
             background: var(--input-bg);
             border: 1px solid var(--border-color);
-            color: var(--accent-primary);
-            font-weight: 900;
-            font-size: 17px;
+            margin-bottom: 7px;
+        }
+        .setting-toggle-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .toggle-status-btn {
+            padding: 5px 12px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: var(--accent-grad);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            min-width: 68px;
+            text-align: center;
+        }
+        .toggle-status-btn.off {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .snow-color-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .snow-swatch-btn {
+            flex: 1;
+            height: 30px;
+            border-radius: 9px;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.15s ease, border-color 0.2s ease;
         }
-        .vol-step-btn:hover { border-color: var(--accent-primary); }
-        .vol-step-btn:active { transform: scale(0.9); }
+        .snow-swatch-btn.active {
+            border: 2px solid #ffffff;
+            transform: scale(1.05);
+        }
+
+        /* مشغل الموسيقى */
+        .music-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 7px;
+            margin-bottom: 9px;
+        }
+
+        .music-btn {
+            flex: 1;
+            padding: 9px 11px;
+            border-radius: 11px;
+            background: var(--accent-grad);
+            border: none;
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .vol-step-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            font-weight: 900;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
         .volume-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
         }
 
         .volume-slider {
@@ -462,43 +673,42 @@
             font-size: 12px;
             font-weight: 800;
             color: var(--accent-secondary);
-            min-width: 38px;
+            min-width: 36px;
             text-align: left;
         }
 
-        /* البحث السريع في القائمة الجانبية */
+        /* البحث السريع */
         .drawer-search-input {
             width: 100%;
-            height: 42px;
-            font-size: 13.5px;
+            height: 40px;
+            font-size: 13px;
             font-weight: 700;
-            border-radius: 13px;
-            padding: 0 13px;
+            border-radius: 12px;
+            padding: 0 12px;
             background: var(--input-bg);
             border: 1.5px solid var(--border-color);
             color: var(--text-main);
             outline: none;
-            transition: border-color 0.2s ease;
         }
         .drawer-search-input:focus {
             border-color: var(--accent-primary);
         }
 
         .search-results-box {
-            margin-top: 9px;
+            margin-top: 8px;
             display: flex;
             flex-direction: column;
-            gap: 7px;
-            max-height: 165px;
+            gap: 6px;
+            max-height: 150px;
             overflow-y: auto;
         }
 
         .search-item {
-            padding: 9px 12px;
-            border-radius: 11px;
+            padding: 8px 11px;
+            border-radius: 10px;
             background: var(--input-bg);
             border: 1px solid var(--border-color);
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--text-main);
             text-decoration: none;
@@ -506,211 +716,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: border-color 0.2s ease, transform 0.15s ease;
-        }
-        .search-item:hover {
-            border-color: var(--accent-primary);
-            transform: translateX(-3px);
         }
 
-        /* صندوق الثيمات المنبثق / القابل للطي (Accordion) */
-        .theme-accordion-box {
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.045);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            overflow: hidden;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
-        }
-
-        .theme-accordion-box.expanded {
-            border-color: var(--border-color);
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .theme-accordion-trigger {
-            width: 100%;
-            padding: 12px 14px;
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            text-align: right;
-            transition: background-color 0.18s ease;
-        }
-
-        .theme-accordion-trigger:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .theme-palette-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: 13px;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-main);
-            flex-shrink: 0;
-        }
-
-        .theme-chevron-icon {
-            color: var(--text-muted);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-            flex-shrink: 0;
-        }
-
-        .theme-accordion-box.expanded .theme-chevron-icon {
-            transform: rotate(180deg);
-            color: var(--accent-primary);
-        }
-
-        .theme-accordion-panel {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .theme-accordion-box.expanded .theme-accordion-panel {
-            grid-template-rows: 1fr;
-        }
-
-        .theme-accordion-inner {
-            overflow: hidden;
-        }
-
-        .theme-options-list {
-            padding: 6px 10px 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .theme-popup-item {
-            width: 100%;
-            padding: 9px 10px;
-            border-radius: 13px;
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-main);
-            font-size: 13.5px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            transition: background-color 0.16s ease, border-color 0.16s ease;
-        }
-
-        .theme-popup-item:hover {
-            background: rgba(255, 255, 255, 0.07);
-        }
-
-        .theme-popup-item.active {
-            background: rgba(255, 255, 255, 0.09);
-            border-color: rgba(255, 255, 255, 0.12);
-        }
-
-        .theme-dot-circle {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
-            flex-shrink: 0;
-        }
-
-        .theme-active-check {
-            color: var(--accent-primary);
-            opacity: 0;
-            transform: scale(0.6);
-            transition: opacity 0.18s ease, transform 0.18s ease;
-            flex-shrink: 0;
-        }
-
-        .theme-popup-item.active .theme-active-check {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* زر التلكرام داخل القائمة الجانبية */
         .drawer-tg-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
+            gap: 8px;
             width: 100%;
-            padding: 12px;
-            border-radius: 14px;
+            padding: 11px;
+            border-radius: 13px;
             background: linear-gradient(135deg, #0088cc, #229ed9);
             color: #ffffff;
             text-decoration: none;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 800;
-            box-shadow: 0 6px 18px rgba(0, 136, 204, 0.35);
-            transition: transform 0.2s ease;
-        }
-        .drawer-tg-btn:active { transform: scale(0.96); }
-
-        /* =====================================================================
-           6. أنيميشن الأزرار والبطاقات في الواجهة الرئيسية
-           ===================================================================== */
-        @keyframes cardEntrance {
-            from {
-                opacity: 0;
-                transform: translate3d(0, 22px, 0) scale(0.96);
-            }
-            to {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1);
-            }
-        }
-
-        @keyframes btnShimmer {
-            0% { left: -120%; }
-            55%, 100% { left: 145%; }
-        }
-
-        @keyframes gentleGlowPulse {
-            0%, 100% { box-shadow: 0 12px 28px -6px var(--accent-glow); }
-            50% { box-shadow: 0 16px 38px -2px var(--accent-glow); }
-        }
-
-        .anim-btn {
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-            will-change: transform;
-        }
-
-        .anim-btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 55%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-            transform: skewX(-22deg);
-            animation: btnShimmer 4.2s infinite ease-in-out;
-            pointer-events: none;
-        }
-
-        .anim-btn:hover, .anim-btn:focus-visible {
-            transform: translate3d(0, -4px, 0) scale(1.015);
-            box-shadow: 0 14px 32px var(--accent-glow);
-        }
-
-        .anim-btn:active {
-            transform: translate3d(0, 0, 0) scale(0.96);
         }
 
         /* =====================================================================
-           7. مساحة العمل الرئيسية والبطاقات
+           6. مساحة العمل الرئيسية + الأزرار الموحدة اللون + اللمعة المتساوية معاً
            ===================================================================== */
         .main-workspace {
             position: relative;
@@ -719,91 +743,427 @@
             width: 100%;
             max-width: clamp(340px, 92vw, 760px);
             margin: 0 auto;
-            padding: clamp(18px, 3.5vh, 36px) clamp(12px, 3vw, 24px);
+            padding: clamp(16px, 3vh, 32px) clamp(12px, 3vw, 24px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: clamp(14px, 2.2vh, 22px);
+            gap: clamp(12px, 1.8vh, 16px);
+        }
+
+        .fast-btn {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .fast-btn:hover {
+            transform: translate3d(0, -2px, 0);
+        }
+
+        .fast-btn:active {
+            transform: scale(0.975);
+        }
+
+        /* حركة اللمعة المتزامنة والمتساوية لكل الأزرار معاً على GPU (120fps) */
+        @keyframes gpuShimmerSweep {
+            0% {
+                transform: translate3d(-160%, 0, 0) skewX(-24deg);
+            }
+            38%, 100% {
+                transform: translate3d(260%, 0, 0) skewX(-24deg);
+            }
         }
 
         .primary-menu-card {
+            position: relative;
+            overflow: hidden;
             width: 100%;
-            padding: clamp(17px, 2.8vw, 24px) clamp(18px, 3.2vw, 28px);
-            border-radius: clamp(22px, 3vw, 28px);
+            padding: clamp(16px, 2.6vw, 22px) clamp(16px, 3vw, 26px);
+            border-radius: clamp(20px, 2.8vw, 26px);
             background: var(--accent-grad);
-            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            border: 1.5px solid rgba(255, 255, 255, 0.32);
             color: #ffffff;
             text-decoration: none;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            opacity: 0;
-            animation: cardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards, gentleGlowPulse 3.4s ease-in-out infinite;
+            cursor: pointer;
+            text-align: inherit;
+            box-shadow: 0 8px 22px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
 
-        .primary-menu-card.delay-1 { animation-delay: 0.06s, 0s; }
-        .primary-menu-card.delay-2 { animation-delay: 0.16s, 1.2s; }
-
-        .primary-menu-card.ai-variant {
-            background: var(--ai-grad);
-            box-shadow: 0 14px 32px -8px rgba(99, 102, 241, 0.38);
+        /* طبقة اللمعة المتساوية فوق جميع الأزرار الأربعة الرئيسية في نفس الوقت */
+        .primary-menu-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.34) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            pointer-events: none;
+            will-change: transform;
+            animation: gpuShimmerSweep 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+            animation-delay: 0s;
         }
 
         .card-icon-box {
-            width: clamp(48px, 6.5vw, 60px);
-            height: clamp(48px, 6.5vw, 60px);
-            border-radius: clamp(15px, 2vw, 20px);
+            width: clamp(46px, 6vw, 56px);
+            height: clamp(46px, 6vw, 56px);
+            border-radius: clamp(14px, 1.8vw, 18px);
             background: rgba(255, 255, 255, 0.16);
             border: 1px solid rgba(255, 255, 255, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: transform 0.25s ease;
-        }
-
-        .primary-menu-card:hover .card-icon-box {
-            transform: rotate(-6deg) scale(1.07);
         }
 
         .card-title-text {
-            font-size: clamp(18px, 2.8vw, 24px);
+            font-size: clamp(17px, 2.6vw, 22px);
             font-weight: 900;
             line-height: 1.3;
             color: #ffffff;
         }
 
         .card-sub-text {
-            font-size: clamp(12px, 1.8vw, 15px);
+            font-size: clamp(12px, 1.7vw, 14.5px);
             font-weight: 600;
-            color: rgba(255, 255, 255, 0.9);
-            margin-top: 3px;
+            color: rgba(255, 255, 255, 0.92);
+            margin-top: 2px;
         }
 
         .card-arrow-box {
-            width: clamp(36px, 5vw, 44px);
-            height: clamp(36px, 5vw, 44px);
-            border-radius: 14px;
+            width: clamp(34px, 4.8vw, 42px);
+            height: clamp(34px, 4.8vw, 42px);
+            border-radius: 13px;
             background: rgba(255, 255, 255, 0.16);
             border: 1px solid rgba(255, 255, 255, 0.24);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: transform 0.25s ease;
         }
 
-        .primary-menu-card:hover .card-arrow-box {
-            transform: translateX(-4px);
+        .card-arrow-box svg {
+            transition: transform 0.2s ease;
         }
 
+        .primary-menu-card.is-expanded .card-arrow-box svg {
+            transform: rotate(-90deg);
+        }
+
+        /* حاوية الأكورديون السريعة */
+        .collapsible-card-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .collapsible-drawer-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.24s ease;
+            margin-top: 0;
+        }
+
+        .collapsible-card-group.open .collapsible-drawer-body {
+            grid-template-rows: 1fr;
+            margin-top: 9px;
+        }
+
+        .collapsible-drawer-inner {
+            overflow: hidden;
+        }
+
+        .feature-panel {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: clamp(18px, 2.6vw, 24px);
+            padding: clamp(15px, 2.6vw, 22px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        }
+
+        /* =====================================================================
+           7. حاسبة الورق والصفحات
+           ===================================================================== */
+        .pdf-upload-zone {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            border-radius: 18px;
+            background: var(--input-bg);
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .pdf-upload-zone:hover, .pdf-upload-zone.dragover {
+            border-color: var(--accent-primary);
+            background: var(--card-hover);
+        }
+
+        .pdf-upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon-ring {
+            width: 46px;
+            height: 46px;
+            margin: 0 auto 8px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-sub-truncated {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 4px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding-inline: 8px;
+        }
+
+        .pdf-result-card {
+            margin-top: 13px;
+            padding: 14px;
+            border-radius: 18px;
+            background: var(--sub-bg);
+            border: 1px solid var(--border-color);
+            display: none;
+        }
+
+        .pdf-result-card.visible {
+            display: block;
+        }
+
+        .file-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 11px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent-secondary);
+        }
+
+        .file-name-safe {
+            min-width: 0;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .stats-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+        }
+
+        @media (max-width: 520px) {
+            .stats-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-box {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--accent-primary);
+            line-height: 1.25;
+        }
+
+        .stat-hint {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .binding-notice-pill {
+            margin-top: 11px;
+            padding: 10px 13px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calc-cost-cta {
+            margin-top: 12px;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            background: var(--accent-grad);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* =====================================================================
+           8. قسم الأسئلة الشائعة
+           ===================================================================== */
+        .faq-search-bar {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 11px;
+            padding: 0 13px;
+            border-radius: 13px;
+            background: var(--input-bg);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .faq-search-bar:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .faq-item {
+            border-radius: 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .faq-item.open {
+            border-color: var(--accent-primary);
+            background: var(--card-hover);
+        }
+
+        .faq-question-btn {
+            width: 100%;
+            padding: 12px 14px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 800;
+            text-align: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            line-height: 1.45;
+        }
+
+        .faq-q-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 25px;
+            height: 25px;
+            padding: 0 6px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            font-size: 12px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .faq-chevron {
+            color: var(--accent-primary);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.2s ease;
+        }
+
+        .faq-item.open .faq-answer-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-answer-inner {
+            overflow: hidden;
+        }
+
+        .faq-answer-text {
+            padding: 9px 14px 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        /* =====================================================================
+           9. الأزرار الثانوية وواتساب
+           ===================================================================== */
         .secondary-grid {
             width: 100%;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: clamp(10px, 1.8vw, 16px);
+            gap: clamp(9px, 1.6vw, 14px);
         }
 
         @media (max-width: 600px) {
@@ -813,8 +1173,8 @@
         }
 
         .secondary-card {
-            padding: clamp(14px, 2.2vw, 18px);
-            border-radius: 20px;
+            padding: clamp(13px, 2vw, 16px);
+            border-radius: 18px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
@@ -823,14 +1183,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
-            opacity: 0;
-            animation: cardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
         }
-
-        .secondary-card.s-delay-1 { animation-delay: 0.25s; }
-        .secondary-card.s-delay-2 { animation-delay: 0.33s; }
-        .secondary-card.s-delay-3 { animation-delay: 0.41s; }
 
         .secondary-card:hover {
             background: var(--card-hover);
@@ -838,37 +1192,28 @@
         }
 
         .sec-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: transform 0.25s ease;
-        }
-
-        .secondary-card:hover .sec-icon {
-            transform: scale(1.1);
         }
 
         .whatsapp-plain-row {
             margin-top: 4px;
-            padding: 9px 20px;
+            padding: 8px 18px;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(15, 23, 42, 0.65);
             border: 1px solid var(--border-color);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            font-size: clamp(13px, 1.9vw, 16px);
+            font-size: clamp(13px, 1.8vw, 15px);
             font-weight: 700;
             color: var(--text-main);
-            user-select: text;
-            -webkit-user-select: text;
-            opacity: 0;
-            animation: cardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards;
         }
 
         .footer-brand {
@@ -883,7 +1228,7 @@
         }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
     <!-- 1. طبقة تساقط الثلوج الخلفية -->
     <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -891,46 +1236,153 @@
     <!-- 2. إطار الإضاءة المحيطي حول الشاشة -->
     <div class="edge-aurora-frame" aria-hidden="true"></div>
 
-    <!-- 3. الشريط العلوي -->
+    <!-- 3. الشريط العلوي مع زر تبديل الثيم السريع -->
     <header class="top-header">
-        <button type="button" id="dotsToggleBtn" class="menu-toggle-btn anim-btn" onclick="playClickSound(); toggleSidebar()" aria-label="فتح أو إغلاق القائمة الجانبية" aria-expanded="false">
+        <button type="button" id="dotsToggleBtn" class="menu-toggle-btn fast-btn" onclick="playClickSound(); toggleSidebar()" aria-label="فتح أو إغلاق القائمة الجانبية" aria-expanded="false">
             <span class="dots-cluster">
                 <span class="anim-dot d1"></span>
                 <span class="anim-dot d2"></span>
                 <span class="anim-dot d3"></span>
             </span>
-            <span>القائمة</span>
+            <span data-i18n="menuBtn">القائمة</span>
         </button>
 
-        <h1 class="header-center-title">القائمة الرئيسية</h1>
+        <h1 class="header-center-title" data-i18n="mainMenuTitle">القائمة الرئيسية</h1>
 
-        <span class="brand-pill">KRAR</span>
+        <div class="header-left-group">
+            <button type="button" class="quick-theme-cycle-btn" onclick="playClickSound(); cycleNextTheme()" title="تبديل الثيم مباشرة" aria-label="تبديل الثيم مباشرة">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                <span data-i18n="quickThemeBtn">الثيم</span>
+            </button>
+            <span class="brand-pill">KRAR</span>
+        </div>
     </header>
 
-    <!-- 4. خلفية القائمة الجانبية والقائمة الجانبية -->
+    <!-- 4. خلفية القائمة الجانبية والقائمة الجانبية الثابتة -->
     <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeSidebar()" aria-hidden="true"></div>
 
     <aside id="slideSidebar" class="side-drawer" aria-label="القائمة الجانبية">
         <div class="drawer-header">
             <div class="drawer-title">
                 <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                <span>القائمة والإعدادات</span>
+                <span data-i18n="drawerSettingsTitle">القائمة والإعدادات</span>
             </div>
             <button type="button" class="drawer-close" onclick="playClickSound(); closeSidebar()" aria-label="إغلاق القائمة">
                 <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
 
-        <!-- 1. قسم الموسيقى والصوت -->
+        <!-- 1. زر تغيير الثيمات البارز في أعلى القائمة الجانبية -->
+        <div class="theme-accordion-box expanded" id="themeAccordionBox">
+            <button type="button" class="theme-accordion-trigger" onclick="playClickSound(); toggleThemeAccordion()" aria-expanded="true" id="themeAccordionTrigger">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="theme-palette-badge">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                    </span>
+                    <div style="text-align:inherit;">
+                        <div style="font-size:13.5px; font-weight:900; color:var(--accent-primary);" data-i18n="changeThemeTitle">تغيير ثيم الموقع</div>
+                        <div id="activeThemeSubtitle" style="font-size:11.5px; font-weight:700; color:var(--text-muted);">الذهب الأسود</div>
+                    </div>
+                </div>
+                <svg class="theme-chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div class="theme-accordion-panel">
+                <div class="theme-accordion-inner">
+                    <div class="theme-options-list">
+                        <button type="button" class="theme-popup-item active" data-theme-pick="gold" onclick="playClickSound(); applyTheme('gold')">
+                            <span style="display:flex; align-items:center; gap:9px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#f59e0b,#eab308);"></span>
+                                <span data-i18n="themeGold">الذهب الأسود</span>
+                            </span>
+                            <svg class="theme-active-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+
+                        <button type="button" class="theme-popup-item" data-theme-pick="aurora" onclick="playClickSound(); applyTheme('aurora')">
+                            <span style="display:flex; align-items:center; gap:9px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#6366f1,#3b82f6);"></span>
+                                <span data-i18n="themeAurora">ليلة الشفق</span>
+                            </span>
+                            <svg class="theme-active-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+
+                        <button type="button" class="theme-popup-item" data-theme-pick="emerald" onclick="playClickSound(); applyTheme('emerald')">
+                            <span style="display:flex; align-items:center; gap:9px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#10b981,#059669);"></span>
+                                <span data-i18n="themeEmerald">الزمرد الملكي</span>
+                            </span>
+                            <svg class="theme-active-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+
+                        <button type="button" class="theme-popup-item" data-theme-pick="ruby" onclick="playClickSound(); applyTheme('ruby')">
+                            <span style="display:flex; align-items:center; gap:9px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#f43f5e,#f97316);"></span>
+                                <span data-i18n="themeRuby">ياقوت الغسق</span>
+                            </span>
+                            <svg class="theme-active-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+
+                        <button type="button" class="theme-popup-item" data-theme-pick="ocean" onclick="playClickSound(); applyTheme('ocean')">
+                            <span style="display:flex; align-items:center; gap:9px;">
+                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#06b6d4,#0284c7);"></span>
+                                <span data-i18n="themeOcean">المحيط العميق</span>
+                            </span>
+                            <svg class="theme-active-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. تغيير اللغة (عربي / English) -->
+        <div class="drawer-section">
+            <div class="drawer-sec-title">
+                <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span data-i18n="langSectionTitle">لغة الموقع / Language</span>
+            </div>
+            <div class="lang-switch-row">
+                <button type="button" id="langArBtn" class="lang-pill-btn active" onclick="playClickSound(); setSiteLanguage('ar')">العربية</button>
+                <button type="button" id="langEnBtn" class="lang-pill-btn" onclick="playClickSound(); setSiteLanguage('en')">English</button>
+            </div>
+        </div>
+
+        <!-- 3. إعدادات الثلج وأصوات النقر -->
+        <div class="drawer-section">
+            <div class="drawer-sec-title">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m17 5-5 5-5-5"/><path d="m17 19-5-5-5 5"/><path d="M2 12h20"/><path d="m5 7 5 5-5 5"/><path d="m19 7-5 5 5 5"/></svg>
+                <span data-i18n="effectsSectionTitle">الثلج وأصوات النقر</span>
+            </div>
+
+            <div class="setting-toggle-row">
+                <span style="font-size:13px; font-weight:700;" data-i18n="snowToggleLabel">تساقط الثلج</span>
+                <button type="button" id="snowToggleBtn" class="toggle-status-btn" onclick="playClickSound(); toggleSnowEffect()" data-i18n="statusOn">مُفعّل</button>
+            </div>
+
+            <div class="setting-toggle-row">
+                <span style="font-size:13px; font-weight:700;" data-i18n="clickSoundLabel">أصوات النقر</span>
+                <button type="button" id="clickSoundToggleBtn" class="toggle-status-btn" onclick="toggleClickSoundEffect()" data-i18n="statusOn">مُفعّل</button>
+            </div>
+
+            <div style="margin-top:8px; font-size:12px; font-weight:700; color:var(--text-muted);" data-i18n="snowColorLabel">تغيير لون وثيم الثلج:</div>
+            <div class="snow-color-grid" role="group" aria-label="لون الثلج">
+                <button type="button" class="snow-swatch-btn active" data-snow-key="theme" onclick="playClickSound(); setSnowColorTheme('theme')" title="حسب الثيم" style="background:var(--accent-grad); color:#fff; font-size:11px; font-weight:800;" data-i18n="snowThemeAuto">تلقائي</button>
+                <button type="button" class="snow-swatch-btn" data-snow-key="white" onclick="playClickSound(); setSnowColorTheme('white')" title="أبيض ناصع" style="background:linear-gradient(135deg,#ffffff,#cbd5e1);"></button>
+                <button type="button" class="snow-swatch-btn" data-snow-key="gold" onclick="playClickSound(); setSnowColorTheme('gold')" title="ذهبي" style="background:linear-gradient(135deg,#fde047,#f59e0b);"></button>
+                <button type="button" class="snow-swatch-btn" data-snow-key="cyan" onclick="playClickSound(); setSnowColorTheme('cyan')" title="سماوي ثلجي" style="background:linear-gradient(135deg,#67e8f9,#0284c7);"></button>
+                <button type="button" class="snow-swatch-btn" data-snow-key="rose" onclick="playClickSound(); setSnowColorTheme('rose')" title="وردي" style="background:linear-gradient(135deg,#fda4af,#f43f5e);"></button>
+            </div>
+        </div>
+
+        <!-- 4. قسم الموسيقى والصوت -->
         <div class="drawer-section">
             <div class="drawer-sec-title">
                 <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                <span>موسيقى الخلفية (Quiet on Venus)</span>
+                <span data-i18n="musicSectionTitle">موسيقى الخلفية (Quiet on Venus)</span>
             </div>
             <div class="music-controls">
                 <button type="button" id="musicToggleBtn" class="music-btn" onclick="playClickSound(); toggleMusicPlayPause()">
                     <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <span id="musicBtnLabel">تشغيل الموسيقى</span>
+                    <span id="musicBtnLabel" data-i18n="playMusic">تشغيل الموسيقى</span>
                 </button>
                 <button type="button" class="vol-step-btn" title="تخفيض الصوت" onclick="playClickSound(); changeVolume(-0.1)">−</button>
                 <button type="button" class="vol-step-btn" title="تعلية الصوت" onclick="playClickSound(); changeVolume(0.1)">+</button>
@@ -942,103 +1394,41 @@
             </div>
         </div>
 
-        <!-- 2. خيار البحث السريع في خدمات الموقع -->
+        <!-- 5. البحث السريع -->
         <div class="drawer-section">
             <div class="drawer-sec-title">
                 <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <span>بحث سريع في الأقسام والخدمات</span>
+                <span data-i18n="quickSearchTitle">بحث سريع في الأقسام والخدمات</span>
             </div>
-            <input type="text" id="drawerSearchInput" class="drawer-search-input" placeholder="اكتب: طباعة، ذكاء، يوتيوب، تلكرام..." oninput="handleDrawerSearch()">
+            <input type="text" id="drawerSearchInput" class="drawer-search-input" placeholder="اكتب: ورق، pdf، أسئلة، طباعة، تلكرام..." oninput="handleDrawerSearch()">
             <div id="searchResultsBox" class="search-results-box"></div>
         </div>
 
-        <!-- 3. زر تغيير الثيم المنبثق / القابل للطي (Accordion) -->
-        <div class="theme-accordion-box" id="themeAccordionBox">
-            <button type="button" class="theme-accordion-trigger" onclick="playClickSound(); toggleThemeAccordion()" aria-expanded="false" id="themeAccordionTrigger">
-                <div style="display:flex; align-items:center; gap:11px;">
-                    <span class="theme-palette-badge">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                    </span>
-                    <div style="text-align:right;">
-                        <div style="font-size:14px; font-weight:800;">تغيير الثيم</div>
-                        <div id="activeThemeSubtitle" style="font-size:11.5px; font-weight:600; color:var(--text-muted);">الذهب الأسود</div>
-                    </div>
-                </div>
-                <svg class="theme-chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-
-            <div class="theme-accordion-panel">
-                <div class="theme-accordion-inner">
-                    <div class="theme-options-list">
-                        <button type="button" class="theme-popup-item" data-theme-pick="aurora" onclick="playClickSound(); applyTheme('aurora')">
-                            <span style="display:flex; align-items:center; gap:10px;">
-                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#6366f1,#3b82f6);"></span>
-                                <span>ليلة الشفق</span>
-                            </span>
-                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-
-                        <button type="button" class="theme-popup-item" data-theme-pick="emerald" onclick="playClickSound(); applyTheme('emerald')">
-                            <span style="display:flex; align-items:center; gap:10px;">
-                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#10b981,#059669);"></span>
-                                <span>الزمرد الملكي</span>
-                            </span>
-                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-
-                        <button type="button" class="theme-popup-item" data-theme-pick="ruby" onclick="playClickSound(); applyTheme('ruby')">
-                            <span style="display:flex; align-items:center; gap:10px;">
-                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#f43f5e,#f97316);"></span>
-                                <span>ياقوت الغسق</span>
-                            </span>
-                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-
-                        <button type="button" class="theme-popup-item active" data-theme-pick="gold" onclick="playClickSound(); applyTheme('gold')">
-                            <span style="display:flex; align-items:center; gap:10px;">
-                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#f59e0b,#eab308);"></span>
-                                <span>الذهب الأسود</span>
-                            </span>
-                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-
-                        <button type="button" class="theme-popup-item" data-theme-pick="ocean" onclick="playClickSound(); applyTheme('ocean')">
-                            <span style="display:flex; align-items:center; gap:10px;">
-                                <span class="theme-dot-circle" style="background:linear-gradient(135deg,#06b6d4,#0284c7);"></span>
-                                <span>المحيط العميق</span>
-                            </span>
-                            <svg class="theme-active-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4. قسم التواصل المباشر -->
+        <!-- 6. التواصل المباشر -->
         <div class="drawer-section">
             <div class="drawer-sec-title">
                 <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                <span>تواصل مع ڪرار</span>
+                <span data-i18n="contactKrarTitle">تواصل مع ڪرار</span>
             </div>
-            <a href="https://t.me/krs50" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="drawer-tg-btn anim-btn">
+            <a href="https://t.me/krs50" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="drawer-tg-btn fast-btn">
                 <svg class="svg-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                <span>مراسلة تلكرام (@krs50)</span>
+                <span data-i18n="tgDirectBtn">مراسلة تلكرام (@krs50)</span>
             </a>
         </div>
     </aside>
 
-    <!-- 5. مساحة العمل الرئيسية في المنتصف -->
+    <!-- 5. مساحة العمل الرئيسية في المنتصف (أزرار موحدة اللون ولمعة متساوية معاً) -->
     <main class="main-workspace">
 
-        <!-- البطاقة الرئيسية 1: معرفة سعر الطباعة -> print.html -->
-        <a href="print.html" onclick="playClickSound()" class="primary-menu-card delay-1 anim-btn">
+        <!-- الزر الرئيسي 1: معرفة سعر الطباعة -->
+        <a href="print.html" onclick="playClickSound()" class="primary-menu-card fast-btn">
             <div style="display:flex; align-items:center; gap:14px; min-width:0;">
                 <span class="card-icon-box">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
                 </span>
-                <div style="text-align:right; min-width:0;">
-                    <div class="card-title-text">معرفـة سعر الطباعـة</div>
-                    <div class="card-sub-text">احسب تكلفة الطباعة والملازم بسهولة</div>
+                <div style="text-align:inherit; min-width:0;">
+                    <div class="card-title-text" data-i18n="cardPrintTitle">معرفـة سعر الطباعـة</div>
+                    <div class="card-sub-text" data-i18n="cardPrintSub">احسب تكلفة الطباعة والملازم بسهولة</div>
                 </div>
             </div>
             <span class="card-arrow-box">
@@ -1046,15 +1436,109 @@
             </span>
         </a>
 
-        <!-- البطاقة الرئيسية 2: اسأل الذكاء الاصطناعي -> DeepSeek -->
-        <a href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="primary-menu-card ai-variant delay-2 anim-btn">
+        <!-- الزر الرئيسي 2: حاسبة الورق والصفحات -->
+        <div id="pdfCardGroup" class="collapsible-card-group">
+            <button type="button" id="pdfToggleCardBtn" class="primary-menu-card fast-btn" onclick="playClickSound(); toggleMainCollapsible('pdfCardGroup', 'pdfToggleCardBtn')" aria-expanded="false">
+                <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+                    <span class="card-icon-box">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </span>
+                    <div style="text-align:inherit; min-width:0;">
+                        <div class="card-title-text" data-i18n="cardPdfTitle">حاسبة الورق والصفحات</div>
+                        <div class="card-sub-text" data-i18n="cardPdfSub">ارفع ملف PDF لمعرفة عدد الصفحات والأوراق</div>
+                    </div>
+                </div>
+                <span class="card-arrow-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </span>
+            </button>
+
+            <div class="collapsible-drawer-body">
+                <div class="collapsible-drawer-inner">
+                    <section id="pdfCounterSection" class="feature-panel" aria-label="حاسبة الورق والصفحات">
+                        <div id="pdfDropZone" class="pdf-upload-zone">
+                            <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" onchange="handlePdfFileSelect(this.files[0])" aria-label="اختر ملف PDF">
+                            <div class="upload-icon-ring">
+                                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <div id="uploadPromptTitle" style="font-size:14px; font-weight:800; color:var(--text-main);" data-i18n="uploadPromptDefault">اضغط هنا لاختيار ملف PDF من جهازك</div>
+                            <div id="uploadPromptSub" class="upload-sub-truncated" data-i18n="uploadSubDefault">يتم حساب كل صفحتين = ورقة واحدة تلقائياً</div>
+                        </div>
+
+                        <div id="pdfResultCard" class="pdf-result-card">
+                            <div class="file-meta-bar">
+                                <span id="pdfFileNameLabel" class="file-name-safe">file.pdf</span>
+                                <span id="pdfFileSizeLabel" style="opacity:0.85; flex-shrink:0;" dir="ltr">0 MB</span>
+                            </div>
+
+                            <div class="stats-grid-3">
+                                <div class="stat-box">
+                                    <div class="stat-label" data-i18n="statPagesLabel">عدد الصفحات</div>
+                                    <div id="resPagesCount" class="stat-value">0</div>
+                                    <div class="stat-hint" data-i18n="statPagesHint">صفحة داخل الملف</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label" data-i18n="statSheetsLabel">عدد الورق</div>
+                                    <div id="resSheetsCount" class="stat-value">0</div>
+                                    <div class="stat-hint" data-i18n="statSheetsHint">كل 2 صفحة = 1 ورقة</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label" data-i18n="statTypeLabel">التصنيف</div>
+                                    <div id="resDocType" class="stat-value" style="font-size:17px;">ملف</div>
+                                </div>
+                            </div>
+
+                            <div id="bindingRecommendation" class="binding-notice-pill">
+                                <svg class="svg-icon" style="color:var(--accent-primary);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span id="bindingRecText">التوصية: كبس (أقل من 20 ورقة).</span>
+                            </div>
+
+                            <a id="goToPriceCalcBtn" href="print.html" onclick="playClickSound()" class="calc-cost-cta fast-btn">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+                                <span data-i18n="calcCostCta">هل تريد حساب تكلفة الطباعة؟ اضغط هنا</span>
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- الزر الرئيسي 3: الأسئلة الشائعة -->
+        <div id="faqCardGroup" class="collapsible-card-group">
+            <button type="button" id="faqToggleCardBtn" class="primary-menu-card fast-btn" onclick="playClickSound(); toggleMainCollapsible('faqCardGroup', 'faqToggleCardBtn')" aria-expanded="false">
+                <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+                    <span class="card-icon-box">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </span>
+                    <div style="text-align:inherit; min-width:0;">
+                        <div class="card-title-text" data-i18n="cardFaqTitle">الأسئلة الشائعة</div>
+                        <div class="card-sub-text" data-i18n="cardFaqSub">إجابات حول الجودة، الأسعار، التوصيل، والتجليد</div>
+                    </div>
+                </div>
+                <span class="card-arrow-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </span>
+            </button>
+
+            <div class="collapsible-drawer-body">
+                <div class="collapsible-drawer-inner">
+                    <section id="faqSection" class="feature-panel" aria-label="الأسئلة الشائعة">
+                        <input type="text" id="faqFilterInput" class="faq-search-bar" placeholder="ابحث في الأسئلة (مثال: السعر، التوصيل، التجليد، الترجمة)..." oninput="filterFaqList()">
+                        <div id="faqListContainer" class="faq-list"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- الزر الرئيسي 4: اسأل الذكاء الاصطناعي -->
+        <a href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="primary-menu-card fast-btn">
             <div style="display:flex; align-items:center; gap:14px; min-width:0;">
                 <span class="card-icon-box">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
                 </span>
-                <div style="text-align:right; min-width:0;">
-                    <div class="card-title-text">اسأل الذكاء الاصطناعي</div>
-                    <div class="card-sub-text">مساعدك الذكي للدراسة والبحث</div>
+                <div style="text-align:inherit; min-width:0;">
+                    <div class="card-title-text" data-i18n="cardAiTitle">اسأل الذكاء الاصطناعي</div>
+                    <div class="card-sub-text" data-i18n="cardAiSub">مساعدك الذكي للدراسة والبحث</div>
                 </div>
             </div>
             <span class="card-arrow-box">
@@ -1065,13 +1549,13 @@
         <!-- شبكة الأزرار الثانوية الثلاثة -->
         <div class="secondary-grid">
             <!-- 1. صفحة الطباعة @KRPRT -->
-            <a href="https://t.me/KRPRT" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card s-delay-1 anim-btn">
+            <a href="https://t.me/KRPRT" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card fast-btn">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                     <span class="sec-icon" style="background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.3); color:#38bdf8;">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                     </span>
-                    <div style="text-align:right; overflow:hidden;">
-                        <div style="font-size:14px; font-weight:800; white-space:nowrap;">صفحة الطباعة</div>
+                    <div style="text-align:inherit; overflow:hidden;">
+                        <div style="font-size:14px; font-weight:800; white-space:nowrap;" data-i18n="secPrintPage">صفحة الطباعة</div>
                         <div style="font-size:12px; font-weight:700; color:#38bdf8;" dir="ltr">@KRPRT</div>
                     </div>
                 </div>
@@ -1079,13 +1563,13 @@
             </a>
 
             <!-- 2. قناتي الشخصية @YHOJO -->
-            <a href="https://t.me/YHOJO" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card s-delay-2 anim-btn">
+            <a href="https://t.me/YHOJO" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card fast-btn">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                     <span class="sec-icon" style="background:rgba(129,140,248,0.16); border:1px solid rgba(129,140,248,0.3); color:#818cf8;">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                     </span>
-                    <div style="text-align:right; overflow:hidden;">
-                        <div style="font-size:14px; font-weight:800; white-space:nowrap;">قناتي الشخصية</div>
+                    <div style="text-align:inherit; overflow:hidden;">
+                        <div style="font-size:14px; font-weight:800; white-space:nowrap;" data-i18n="secPersonalCh">قناتي الشخصية</div>
                         <div style="font-size:12px; font-weight:700; color:#818cf8;" dir="ltr">@YHOJO</div>
                     </div>
                 </div>
@@ -1093,13 +1577,13 @@
             </a>
 
             <!-- 3. يوتيوب @xp2arena -->
-            <a href="https://youtube.com/@xp2arena?si=ajQemgotEDz99WGj" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card s-delay-3 anim-btn">
+            <a href="https://youtube.com/@xp2arena?si=ajQemgotEDz99WGj" target="_blank" rel="noopener noreferrer" onclick="playClickSound()" class="secondary-card fast-btn">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                     <span class="sec-icon" style="background:rgba(244,63,94,0.16); border:1px solid rgba(244,63,94,0.3); color:#fb7185;">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                     </span>
-                    <div style="text-align:right; overflow:hidden;">
-                        <div style="font-size:14px; font-weight:800; white-space:nowrap;">يوتيوب</div>
+                    <div style="text-align:inherit; overflow:hidden;">
+                        <div style="font-size:14px; font-weight:800; white-space:nowrap;" data-i18n="secYoutube">يوتيوب</div>
                         <div style="font-size:12px; font-weight:700; color:#fb7185;" dir="ltr">@xp2arena</div>
                     </div>
                 </div>
@@ -1107,10 +1591,10 @@
             </a>
         </div>
 
-        <!-- نص واتساب فقط قابل للنسخ -->
+        <!-- واتساب -->
         <div class="whatsapp-plain-row">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="#34d399" style="flex-shrink:0;"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
-            <span>واتساب:</span>
+            <span data-i18n="whatsappLabel">واتساب:</span>
             <span style="color:#34d399; font-weight:800;" dir="ltr">@KRS20</span>
         </div>
 
@@ -1119,22 +1603,240 @@
     <footer class="footer-brand">KRAR PRINTING © 2026</footer>
 
     <!-- =====================================================================
-         المنطق البرمجي (الثلوج + التشغيل المضمون للموسيقى + الثيمات)
+         المنطق البرمجي عالي السلاسة (120fps)
          ===================================================================== -->
     <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSidebar();
+            const isInput = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
+            if (!isInput && (e.ctrlKey || e.metaKey) && ['c', 'a', 'u', 's'].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+            }
+        });
+
         // =====================================================================
-        // 1. إدارة الثيمات الليلية الخمسة
+        // 1. نظام اللغتين (العربية / English) مع بقاء القائمة الجانبية ثابتة
         // =====================================================================
-        const THEMES = {
-            gold:    { name: 'الذهب الأسود',  snow: 'rgba(254, 245, 212, 0.88)', glow: 'rgba(253, 224, 71, 0.35)', meta: '#090806' },
-            aurora:  { name: 'ليلة الشفق',   snow: 'rgba(226, 238, 255, 0.88)', glow: 'rgba(129, 140, 248, 0.35)', meta: '#060a14' },
-            emerald: { name: 'الزمرد الملكي', snow: 'rgba(220, 252, 242, 0.88)', glow: 'rgba(52, 211, 153, 0.35)', meta: '#040d0a' },
-            ruby:    { name: 'ياقوت الغسق',  snow: 'rgba(255, 228, 236, 0.88)', glow: 'rgba(251, 113, 133, 0.35)', meta: '#0d0507' },
-            ocean:   { name: 'المحيط العميق', snow: 'rgba(215, 246, 255, 0.88)', glow: 'rgba(34, 211, 238, 0.35)', meta: '#040b14' }
+        let currentLang = 'ar';
+
+        const I18N = {
+            ar: {
+                pageTitle: 'KRAR PRINTING — القائمة الرئيسية',
+                menuBtn: 'القائمة',
+                quickThemeBtn: 'الثيم',
+                mainMenuTitle: 'القائمة الرئيسية',
+                drawerSettingsTitle: 'القائمة والإعدادات',
+                langSectionTitle: 'لغة الموقع / Language',
+                effectsSectionTitle: 'الثلج وأصوات النقر',
+                snowToggleLabel: 'تساقط الثلج',
+                clickSoundLabel: 'أصوات النقر',
+                snowColorLabel: 'تغيير لون وثيم الثلج:',
+                snowThemeAuto: 'تلقائي',
+                statusOn: 'مُفعّل',
+                statusOff: 'متوقف',
+                musicSectionTitle: 'موسيقى الخلفية (Quiet on Venus)',
+                playMusic: 'تشغيل الموسيقى',
+                pauseMusic: 'إيقاف الموسيقى',
+                quickSearchTitle: 'بحث سريع في الأقسام والخدمات',
+                quickSearchPlaceholder: 'اكتب: ورق، pdf، أسئلة، طباعة، تلكرام...',
+                changeThemeTitle: 'تغيير ثيم الموقع',
+                themeGold: 'الذهب الأسود',
+                themeAurora: 'ليلة الشفق',
+                themeEmerald: 'الزمرد الملكي',
+                themeRuby: 'ياقوت الغسق',
+                themeOcean: 'المحيط العميق',
+                contactKrarTitle: 'تواصل مع ڪرار',
+                tgDirectBtn: 'مراسلة تلكرام (@krs50)',
+                cardPrintTitle: 'معرفـة سعر الطباعـة',
+                cardPrintSub: 'احسب تكلفة الطباعة والملازم بسهولة',
+                cardPdfTitle: 'حاسبة الورق والصفحات',
+                cardPdfSub: 'ارفع ملف PDF لمعرفة عدد الصفحات والأوراق',
+                uploadPromptDefault: 'اضغط هنا لاختيار ملف PDF من جهازك',
+                uploadSubDefault: 'يتم حساب كل صفحتين = ورقة واحدة تلقائياً',
+                uploadScanning: 'جاري فحص ملف الـ PDF وحساب الصفحات...',
+                uploadSuccess: 'تم الحساب بنجاح! اضغط لرفع ملف آخر',
+                uploadError: 'تعذر قراءة الملف، تأكد أنه بصيغة PDF صالحة',
+                uploadRetry: 'اضغط لإعادة المحاولة',
+                statPagesLabel: 'عدد الصفحات',
+                statPagesHint: 'صفحة داخل الملف',
+                statSheetsLabel: 'عدد الورق',
+                statSheetsHint: 'كل 2 صفحة = 1 ورقة',
+                statTypeLabel: 'التصنيف',
+                calcCostCta: 'هل تريد حساب تكلفة الطباعة؟ اضغط هنا',
+                cardFaqTitle: 'الأسئلة الشائعة',
+                cardFaqSub: 'إجابات حول الجودة، الأسعار، التوصيل، والتجليد',
+                faqSearchPlaceholder: 'ابحث في الأسئلة (مثال: السعر، التوصيل، التجليد، الترجمة)...',
+                cardAiTitle: 'اسأل الذكاء الاصطناعي',
+                cardAiSub: 'مساعدك الذكي للدراسة والبحث',
+                secPrintPage: 'صفحة الطباعة',
+                secPersonalCh: 'قناتي الشخصية',
+                secYoutube: 'يوتيوب',
+                whatsappLabel: 'واتساب:',
+                noSearchMatch: 'لا توجد نتائج مطابقة',
+                noFaqMatch: 'لا يوجد سؤال مطابق لبحثك حالياً.'
+            },
+            en: {
+                pageTitle: 'KRAR PRINTING — Main Menu',
+                menuBtn: 'Menu',
+                quickThemeBtn: 'Theme',
+                mainMenuTitle: 'Main Menu',
+                drawerSettingsTitle: 'Menu & Settings',
+                langSectionTitle: 'Site Language / اللغة',
+                effectsSectionTitle: 'Snow & Click Sounds',
+                snowToggleLabel: 'Snowfall Effect',
+                clickSoundLabel: 'Click Sounds',
+                snowColorLabel: 'Snow Color & Theme:',
+                snowThemeAuto: 'Auto',
+                statusOn: 'Active',
+                statusOff: 'Off',
+                musicSectionTitle: 'Background Music (Quiet on Venus)',
+                playMusic: 'Play Music',
+                pauseMusic: 'Pause Music',
+                quickSearchTitle: 'Quick Search',
+                quickSearchPlaceholder: 'Type: paper, pdf, faq, print, telegram...',
+                changeThemeTitle: 'Change Site Theme',
+                themeGold: 'Black Gold',
+                themeAurora: 'Aurora Night',
+                themeEmerald: 'Royal Emerald',
+                themeRuby: 'Dusk Ruby',
+                themeOcean: 'Deep Ocean',
+                contactKrarTitle: 'Contact Krar',
+                tgDirectBtn: 'Message on Telegram (@krs50)',
+                cardPrintTitle: 'Calculate Print Price',
+                cardPrintSub: 'Easily calculate printing & booklet costs',
+                cardPdfTitle: 'Paper & Page Calculator',
+                cardPdfSub: 'Upload a PDF to count pages and sheets',
+                uploadPromptDefault: 'Tap here to select a PDF file from your device',
+                uploadSubDefault: 'Automatically calculates every 2 pages = 1 sheet',
+                uploadScanning: 'Scanning PDF and counting pages...',
+                uploadSuccess: 'Calculated! Tap to upload another PDF',
+                uploadError: 'Could not read file, make sure it is a valid PDF',
+                uploadRetry: 'Tap to try again',
+                statPagesLabel: 'Total Pages',
+                statPagesHint: 'pages in file',
+                statSheetsLabel: 'Total Sheets',
+                statSheetsHint: '2 pages = 1 sheet',
+                statTypeLabel: 'Category',
+                calcCostCta: 'Want to calculate print cost? Click here',
+                cardFaqTitle: 'Frequently Asked Questions',
+                cardFaqSub: 'Answers about quality, prices, delivery & binding',
+                faqSearchPlaceholder: 'Search questions (e.g. price, delivery, binding)...',
+                cardAiTitle: 'Ask AI Assistant',
+                cardAiSub: 'Your smart assistant for study & research',
+                secPrintPage: 'Printing Page',
+                secPersonalCh: 'Personal Channel',
+                secYoutube: 'YouTube',
+                whatsappLabel: 'WhatsApp:',
+                noSearchMatch: 'No matching results',
+                noFaqMatch: 'No matching question found.'
+            }
         };
 
+        function setSiteLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'ar';
+            const dict = I18N[currentLang];
+
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+
+            document.getElementById('langArBtn').classList.toggle('active', currentLang === 'ar');
+            document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            const drawerSearch = document.getElementById('drawerSearchInput');
+            if (drawerSearch) drawerSearch.placeholder = dict.quickSearchPlaceholder;
+
+            const faqFilter = document.getElementById('faqFilterInput');
+            if (faqFilter) faqFilter.placeholder = dict.faqSearchPlaceholder;
+
+            updateSnowToggleUI();
+            updateClickSoundToggleUI();
+            updateMusicUI();
+
+            const activeTheme = document.documentElement.getAttribute('data-theme') || 'gold';
+            const themeKeyMap = { gold: 'themeGold', aurora: 'themeAurora', emerald: 'themeEmerald', ruby: 'themeRuby', ocean: 'themeOcean' };
+            const sub = document.getElementById('activeThemeSubtitle');
+            if (sub) sub.textContent = dict[themeKeyMap[activeTheme]];
+
+            if (detectedPdfPages > 0) {
+                updatePdfCalculations();
+            }
+            renderFaqList(faqFilter ? faqFilter.value : '');
+        }
+
+        // =====================================================================
+        // 2. إدارة الثيمات الليلية الخمسة + زر التبديل السريع + ثيم الثلج
+        // =====================================================================
+        const THEME_ORDER = ['gold', 'aurora', 'emerald', 'ruby', 'ocean'];
+
+        const THEMES = {
+            gold:    { key: 'themeGold',    snow: 'rgba(254, 245, 212, 0.88)', glow: 'rgba(253, 224, 71, 0.35)', meta: '#090806' },
+            aurora:  { key: 'themeAurora',  snow: 'rgba(226, 238, 255, 0.88)', glow: 'rgba(129, 140, 248, 0.35)', meta: '#060a14' },
+            emerald: { key: 'themeEmerald', snow: 'rgba(220, 252, 242, 0.88)', glow: 'rgba(52, 211, 153, 0.35)', meta: '#040d0a' },
+            ruby:    { key: 'themeRuby',    snow: 'rgba(255, 228, 236, 0.88)', glow: 'rgba(251, 113, 133, 0.35)', meta: '#0d0507' },
+            ocean:   { key: 'themeOcean',   snow: 'rgba(215, 246, 255, 0.88)', glow: 'rgba(34, 211, 238, 0.35)', meta: '#040b14' }
+        };
+
+        const SNOW_PRESETS = {
+            white: { snow: 'rgba(255, 255, 255, 0.92)', glow: 'rgba(255, 255, 255, 0.42)' },
+            gold:  { snow: 'rgba(253, 224, 71, 0.90)',  glow: 'rgba(245, 158, 11, 0.42)' },
+            cyan:  { snow: 'rgba(103, 232, 249, 0.90)', glow: 'rgba(6, 182, 212, 0.42)' },
+            rose:  { snow: 'rgba(253, 164, 175, 0.90)', glow: 'rgba(244, 63, 94, 0.42)' }
+        };
+
+        let selectedSnowMode = 'theme';
         let activeSnowColor = THEMES.gold.snow;
         let activeSnowGlow = THEMES.gold.glow;
+        let isSnowEnabled = true;
+
+        function cycleNextTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'gold';
+            const idx = THEME_ORDER.indexOf(current);
+            const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+            applyTheme(next);
+        }
+
+        function setSnowColorTheme(mode) {
+            selectedSnowMode = mode;
+            document.querySelectorAll('.snow-swatch-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-snow-key') === mode);
+            });
+
+            if (mode === 'theme') {
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'gold';
+                const cfg = THEMES[currentTheme] || THEMES.gold;
+                activeSnowColor = cfg.snow;
+                activeSnowGlow = cfg.glow;
+            } else if (SNOW_PRESETS[mode]) {
+                activeSnowColor = SNOW_PRESETS[mode].snow;
+                activeSnowGlow = SNOW_PRESETS[mode].glow;
+            }
+        }
+
+        function toggleSnowEffect() {
+            isSnowEnabled = !isSnowEnabled;
+            const canvas = document.getElementById('snowCanvas');
+            if (canvas) {
+                canvas.style.display = isSnowEnabled ? 'block' : 'none';
+            }
+            updateSnowToggleUI();
+        }
+
+        function updateSnowToggleUI() {
+            const btn = document.getElementById('snowToggleBtn');
+            if (!btn) return;
+            const dict = I18N[currentLang];
+            btn.textContent = isSnowEnabled ? dict.statusOn : dict.statusOff;
+            btn.classList.toggle('off', !isSnowEnabled);
+        }
 
         function toggleThemeAccordion() {
             const box = document.getElementById('themeAccordionBox');
@@ -1147,11 +1849,14 @@
         function applyTheme(key) {
             const cfg = THEMES[key] || THEMES.gold;
             document.documentElement.setAttribute('data-theme', key);
-            activeSnowColor = cfg.snow;
-            activeSnowGlow = cfg.glow;
+
+            if (selectedSnowMode === 'theme') {
+                activeSnowColor = cfg.snow;
+                activeSnowGlow = cfg.glow;
+            }
 
             const sub = document.getElementById('activeThemeSubtitle');
-            if (sub) sub.textContent = cfg.name;
+            if (sub) sub.textContent = I18N[currentLang][cfg.key];
 
             const metaTheme = document.querySelector('meta[name="theme-color"]');
             if (metaTheme) metaTheme.setAttribute('content', cfg.meta);
@@ -1162,7 +1867,7 @@
         }
 
         // =====================================================================
-        // 2. فتح وإغلاق القائمة الجانبية + البحث السريع
+        // 3. فتح وإغلاق القائمة الجانبية + الأزرار الرئيسية المطوية + البحث
         // =====================================================================
         function toggleSidebar() {
             const sidebar = document.getElementById('slideSidebar');
@@ -1190,17 +1895,39 @@
             btn.setAttribute('aria-expanded', 'false');
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeSidebar();
-        });
+        function toggleMainCollapsible(groupId, btnId) {
+            const group = document.getElementById(groupId);
+            const btn = document.getElementById(btnId);
+            if (!group || !btn) return;
+            const isOpen = group.classList.toggle('open');
+            btn.classList.toggle('is-expanded', isOpen);
+            btn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function openCollapsibleFromSearch(groupId, btnId) {
+            const group = document.getElementById(groupId);
+            const btn = document.getElementById(btnId);
+            if (group && !group.classList.contains('open')) {
+                group.classList.add('open');
+                if (btn) {
+                    btn.classList.add('is-expanded');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            }
+            if (group) {
+                setTimeout(() => group.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+            }
+        }
 
         const QUICK_SEARCH_ITEMS = [
-            { keywords: ['طباع', 'سعر', 'ملزم', 'كتاب', 'صور', 'حاسب'], label: 'حاسبة أسعار الطباعة', tag: 'فتح الصفحة', url: 'print.html', blank: false },
-            { keywords: ['ذكاء', 'اصطناعي', 'ai', 'بحث', 'دراس', 'سؤال'], label: 'اسأل الذكاء الاصطناعي', tag: 'DeepSeek', url: 'https://chat.deepseek.com', blank: true },
-            { keywords: ['تلكرام', 'مراسل', 'تواصل', 'كرار', 'krs50'], label: 'مراسلة ڪرار على تلكرام', tag: '@krs50', url: 'https://t.me/krs50', blank: true },
-            { keywords: ['صفح', 'قنا', 'مطبعة', 'krprt'], label: 'صفحة الطباعة على تلكرام', tag: '@KRPRT', url: 'https://t.me/KRPRT', blank: true },
-            { keywords: ['شخصي', 'yhojo'], label: 'قناتي الشخصية', tag: '@YHOJO', url: 'https://t.me/YHOJO', blank: true },
-            { keywords: ['يوتيوب', 'فيديو', 'youtube', 'xp2'], label: 'قناة اليوتيوب', tag: '@xp2arena', url: 'https://youtube.com/@xp2arena?si=ajQemgotEDz99WGj', blank: true }
+            { keywords: ['طباع', 'سعر', 'ملزم', 'كتاب', 'صور', 'حاسب', 'print', 'price'], labelAr: 'حاسبة أسعار الطباعة', labelEn: 'Print Price Calculator', tag: 'print.html', url: 'print.html', blank: false },
+            { keywords: ['ورق', 'صفح', 'pdf', 'ملف', 'عدد', 'فحص', 'paper', 'page'], labelAr: 'حاسبة الورق والصفحات (PDF)', labelEn: 'Paper & Page Calculator', tag: 'PDF', action: () => openCollapsibleFromSearch('pdfCardGroup', 'pdfToggleCardBtn') },
+            { keywords: ['سؤال', 'اسئل', 'شائع', 'توصيل', 'تجليد', 'حبر', 'ترجم', 'faq'], labelAr: 'الأسئلة الشائعة', labelEn: 'Frequently Asked Questions', tag: '15 FAQ', action: () => openCollapsibleFromSearch('faqCardGroup', 'faqToggleCardBtn') },
+            { keywords: ['ذكاء', 'اصطناعي', 'ai', 'بحث', 'دراس', 'سؤال'], labelAr: 'اسأل الذكاء الاصطناعي', labelEn: 'Ask AI Assistant', tag: 'DeepSeek', url: 'https://chat.deepseek.com', blank: true },
+            { keywords: ['تلكرام', 'مراسل', 'تواصل', 'كرار', 'krs50', 'telegram'], labelAr: 'مراسلة ڪرار على تلكرام', labelEn: 'Message Krar on Telegram', tag: '@krs50', url: 'https://t.me/krs50', blank: true },
+            { keywords: ['صفح', 'قنا', 'مطبعة', 'krprt'], labelAr: 'صفحة الطباعة على تلكرام', labelEn: 'Printing Channel', tag: '@KRPRT', url: 'https://t.me/KRPRT', blank: true },
+            { keywords: ['شخصي', 'yhojo'], labelAr: 'قناتي الشخصية', labelEn: 'Personal Channel', tag: '@YHOJO', url: 'https://t.me/YHOJO', blank: true },
+            { keywords: ['يوتيوب', 'فيديو', 'youtube', 'xp2'], labelAr: 'قناة اليوتيوب', labelEn: 'YouTube Channel', tag: '@xp2arena', url: 'https://youtube.com/@xp2arena?si=ajQemgotEDz99WGj', blank: true }
         ];
 
         function handleDrawerSearch() {
@@ -1210,40 +1937,335 @@
             if (!q) return;
 
             const matches = QUICK_SEARCH_ITEMS.filter(item =>
-                item.label.toLowerCase().includes(q) ||
+                item.labelAr.toLowerCase().includes(q) ||
+                item.labelEn.toLowerCase().includes(q) ||
                 item.tag.toLowerCase().includes(q) ||
                 item.keywords.some(k => q.includes(k) || k.includes(q))
             );
 
             if (matches.length === 0) {
-                box.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:8px;">لا توجد نتائج مطابقة</div>`;
+                box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:8px;">${I18N[currentLang].noSearchMatch}</div>`;
                 return;
             }
 
             matches.forEach(item => {
                 const a = document.createElement('a');
                 a.className = 'search-item';
-                a.href = item.url;
+                a.href = item.url || '#';
                 if (item.blank) {
                     a.target = '_blank';
                     a.rel = 'noopener noreferrer';
                 }
-                a.innerHTML = `<span>${item.label}</span><span style="color:var(--accent-secondary);" dir="ltr">${item.tag}</span>`;
-                a.onclick = () => { playClickSound(); closeSidebar(); };
+                const titleText = currentLang === 'ar' ? item.labelAr : item.labelEn;
+                a.innerHTML = `<span>${titleText}</span><span style="color:var(--accent-secondary);" dir="ltr">${item.tag}</span>`;
+                a.onclick = (e) => {
+                    playClickSound();
+                    closeSidebar();
+                    if (item.action) {
+                        e.preventDefault();
+                        item.action();
+                    }
+                };
                 box.appendChild(a);
             });
         }
 
         // =====================================================================
-        // 3. محرك الصوت المضمون: Quiet on Venus + صوت النقرة
+        // 4. حاسبة الورق والصفحات
+        // =====================================================================
+        let detectedPdfPages = 0;
+
+        function formatShortPdfName(fileName, maxLength = 24) {
+            if (!fileName) return '';
+            if (fileName.length <= maxLength) return fileName;
+
+            const dotIndex = fileName.lastIndexOf('.');
+            const ext = dotIndex > 0 ? fileName.slice(dotIndex) : '.pdf';
+            const base = dotIndex > 0 ? fileName.slice(0, dotIndex) : fileName;
+
+            const keepChars = Math.max(8, maxLength - ext.length - 3);
+            const frontLen = Math.ceil(keepChars * 0.65);
+            const backLen = Math.floor(keepChars * 0.35);
+
+            return `${base.slice(0, frontLen)}...${base.slice(-backLen)}${ext}`;
+        }
+
+        function classifyByPages(pages) {
+            if (currentLang === 'en') {
+                if (pages > 100) return 'Book';
+                if (pages >= 30) return 'Study Booklet';
+                return 'File';
+            }
+            if (pages > 100) return 'كتاب';
+            if (pages >= 30) return 'ملزمة دراسية';
+            return 'ملف';
+        }
+
+        function updatePdfCalculations() {
+            if (detectedPdfPages <= 0) return;
+
+            const sheets = Math.ceil(detectedPdfPages / 2);
+
+            document.getElementById('resPagesCount').textContent = detectedPdfPages;
+            document.getElementById('resSheetsCount').textContent = sheets;
+            document.getElementById('resDocType').textContent = classifyByPages(detectedPdfPages);
+
+            const recText = document.getElementById('bindingRecText');
+            if (currentLang === 'en') {
+                recText.textContent = sheets >= 20
+                    ? `Sheets count (${sheets}): Eligible for full binding & cover (20+ sheets).`
+                    : `Sheets count (${sheets}): Arranged with stapling (under 20 sheets).`;
+            } else {
+                recText.textContent = sheets >= 20
+                    ? `عدد الأوراق (${sheets} ورقة): يتوفر له تجليد وتغليف مرتب (20 ورقة فما فوق).`
+                    : `عدد الأوراق (${sheets} ورقة): يتم ترتيبه بالكبس (لأنه أقل من 20 ورقة).`;
+            }
+
+            const calcBtn = document.getElementById('goToPriceCalcBtn');
+            const params = new URLSearchParams({
+                pages: String(detectedPdfPages),
+                sheets: String(sheets)
+            });
+            calcBtn.href = `print.html?${params.toString()}`;
+        }
+
+        async function handlePdfFileSelect(file) {
+            if (!file) return;
+            playClickSound();
+
+            const dict = I18N[currentLang];
+            const titleEl = document.getElementById('uploadPromptTitle');
+            const subEl = document.getElementById('uploadPromptSub');
+            const resultCard = document.getElementById('pdfResultCard');
+            const shortName = formatShortPdfName(file.name, 26);
+
+            titleEl.textContent = dict.uploadScanning;
+            subEl.textContent = shortName;
+
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                let numPages = 0;
+
+                if (window.pdfjsLib) {
+                    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+                    const pdfDoc = await loadingTask.promise;
+                    numPages = pdfDoc.numPages;
+                } else {
+                    const text = new TextDecoder('latin1').decode(new Uint8Array(arrayBuffer));
+                    const matches = text.match(/\/Type\s*\/Page[^s]/g);
+                    numPages = matches ? matches.length : 1;
+                }
+
+                detectedPdfPages = numPages;
+                const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+
+                document.getElementById('pdfFileNameLabel').textContent = formatShortPdfName(file.name, 22);
+                document.getElementById('pdfFileSizeLabel').textContent = `${sizeMb} MB`;
+
+                updatePdfCalculations();
+
+                resultCard.classList.add('visible');
+                titleEl.textContent = dict.uploadSuccess;
+                subEl.textContent = shortName;
+            } catch (err) {
+                titleEl.textContent = dict.uploadError;
+                subEl.textContent = dict.uploadRetry;
+                resultCard.classList.remove('visible');
+            }
+        }
+
+        const dropZone = document.getElementById('pdfDropZone');
+        if (dropZone) {
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dropZone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.add('dragover');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evtName => {
+                dropZone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove('dragover');
+                });
+            });
+            dropZone.addEventListener('drop', (e) => {
+                const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (file) handlePdfFileSelect(file);
+            });
+        }
+
+        // =====================================================================
+        // 5. قسم الأسئلة الشائعة (FAQ)
+        // =====================================================================
+        const FAQ_DATA = [
+            {
+                q: 'هل الحبر المستعمل جيد للطباعة؟',
+                a: 'نعم، الحبر المستعمل ذو جودة عالية ومناسب لطباعة المستندات والصور وجميع أنواع الملفات.',
+                qEn: 'Is the ink used good for printing?',
+                aEn: 'Yes, the ink used is high quality and suitable for documents, photos, and all file types.'
+            },
+            {
+                q: 'هل الطباعة التي تقدمها تفيد الطلاب؟',
+                a: 'نعم، وذلك واضح من ازدياد عدد الطلاب الذين يطلبون خدمات الطباعة مني بشكل مستمر.',
+                qEn: 'Does your printing service benefit students?',
+                aEn: 'Yes, as shown by the growing number of students continuously ordering printing services.'
+            },
+            {
+                q: 'هل السعر غالي؟',
+                a: 'بالتأكيد لا، فالسعر مناسب جداً، لأن هذا العمل يهدف إلى دعم الطالب والحفاظ على أمواله.',
+                qEn: 'Are the prices expensive?',
+                aEn: 'Definitely not. Prices are very affordable because this service aims to support students and save their money.'
+            },
+            {
+                q: 'هل هناك فروقات بين المكتبة وطباعتك؟',
+                a: 'هناك فرق بسيط من ناحية الدقة، فالمكتبة لديها طابعات أقوى بالتأكيد، لكن طباعتي تبقى بمستوى متوسط وتتطور مع الوقت، كما أنني أوفر خدمات أفضل وأسرع.',
+                qEn: 'Is there a difference between a print shop and your service?',
+                aEn: 'There is a slight difference in sharpness since commercial shops use heavy-duty machines, but my print quality is solid, constantly improving, and comes with faster and more convenient student service.'
+            },
+            {
+                q: 'كيف يمكنني استلام طباعتي؟',
+                a: 'يمكنك استلام طباعتك بعد التواصل معي، وسيتم التوصيل داخل الجامعة فقط (كلية التربية الإنسانية) وفي أوقات محددة.',
+                qEn: 'How can I receive my printed order?',
+                aEn: 'You can receive your order after contacting me; delivery is available inside the university campus only (College of Education for Human Sciences) at scheduled times.'
+            },
+            {
+                q: 'هل هناك ترجمة للملفات؟',
+                a: 'نعم، توجد خدمة ترجمة، لكن يجب العلم أنك تتحمل بعض الأخطاء المطبعية البسيطة مثل وجود كلمة عربية مختلفة عن الترجمة الأصلية، لكن الترجمة كاملة بشكل كامل ولا توجد فيها نقوصات.',
+                qEn: 'Do you provide file translation?',
+                aEn: 'Yes, translation is available. Please note there may be minor phrasing variations, though the translation is completely full with no missing parts.'
+            },
+            {
+                q: 'هل يمكنني طباعة ملفات ملونة؟',
+                a: 'نعم، يمكن طباعة الملفات الملونة بجودة جيدة، مع إمكانية اختيار الطباعة بالأبيض والأسود أيضاً حسب حاجتك.',
+                qEn: 'Can I print files in color?',
+                aEn: 'Yes, color printing is available in good quality, alongside black-and-white printing depending on your needs.'
+            },
+            {
+                q: 'كم يستغرق وقت الطباعة؟',
+                a: 'يعتمد الوقت على حجم الملف وعدد الصفحات، لكن في الغالب يتم إنجاز الطباعة في نفس اليوم أو خلال وقت قصير بعد التواصل معي.',
+                qEn: 'How long does printing take?',
+                aEn: 'It depends on file size and page count, though orders are usually completed the same day or shortly after contacting me.'
+            },
+            {
+                q: 'هل يمكنني إرسال الملفات عن طريق الواتساب أو الإيميل؟',
+                a: 'نعم، يمكنك إرسال الملفات عبر الواتساب أو البريد الإلكتروني، وسأقوم بمراجعتها قبل الطباعة للتأكد من جودتها.',
+                qEn: 'Can I send files via WhatsApp or Email?',
+                aEn: 'Yes, you can send files via WhatsApp or Email, and I will review them before printing to ensure quality.'
+            },
+            {
+                q: 'هل تقوم بطباعة البحوث والتقارير الجامعية؟',
+                a: 'نعم، أقدم خدمة طباعة البحوث والتقارير الجامعية بجميع أنواعها، مع إمكانية التنسيق والترتيب إذا لزم الأمر.',
+                qEn: 'Do you print university research and reports?',
+                aEn: 'Yes, I print all types of university research papers and reports, with formatting and layout arrangement if needed.'
+            },
+            {
+                q: 'هل هناك خدمة تجليد أو تغليف للملفات؟',
+                a: 'نعم تتوفر خدمة التجليد، لكن يمكن الاتفاق على ترتيب الملفات وتنسيقها قبل الطباعة مثل هل تريد دمج الملفات او كل نسخه بشكل منفصل مع العلم (اذا كان عدد الاوراق 20 وفوق يمكنني تجليده او اذا كان تحت ال 20 فقط كبس ).',
+                qEn: 'Is binding or cover laminating available?',
+                aEn: 'Yes, binding is available. You can arrange whether to merge files or keep them separate (20 sheets and above can be bound; under 20 sheets are stapled).'
+            },
+            {
+                q: 'هل يمكنني طباعة عدد كبير من النسخ؟',
+                a: 'نعم، يمكن طباعة عدد كبير من النسخ، وكلما زاد العدد كان السعر مناسباً أكثر.',
+                qEn: 'Can I print a large number of copies?',
+                aEn: 'Yes, bulk copies are available, and larger quantities come with better pricing.'
+            },
+            {
+                q: 'هل الطباعة متوفرة طوال أيام الأسبوع؟',
+                a: 'الطباعة متوفرة حسب الأوقات المتفق عليها بعد التواصل معي، ويمكن تحديد موعد يناسبك.',
+                qEn: 'Is printing available all days of the week?',
+                aEn: 'Printing is available according to agreed times after messaging me, and we can schedule a time that suits you.'
+            },
+            {
+                q: 'هل يمكن تعديل الملف قبل الطباعة إذا وجدت خطأ؟',
+                a: 'نعم، يمكنك مراجعة الملف قبل الطباعة وإجراء أي تعديلات، وسأحرص على طباعته بالشكل الصحيح.',
+                qEn: 'Can a file be edited before printing if an error is found?',
+                aEn: 'Yes, you can review the file before printing and request edits so it prints accurately.'
+            },
+            {
+                q: 'هل تقوم بطباعة الصور بجودة عالية؟',
+                a: 'نعم، يتم طباعة الصور بجودة جيدة حسب دقة الصورة المرسلة، ويفضل إرسال الصور بجودة عالية للحصول على أفضل نتيجة.',
+                qEn: 'Do you print photos in high quality?',
+                aEn: 'Yes, photos are printed in good quality depending on the source image resolution; sending high-resolution images is recommended.'
+            }
+        ];
+
+        function renderFaqList(filterQuery = '') {
+            const container = document.getElementById('faqListContainer');
+            if (!container) return;
+
+            const q = filterQuery.trim().toLowerCase();
+            const filtered = FAQ_DATA.map((item, idx) => ({
+                num: idx + 1,
+                qText: currentLang === 'en' ? item.qEn : item.q,
+                aText: currentLang === 'en' ? item.aEn : item.a
+            })).filter(item =>
+                !q || item.qText.toLowerCase().includes(q) || item.aText.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:14px; font-size:13px; color:var(--text-muted);">${I18N[currentLang].noFaqMatch}</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="faq-item" id="faqItem-${item.num}">
+                    <button type="button" class="faq-question-btn" onclick="playClickSound(); toggleFaqItem(${item.num})" aria-expanded="false">
+                        <span style="display:flex; align-items:center; gap:10px;">
+                            <span class="faq-q-index">${item.num}</span>
+                            <span>${item.qText}</span>
+                        </span>
+                        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer-wrapper">
+                        <div class="faq-answer-inner">
+                            <div class="faq-answer-text">${item.aText}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFaqItem(num) {
+            const el = document.getElementById(`faqItem-${num}`);
+            if (!el) return;
+            const isOpen = el.classList.toggle('open');
+            const btn = el.querySelector('.faq-question-btn');
+            if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function filterFaqList() {
+            const val = document.getElementById('faqFilterInput').value;
+            renderFaqList(val);
+        }
+
+        // =====================================================================
+        // 6. محرك الصوت: Quiet on Venus + صوت النقرة
         // =====================================================================
         let audioCtx = null;
         let bgGainNode = null;
         let isMusicPlaying = false;
         let userPausedManually = false;
+        let isClickSoundEnabled = true;
         let loopTimer = null;
         let activeOscillators = [];
         let currentVolume = 0.4;
+
+        function toggleClickSoundEffect() {
+            isClickSoundEnabled = !isClickSoundEnabled;
+            updateClickSoundToggleUI();
+            if (isClickSoundEnabled) {
+                playClickSound();
+            }
+        }
+
+        function updateClickSoundToggleUI() {
+            const btn = document.getElementById('clickSoundToggleBtn');
+            if (!btn) return;
+            const dict = I18N[currentLang];
+            btn.textContent = isClickSoundEnabled ? dict.statusOn : dict.statusOff;
+            btn.classList.toggle('off', !isClickSoundEnabled);
+        }
 
         const QOV_BPM = 60;
         const QOV_BEAT = 60 / QOV_BPM;
@@ -1299,6 +2321,7 @@
         }
 
         function playClickSound() {
+            if (!isClickSoundEnabled) return;
             try {
                 initAudioContext();
                 if (!audioCtx) return;
@@ -1460,11 +2483,11 @@
         function updateMusicUI() {
             const label = document.getElementById('musicBtnLabel');
             if (label) {
-                label.textContent = isMusicPlaying ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى';
+                const dict = I18N[currentLang];
+                label.textContent = isMusicPlaying ? dict.pauseMusic : dict.playMusic;
             }
         }
 
-        // تفعيل الصوت إجبارياً عند أول لمسة أو نقرة في أي مكان بالصفحة
         function enableAudioOnGesture() {
             if (!userPausedManually) {
                 startBackgroundMusic();
@@ -1494,13 +2517,13 @@
         });
 
         // =====================================================================
-        // 4. محرك تساقط الثلوج الطبيعي
+        // 7. محرك تساقط الثلوج فائق السلاسة 120fps
         // =====================================================================
         function startNaturalSnowfall() {
             const canvas = document.getElementById('snowCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d', { alpha: true });
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
             let width = window.innerWidth;
             let height = window.innerHeight;
@@ -1520,74 +2543,53 @@
                 return {
                     x: Math.random() * width,
                     y: -10 - Math.random() * 50 - staggerOffset,
-                    r: 1.1 + depth * 2.3,
-                    vy: 26 + depth * 54,
-                    vx: (Math.random() - 0.5) * 14,
-                    swayAmp: 8 + depth * 16,
-                    swayFreq: 0.45 + Math.random() * 0.55,
+                    r: 1.1 + depth * 2.1,
+                    vy: 26 + depth * 52,
+                    vx: (Math.random() - 0.5) * 12,
+                    swayAmp: 7 + depth * 14,
+                    swayFreq: 0.45 + Math.random() * 0.5,
                     phase: Math.random() * Math.PI * 2,
-                    alpha: 0.34 + depth * 0.56,
-                    hasGlow: depth > 0.72
+                    alpha: 0.36 + depth * 0.54
                 };
             }
 
-            const INITIAL_COUNT = 28;
-            const MAX_COUNT = 150;
+            const MAX_COUNT = 65;
             const flakes = [];
-
-            for (let i = 0; i < INITIAL_COUNT; i++) {
-                flakes.push(spawnFlakeFromTop(i * 14));
+            for (let i = 0; i < MAX_COUNT; i++) {
+                flakes.push(spawnFlakeFromTop(i * 12));
             }
 
-            let growthTimer = 0;
             let lastTime = performance.now();
 
             function renderLoop(now) {
-                const dt = Math.min((now - lastTime) * 0.001, 0.05);
+                const dt = Math.min((now - lastTime) * 0.001, 0.033);
                 lastTime = now;
 
-                if (!document.hidden && flakes.length < MAX_COUNT) {
-                    growthTimer += dt;
-                    if (growthTimer >= 2.2) {
-                        growthTimer = 0;
-                        const batch = Math.min(7, MAX_COUNT - flakes.length);
-                        for (let j = 0; j < batch; j++) {
-                            flakes.push(spawnFlakeFromTop(j * 10));
+                if (isSnowEnabled && !document.hidden) {
+                    ctx.clearRect(0, 0, width, height);
+                    ctx.fillStyle = activeSnowColor;
+
+                    for (let i = 0; i < flakes.length; i++) {
+                        const f = flakes[i];
+                        f.phase += f.swayFreq * dt;
+                        f.y += f.vy * dt;
+                        f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
+
+                        if (f.y > height + 10) {
+                            f.y = -10 - Math.random() * 40;
+                            f.x = Math.random() * width;
                         }
-                    }
-                }
+                        if (f.x > width + 10) f.x = -10;
+                        if (f.x < -10) f.x = width + 10;
 
-                ctx.clearRect(0, 0, width, height);
-
-                for (let i = 0; i < flakes.length; i++) {
-                    const f = flakes[i];
-                    f.phase += f.swayFreq * dt;
-                    f.y += f.vy * dt;
-                    f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
-
-                    if (f.y > height + 10) {
-                        f.y = -10 - Math.random() * 50;
-                        f.x = Math.random() * width;
-                    }
-                    if (f.x > width + 10) f.x = -10;
-                    if (f.x < -10) f.x = width + 10;
-
-                    if (f.hasGlow) {
-                        ctx.globalAlpha = f.alpha * 0.26;
-                        ctx.fillStyle = activeSnowGlow;
+                        ctx.globalAlpha = f.alpha;
                         ctx.beginPath();
-                        ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                         ctx.fill();
                     }
-
-                    ctx.globalAlpha = f.alpha;
-                    ctx.fillStyle = activeSnowColor;
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fill();
+                    ctx.globalAlpha = 1;
                 }
 
-                ctx.globalAlpha = 1;
                 requestAnimationFrame(renderLoop);
             }
 
@@ -1596,6 +2598,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             applyTheme('gold');
+            renderFaqList();
             startNaturalSnowfall();
             startBackgroundMusic();
         });
